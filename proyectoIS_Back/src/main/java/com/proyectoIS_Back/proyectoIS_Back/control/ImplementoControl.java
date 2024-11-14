@@ -33,7 +33,7 @@ public class ImplementoControl {
     public List<Implemento> getAllImplementos(){
         return implementoServicio.getImplentos();
     }
-
+    //consigue todos los implementos 
     @GetMapping("/{id}")
     public Optional<Implemento> getImplementoPorid(@PathVariable long id){
         return implementoServicio.getImplento(id);
