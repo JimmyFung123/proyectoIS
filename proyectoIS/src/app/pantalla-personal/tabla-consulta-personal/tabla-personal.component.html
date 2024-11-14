@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="tabla-personal.component.css"> <!-- Enlazamos el CSS -->
+    <link href="https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/14bdab9544.js" crossorigin="anonymous"></script>
+    
+    
+    <title>Tabla Trabajador</title>
+</head>
+<body>
+    <div class="sidebar-form">
+        <div class="sidebar">
+            <div class="sidebar-content">
+                <div class="logo-section">
+                    <img src="/proyectoIS/public/logotemplateUAP10.png" alt="Union Atletico Paraiso" class="logo">
+                    <h3 class="title">Unión Atlético Paraíso</h3>
+                </div>
+                <nav class="navigation">
+                    <a href="#" class="nav-item"><i class="fa-solid fa-users"></i> <span>Plantilla</span></a>
+                    <a href="#" class="nav-item"><i class="fa-solid fa-user-tie"></i> <span>Trabajadors</span></a>
+                    <a href="#" class="nav-item"><i class="fa-regular fa-futbol"></i> <span>Implementos</span></a>
+                    <a href="#" class="nav-item"><i class="fa-solid fa-person-running"></i> <span>Entrenamientos</span></a>
+                    <a href="#" class="nav-item"><i class="fa-solid fa-user"></i> <span>Usuarios</span></a>
+                </nav>
+            </div>
+        </div>
+
+        <div class="formbold-main-wrapper">
+            <div class="formbold-form-wrapper">
+                <h2>Trabajadores Registrados</h2> <!-- Título para la tabla -->
+
+                <table id="tablaTrabajador">
+                    <thead>
+                        <tr>
+                            <th colspan="6">Trabajadores</th>
+                        </tr>
+                        <tr>
+                          <th>#</th>
+                          <th>Nombre</th>
+                          <th>Cedula</th>
+                          <th>Sexo</th>
+                          <th>Edad</th>
+                          <th>Nacionalidad</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <script src="tabla-personal.component.js"></script>
+</body>
+</html>

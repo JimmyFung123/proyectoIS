@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="jugador-formulario.component.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/14bdab9544.js" crossorigin="anonymous"></script>
+  <title>Registro de jugador</title>
+</head>
+<body>
+    <div class="sidebar-form">
+        <form action="">
+
+            <div class="sidebar" >
+      
+                <div class="sidebar-content">
+                    <div class="logo-section">
+                        <img src="logotemplateUAP10.png" alt="Union Atletico Paraiso" class="logo">
+                        <h3 class="title">Unión Atlético Paraíso</h3>
+                    </div>
+                    <nav class="navigation">
+                        <a href="#" class="nav-item"><i class="fa-solid fa-users"></i> <span>Plantilla</span></a>
+                        <a href="#" class="nav-item"><i class="fa-solid fa-user-tie"></i> <span>Empleados</span></a>
+                        <a href="#" class="nav-item"><i class="fa-regular fa-futbol"></i> <span>Implementos</span></a>
+                        <a href="#" class="nav-item"><i class="fa-solid fa-person-running"></i> <span>Entrenamientos</span></a>
+                        <a href="#" class="nav-item"><i class="fa-solid fa-user"></i> <span>Usuarios</span></a>
+                    </nav>
+                </div>
+            </div>
+
+            <div class="formbold-main-wrapper">
+                <div class="formbold-form-wrapper">
+                    <form method="POST" >
+                        <div class="formbold-input-flex">
+                            <h2>Registrar Jugador</h2> <!-- registro de jugador metodo POST -->
+                            <div class="form-columns">
+                                <div class="form-column1">
+
+                                    <div class="form-group">
+                                        <label for="nombre" aria-label="Full Name">Nombre y Apellido</label>
+                                        <input 
+                                            type="text" 
+                                            id="nombre" 
+                                            formControlName="name" 
+                                            aria-required="true" 
+                                            placeholder="Pedro Lopez"
+                                        >
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="cedula" class="formbold-form-label"> Cedula </label>
+                                        <input 
+                                            type="number" 
+                                            name="cedula" 
+                                            id="cedula" 
+                                            placeholder="01234569" 
+                                            class="formbold-form-input"
+                                        />
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="sexo" class="formbold-form-label"> Sexo </label>
+                                        <select id="sexo" name="sexo" required>
+                                            <option value="Hombre">Hombre</option>
+                                            <option value="Mujer">Mujer</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="edad" class="formbold-form-label"> Edad </label>
+                                        <input 
+                                            type="number" 
+                                            name="edad" 
+                                            id="edad" 
+                                            placeholder="20" 
+                                            class="formbold-form-input"
+                                        />
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="nacionalidad" class="formbold-form-label"> Nacionalidad </label>
+                                        <input 
+                                            type="text" 
+                                            name="nacionalidad" 
+                                            id="nacionalidad" 
+                                            placeholder="Argentina" 
+                                            class="formbold-form-input"
+                                        />    
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="posicion" class="formbold-form-label"> Posicion </label>
+                                        <select id="posicion" name="posicion" required>
+                                            <option value="Delantero">Delantero</option>
+                                            <option value="Medio">Medio</option>
+                                            <option value="Defensa">Defensa</option>
+                                            <option value="Portero">Portero</option>
+                                        </select>
+                                    </div>
+
+                                </div>
+          
+                                <div class="form-column2">
+
+                                    <div class="form-group">
+                                        <label for="dorsal" class="formbold-form-label"> Dorsal </label>
+                                        <input 
+                                            type="number" 
+                                            name="dorsal" 
+                                            id="dorsal" 
+                                            placeholder="10" 
+                                            class="formbold-form-input"
+                                        />
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="pesoJugador" class="formbold-form-label"> Peso </label>
+                                        <input 
+                                            type="number" 
+                                            name="peso" 
+                                            id="peso" 
+                                            placeholder="0.0" 
+                                            class="formbold-form-input" 
+                                            step="0.01" require
+                                        />
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="altura" class="formbold-form-label"> Altura </label>
+                                        <input 
+                                            type="number" 
+                                            name="altura" 
+                                            id="altura" 
+                                            placeholder="0.0" 
+                                            class="formbold-form-input" 
+                                            step="0.01" require
+                                        />
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="tarjetaRoja" class="formbold-form-label"> Tarjeta Roja </label>
+                                        <input 
+                                            type="number" 
+                                            name="tarjetaRoja" 
+                                            id="tarjetaRoja" 
+                                            placeholder="1" 
+                                            class="formbold-form-input"
+                                        />
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="tarjetaAmarilla" class="formbold-form-label"> Tarjeta Amarilla </label>
+                                        <input 
+                                            type="number" 
+                                            name="tarjetaAmarilla" 
+                                            id="tarjetaAmarilla" 
+                                            placeholder="1" 
+                                            class="formbold-form-input"
+                                        />
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="titulos" class="formbold-form-label"> Titulos </label>
+                                        <input 
+                                            type="number" 
+                                            name="titulos" 
+                                            id="titulos" 
+                                            placeholder="1" 
+                                            class="formbold-form-input"
+                                        />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button id="btnRegistrarJugador" class="formbold-btn">
+                            Registrar
+                        </button>
+                    </form>
+         
+                </div> 
+            </div>
+            <script src="jugador-formulario.component.js"></script>
+        </form>
+    </div>
+</body>
+</html>

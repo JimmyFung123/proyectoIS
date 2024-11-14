@@ -1,0 +1,253 @@
+*{
+    margin: 0;
+    padding: 0;
+    font-family: arial;
+    color: #fff;
+}
+
+body{
+    background: #081b29;
+    display: flex;
+    justify-content: center;
+    align-content: center;
+}
+
+.wrapper{
+    position: relative;
+    width: 150vh;
+    height: 125vh;
+    display: grid;
+    border: 3px solid #00ffff;
+    box-shadow: 0 0 50px 0 #00a6bc;
+}
+
+.title{
+    text-align: center;
+    position: relative;
+    top: 10px;
+}
+
+.palabra{
+    text-align: center;
+    margin-top: 25px;
+}
+
+.plantilla{
+    background-color: #05a80b;
+    padding: 10px 20px;
+    color: white;
+    border: none;
+    border-radius: 30px 20px 30px 20px;
+    cursor: pointer;
+    width: 145px;
+    height: 40px;
+    font-size: larger;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.container .plantilla{
+    position: absolute;
+    top: 180px;
+    left: 35px;
+}
+
+.imgPantilla{
+    display: none;
+    position: absolute;
+    top: 0px;
+    left: 40%;
+    /*transform: translateX(0%);*/
+    transform: translateY(40%);
+    width: 400px;
+    height: 400px;
+}
+
+.plantilla:hover + .imgPantilla{
+    display: block;
+}
+
+.plantilla:hover{ /*Cuando el cursor este sobre el boton plantilla cambiará de color y su palabra se pondra en negrilla*/
+    background-color: #308033;
+    font-weight: bold;
+}
+
+.plantilla:active{ /*Al darle click al boton plantilla cambiará de color y su palabra se pondra en negrilla*/
+    background-color: #308033;
+    font-weight: bold;
+}
+
+.empleado{
+    padding: 10px 20px;
+    background-color: #05a80b;
+    color: white;
+    border: none;
+    border-radius: 30px 20px 30px 20px;
+    cursor: pointer;
+    width: 145px;
+    height: 40px;
+    font-size: larger;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.container .empleado{
+    position: absolute;
+    top: 235px;
+    left: 35px;
+}
+
+.imgEmpleado{
+    visibility: hidden;
+    position: absolute;
+    top: -5%;
+    left: 40%;
+    transform: translateX(50%);
+    transform: translateY(50%);
+    width: 400px;
+    height: 400px;
+}
+
+.empleado:hover + .imgEmpleado{
+    visibility: visible;
+}
+
+.empleado:hover{ /*Cuando el cursor este sobre el boton empleado cambiará de color y su palabra se pondra en negrilla*/
+    background-color: #308033;
+    font-weight: bold;
+}
+
+.empleado:active{ /*Al darle click al boton empleado cambiará de color y su palabra se pondra en negrilla*/
+    background-color: #308033;
+    font-weight: bold;
+}
+
+.implemento{
+    background-color: #05a80b;
+    padding: 10px 20px;
+    color: white;
+    border: none;
+    border-radius: 30px 20px 30px 20px;
+    cursor: pointer;
+    width: 145px;
+    height: 40px;
+    font-size: larger;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.container .implemento{
+    position: absolute;
+    top: 290px;
+    left: 35px;
+}
+
+.imgImplemento{
+    visibility: hidden;
+    position: absolute;
+    top: -5%;
+    left: 40%;
+    transform: translateX(50%);
+    transform: translateY(50%);
+    width: 400px;
+    height: 400px;
+}
+
+.implemento:hover + .imgImplemento{
+    visibility: visible;
+}
+
+.implemento:hover{ /*Cuando el cursor este sobre el boton implemento cambiará de color y su palabra se pondra en negrilla*/
+    background-color: #308033;
+    font-weight: bold;
+}
+
+.implemento:active{ /*Al darle click al boton implemento cambiará de color y su palabra se pondra en negrilla*/
+    background-color: #3e8e41;
+    font-weight: bold;
+}
+
+.entrenamiento{
+    background-color: #05a80b;
+    padding: 10px 20px;
+    color: white;
+    border: none;
+    border-radius: 30px 20px 30px 20px;
+    cursor: pointer;
+    width: 180px;
+    height: 40px;
+    font-size: larger;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.container .entrenamiento{
+    position: absolute;
+    top: 345px;
+    left: 35px;
+}
+
+.imgEntrenamiento{
+    visibility: hidden;
+    position: absolute;
+    top: -5%;
+    left: 40%;
+    transform: translateX(50%);
+    transform: translateY(50%);
+    width: 400px;
+    height: 400px;
+}
+
+.entrenamiento:hover + .imgEntrenamiento{
+    visibility: visible;
+}
+
+.entrenamiento:hover{ /*Cuando el cursor este sobre el boton entrenamiento cambiará de color y su palabra se pondra en negrilla*/
+    background-color: #308033;
+    font-weight: bold;
+}
+
+.entrenamiento:active{ /*Al darle click al boton entrenamiento cambiará de color y su palabra se pondra en negrilla*/
+    background-color: #308033;
+    font-weight: bold;
+}
+
+.usuario{
+    background-color: #05a80b;
+    padding: 10px 20px;
+    color: white;
+    border: none;
+    border-radius: 30px 20px 30px 20px;
+    cursor: pointer;
+    width: 145px;
+    height: 40px;
+    font-size: larger;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.container .usuario{
+    position: absolute;
+    top: 400px;
+    left: 35px;
+}
+
+.imgUsuario{
+    visibility: hidden;
+    position: absolute;
+    top: -5%;
+    left: 40%;
+    transform: translateX(50%);
+    transform: translateY(50%);
+    width: 400px;
+    height: 400px;
+}
+
+.usuario:hover + .imgUsuario{
+    visibility: visible;
+}
+
+.usuario:hover{ /*Cuando el cursor este sobre el boton usuario cambiará de color y su palabra se pondra en negrilla*/
+    background-color: #308033;
+    font-weight: bold;
+}
+
+.usuario:active{ /*Al darle click al boton usuario cambiará de color y su palabra se pondra en negrilla*/
+    background-color: #308033;
+    font-weight: bold;
+}

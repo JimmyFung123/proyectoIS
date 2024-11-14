@@ -1,0 +1,50 @@
+window.onload = function() {
+    listarImplementos();
+}
+
+let listarImplementos = async () => {
+    const peticion = await fetch('http://localhost:8085/api/implementos',
+        {
+            method: 'GET',
+            headers: {
+                "Accept": "application/json",
+                "content-Type": "application/json"
+            }
+        }        
+    )
+    const implemento = await peticion.json();
+    
+    let contenidoTabla = '';
+
+    for(let imp of implemento){
+        let contenidoFila = `<tr>
+        <td>${imp.id}</td>
+        <td>${imp.nombre}</td>
+        <td>${imp.cantidad}</td>
+        <td>
+        <i onClick="consultarImplementos(${imp.id})"class="material-icons button read">consultar</i>
+        </td>
+        </tr>`
+        contenidoTabla += contenidoFila;
+    }
+
+    document.querySelector('#tablaImplementos tbody').outerHTML = contenidoTabla;
+}
+
+/*let borrarImplemento = async (id) => {
+    const peticion = await fetch('http://localhost:8085/api/implementos/eliminar/'+id,
+        {
+            method: 'DELETE',
+            headers: {
+                "Accept": "application/json",
+                "content-Type": "application/json"
+            }
+        }
+    )
+    listarImplementos();
+}*/
+
+let consultarImplementos = (id) => {
+    // Abrir una nueva ventana con el archivo consultarJugador.html y pasar el ID del jugador en la URL
+    window.location.href = `consultar-implemento.component.html?id=${id}`;
+}
