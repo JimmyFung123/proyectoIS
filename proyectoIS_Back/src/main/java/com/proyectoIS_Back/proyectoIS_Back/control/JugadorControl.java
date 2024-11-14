@@ -40,7 +40,7 @@ public class JugadorControl {
 	
 	//para consultar
 	
-	@CrossOrigin("http://127.0.0.1:5501")
+	//@CrossOrigin("http://127.0.0.1:5501")
 	@GetMapping("/api/jugadores")
 	public List<Jugador> obtenerJugadores(){
 		return jugadorRepositorio.findAll();
