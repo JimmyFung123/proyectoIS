@@ -49,7 +49,7 @@ public class ImplementoControl {
         implementoServicio.delete(id);
     }
 
-    @PutMapping("/actualizar")
+    @PutMapping("/update")
     public void actualizarImplemento(@RequestBody Implemento implemento){
         implementoServicio.saveImplemento(implemento);
     }
