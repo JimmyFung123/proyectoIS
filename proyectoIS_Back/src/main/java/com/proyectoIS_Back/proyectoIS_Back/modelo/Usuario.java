@@ -25,6 +25,7 @@ public class Usuario extends Empleado{
 		this.contrasena = contrasena;
 	}
 
+	//constructor
 	public Usuario() {}
 
 	public String getUsername() {
