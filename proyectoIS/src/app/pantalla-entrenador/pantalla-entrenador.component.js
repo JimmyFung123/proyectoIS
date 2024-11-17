@@ -5,6 +5,7 @@ document.addEventListener("DOMContentLoaded", function(){
         registrarEntrenador();
     })
 })
+
 /*let boton = document.getElementById("btnRegistrarEntrenador");
 boton.addEventListener("click", evento=>{
     registrarEntrenador();  
