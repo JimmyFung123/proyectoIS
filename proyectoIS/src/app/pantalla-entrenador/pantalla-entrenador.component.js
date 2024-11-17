@@ -1,7 +1,7 @@
 document.addEventListener("DOMContentLoaded", function(){
     let boton = document.getElementById("btnRegistrarEntrenador");
     boton.addEventListener("click", evento=>{
-        console.lon("CLICK BOTON")
+        //console.lon("CLICK BOTON")
         registrarEntrenador();
     })
 })
@@ -11,7 +11,7 @@ boton.addEventListener("click", evento=>{
 });*/
 
 // Restringir la entrada de caracteres en el campo de nombre
-let nombreInput = document.getElementById("nombre");
+/*let nombreInput = document.getElementById("nombre");
 nombreInput.addEventListener("keypress", function(event) {
     const charCode = event.charCode;
 
@@ -209,7 +209,7 @@ partdirigidoInput.addEventListener("focus", function() {
     partdirigidoError.style.display = "none"; // Ocultar mensaje de error al enfocar el campo
 });
 //Hasta aqui llega validad partdirigido
-
+*/
 let registrarEntrenador = async()=>{
     console.log("CAMPOS")
     let campos = {};
@@ -316,16 +316,6 @@ let registrarEntrenador = async()=>{
             },
             body: JSON.stringify(campos) 
         });
-        
-        /*if (peticion.ok) {
-            alert("Entrenador registrado exitosamente.");
-            // Aquí puedes agregar lógica adicional, como limpiar el formulario o redirigir a otra página
-            document.querySelector("form").reset(); // Limpiar el formulario
-            // También puedes ocultar los mensajes de error si es necesario
-            document.getElementById("cedulaError").style.display = "none"; // Ocultar el mensaje de error
-        } else {
-            alert("Error al registrar el Entrenador. Intente nuevamente.");
-        }*/
 
         if(!peticion.ok){
             const errorMessage = await peticion.json();
