@@ -11,18 +11,19 @@ public class Administrador extends Usuario{
 
 	private String especializacion;
 
-	public Administrador(String nombre, int cedula, String sexo, int edad, String nacionalidad, String correo,
-			long telefono, String rol, float sueldo, String stlaboral, int experencia, String username,
-			String contrasena, String especializacion) {
-		
-		super(nombre, cedula, sexo, edad, nacionalidad, correo, telefono, rol, sueldo, stlaboral, experencia, username,
-				contrasena);
-		
+	//Constructor
+	public Administrador(String especializacion, String password, String username, String nombre, int cedula, String sexo, 
+						int edad, String nacionalidad, String correo, long telefono, String rol, float sueldo, 
+						String stlaboral, int experiencia) {
+        
+		super(password, username, nombre, cedula, sexo, edad, nacionalidad, correo, telefono, rol, sueldo, stlaboral, experiencia);
+        
 		this.especializacion = especializacion;
-	}
+    }
 
 	public Administrador() {}
 
+	//Getters and Setters
 	public String getEspecializacion() {
 		return especializacion;
 	}

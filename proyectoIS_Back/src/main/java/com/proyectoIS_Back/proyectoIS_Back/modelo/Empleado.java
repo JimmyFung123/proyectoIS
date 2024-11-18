@@ -15,10 +15,10 @@ public class Empleado extends Persona{
 	private String rol;
 	private float sueldo;
 	private String stlaboral;
-	private int experencia; //AÑOS DE EXPERENCIA DEL EMPLEADO
-	
-	public Empleado(String nombre, int cedula, String sexo, int edad, String nacionalidad, 
-			String correo, long telefono,String rol, float sueldo, String stlaboral, int experencia) {
+	private int experiencia; //AÑOS DE experiencia DEL EMPLEADO
+
+	public Empleado(String nombre, int cedula, String sexo, int edad, String nacionalidad, String correo, 
+					long telefono, String rol, float sueldo, String stlaboral, int experiencia) {
 		
 		super(nombre, cedula, sexo, edad, nacionalidad);
 		
@@ -27,7 +27,7 @@ public class Empleado extends Persona{
 		this.rol = rol;
 		this.sueldo = sueldo;
 		this.stlaboral = stlaboral;
-		this.experencia = experencia;
+		this.experiencia = experiencia;
 	}
 
 	public Empleado() {}
@@ -68,10 +68,10 @@ public class Empleado extends Persona{
 	}
 
 	public int getExperencia() {
-		return experencia;
+		return experiencia;
 	}
-	public void setExperencia(int experencia) {
-		this.experencia = experencia;
+	public void setExperencia(int experiencia) {
+		this.experiencia = experiencia;
 	}
 	
 	

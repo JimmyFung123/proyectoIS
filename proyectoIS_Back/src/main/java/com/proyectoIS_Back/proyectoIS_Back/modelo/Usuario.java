@@ -13,21 +13,21 @@ import jakarta.persistence.Table;
 public class Usuario extends Empleado{
 	
     private String username;
-    private String contrasena;
+    private String password;
 	
-    public Usuario(String nombre, int cedula, String sexo, int edad, String nacionalidad, 
-    		String correo, long telefono,String rol, float sueldo, String stlaboral, 
-    		int experencia, String username , String contrasena) {
-		
-    	super(nombre, cedula, sexo, edad, nacionalidad, correo, telefono, rol, sueldo, stlaboral, experencia);
-		
-		this.username = username;
-		this.contrasena = contrasena;
-	}
-
 	//constructor
+    public Usuario(String password, String username, String nombre, int cedula, String sexo, int edad, String nacionalidad,
+					String correo, long telefono, String rol, float sueldo, String stlaboral, int experiencia) {
+        
+		super(nombre, cedula, sexo, edad, nacionalidad, correo, telefono, rol, sueldo, stlaboral, experiencia);
+        
+		this.password = password;
+        this.username = username;
+    }
+
 	public Usuario() {}
 
+	//Getters and Setters
 	public String getUsername() {
 		return username;
 	}
@@ -35,11 +35,11 @@ public class Usuario extends Empleado{
 		this.username = username;
 	}
     
-	public String getContrasena() {
-		return contrasena;
+	public String getpassword() {
+		return password;
 	}
-	public void setContrasena(String contrasena) {
-		this.contrasena = contrasena;
+	public void setpassword(String password) {
+		this.password = password;
 	}
     
 }

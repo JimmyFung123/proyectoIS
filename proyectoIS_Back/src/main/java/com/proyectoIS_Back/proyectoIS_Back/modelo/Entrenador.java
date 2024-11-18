@@ -11,22 +11,25 @@ public class Entrenador extends Usuario{
 
 	private String stcontraro; //STATUS DEL CONTRATO
 	private long partdirigido; //PARTIDOS DIRIGIDOS POR EL ENTRENADOR
-	private String equipoentrenando;
+	private String entrenandoEquipo;
 
-	public Entrenador(String nombre, int cedula, String sexo, int edad, String nacionalidad, String correo,
-			long telefono, String rol, float sueldo, String stlaboral, int experencia, String username,
-			String contrasena, String stcontraro, long partdirigido, String equipoentrenando) {
-		
-		super(nombre, cedula, sexo, edad, nacionalidad, correo, telefono, rol, sueldo, stlaboral, experencia, username,
-				contrasena);
-		
-		this.stcontraro = stcontraro;
-		this.partdirigido = partdirigido;
-		this.equipoentrenando = equipoentrenando;
-	}
+	//Constructor
+
+	public Entrenador(String entrenandoEquipo, long partdirigido, String stcontraro, String password, String username, 
+						String nombre, int cedula, String sexo, int edad, String nacionalidad, String correo, 
+						long telefono, String rol, float sueldo, String stlaboral, int experiencia) {
+        
+		super(password, username, nombre, cedula, sexo, edad, nacionalidad, correo, telefono, rol, 
+				sueldo, stlaboral, experiencia);
+        
+		this.entrenandoEquipo = entrenandoEquipo;
+        this.partdirigido = partdirigido;
+        this.stcontraro = stcontraro;
+    }
 
 	public Entrenador() {}
 
+	//Getters and Setters
 	public String getStcontraro() {
 		return stcontraro;
 	}
@@ -41,13 +44,11 @@ public class Entrenador extends Usuario{
 		this.partdirigido = partdirigido;
 	}
 
-	public String getEquipoentrenando() {
-		return equipoentrenando;
+	public String getentrenandoEquipo() {
+		return entrenandoEquipo;
 	}
-	public void setEquipoentrenando(String equipoentrenando) {
-		this.equipoentrenando = equipoentrenando;
+	public void setentrenandoEquipo(String entrenandoEquipo) {
+		this.entrenandoEquipo = entrenandoEquipo;
 	}
-	
-	
-	
+
 }

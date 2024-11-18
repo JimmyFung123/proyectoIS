@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="administrador-formulario.css">
+    <title>Formulario Administrador</title>
+</head>
+<body>
+    <form>
+        <div>
+            <h1>Registrar Administrador</h1>
+            <div>
+                <div>
+                    <label for="nombre">Nombre</label>
+                    <input 
+                        type="text" 
+                        name="nombre" 
+                        id="nombre"
+                        placeholder="Juan Martinez"
+                    >
+                </div>
+
+                <div>
+                    <label for="cedula">Cédula</label>
+                    <input 
+                        type="number" 
+                        name="cedula" 
+                        id="cedula"
+                        placeholder="123456789"
+                    >
+                </div>
+
+                <div>
+                    <label for="sexo">Sexo</label>
+                    <select name="sexo" id="sexo">
+                        <option value="Masculino">Masculino</option>
+                        <option value="Femenino">Femenino</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="edad">Edad</label>
+                    <input 
+                        type="number" 
+                        name="edad" 
+                        id="edad"
+                        min="20" max="80"
+                        placeholder="30"
+                    >
+                </div>
+
+                <div>
+                    <label for="nacionalidad">Nacionalidad</label>
+                    <input 
+                        type="text" 
+                        name="nacionalidad" 
+                        id="nacionalidad"
+                        maxlength="25"
+                        placeholder="Colombiano"
+                    >
+                </div>
+
+                <div>
+                    <label for="email">Correo Electrónico</label>
+                    <input 
+                        type="email" 
+                        name="email" 
+                        id="email"
+                        placeholder="juanmartinez@gmail.com"
+                    >
+                </div>
+
+                <div>
+                    <label for="telefono">Teléfono</label>
+                    <input 
+                        type="tel" 
+                        name="telefono" 
+                        id="telefono"
+                        placeholder="1234567890"
+                    >
+                </div>
+
+                <div>
+                    <label for="rol">Rol</label>
+                    <input 
+                        type="text" 
+                        id="rol"
+                        value="Administrador"
+                        readonly
+                    >
+                </div>
+
+                <div>
+                    <label for="sueldo">Sueldo</label>
+                    <input 
+                        type="number" 
+                        name="sueldo" 
+                        id="sueldo"
+                        step="0.01"
+                        min="25.50" max="1500.00"
+                        placeholder="55.25"
+                    >
+                </div>
+
+                <div>
+                    <label for="stlaboral">Estado Laboral</label>
+                    <select name="stLaboral" id="stlaboral">
+                        <option value="Activo">Activo</option>
+                        <option value="Jubilado">Jubilado</option>
+                        <option value="Enfermo">Enfermo</option>
+                        <option value="Permiso por Maternidad">Permiso por Maternidad</option>
+                        <option value="Discapacidad">Discapacidad</option>
+                        <option value="Despedido">Despedido</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="experiencia">Experiencia</label>
+                    <input 
+                        type="number" 
+                        name="experiencia" 
+                        id="experiencia"
+                        min="0" max="60"
+                        step="0"
+                        placeholder="15"
+                    >
+                </div>
+
+                <div>
+                    <label for="especializacion">Especialización</label>
+                    <select name="especializacion" id="especializacion">
+                        <option value="Gestión Financiera">Gestión Financiera</option>
+                        <option value="Marketing y Comunidad">Marketing y Comunidad</option>
+                        <option value="Contratación y Gestión de Jugadores">Contratación y Gestión de Jugadores</option>
+                        <option value="Operación del Estadio">Operación del Estadio</option>
+                        <option value="Desarrollo de Juveniles">Desarrollo de Juveniles</option>
+                        <option value="Innovacón y Digitalización">Innovacón y Digitalización</option>
+                        <option value="Relaciones Comerciales">Relaciones Comerciales</option>
+                        <option value="Gestión del Personal">Gestión del Personal</option>
+                        <option value="Planificación estratégica">Planificación estratégica</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <button id="btnAdministrador">Registrar</button>
+    </form>
+    <script src="administrador-formulario.js"></script>
+</body>
+</html>
