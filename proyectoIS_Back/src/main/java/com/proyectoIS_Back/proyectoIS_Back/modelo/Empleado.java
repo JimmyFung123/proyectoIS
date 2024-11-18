@@ -16,12 +16,10 @@ public class Empleado extends Persona{
 	private float sueldo;
 	private String stlaboral;
 	private int experiencia; //AÑOS DE experiencia DEL EMPLEADO
-
-	public Empleado(String nombre, int cedula, String sexo, int edad, String nacionalidad, String correo, 
-					long telefono, String rol, float sueldo, String stlaboral, int experiencia) {
-		
+	
+	public Empleado(String nombre, int cedula, String sexo, int edad, String nacionalidad, String correo, long telefono,
+			String rol, float sueldo, String stlaboral, int experiencia) {
 		super(nombre, cedula, sexo, edad, nacionalidad);
-		
 		this.correo = correo;
 		this.telefono = telefono;
 		this.rol = rol;
@@ -35,6 +33,7 @@ public class Empleado extends Persona{
 	public String getCorreo() {
 		return correo;
 	}
+
 	public void setCorreo(String correo) {
 		this.correo = correo;
 	}
@@ -42,6 +41,7 @@ public class Empleado extends Persona{
 	public long getTelefono() {
 		return telefono;
 	}
+
 	public void setTelefono(long telefono) {
 		this.telefono = telefono;
 	}
@@ -49,6 +49,7 @@ public class Empleado extends Persona{
 	public String getRol() {
 		return rol;
 	}
+
 	public void setRol(String rol) {
 		this.rol = rol;
 	}
@@ -56,6 +57,7 @@ public class Empleado extends Persona{
 	public float getSueldo() {
 		return sueldo;
 	}
+
 	public void setSueldo(float sueldo) {
 		this.sueldo = sueldo;
 	}
@@ -63,16 +65,18 @@ public class Empleado extends Persona{
 	public String getStlaboral() {
 		return stlaboral;
 	}
+
 	public void setStlaboral(String stlaboral) {
 		this.stlaboral = stlaboral;
 	}
 
-	public int getExperencia() {
+	public int getExperiencia() {
 		return experiencia;
 	}
-	public void setExperencia(int experiencia) {
+
+	public void setExperiencia(int experiencia) {
 		this.experiencia = experiencia;
 	}
-	
+
 	
 }

@@ -12,27 +12,22 @@ public class Entrenador extends Usuario{
 	private String stcontraro; //STATUS DEL CONTRATO
 	private long partdirigido; //PARTIDOS DIRIGIDOS POR EL ENTRENADOR
 	private String entrenandoEquipo;
-
-	//Constructor
-
-	public Entrenador(String entrenandoEquipo, long partdirigido, String stcontraro, String password, String username, 
-						String nombre, int cedula, String sexo, int edad, String nacionalidad, String correo, 
-						long telefono, String rol, float sueldo, String stlaboral, int experiencia) {
-        
-		super(password, username, nombre, cedula, sexo, edad, nacionalidad, correo, telefono, rol, 
-				sueldo, stlaboral, experiencia);
-        
+	public Entrenador(String nombre, int cedula, String sexo, int edad, String nacionalidad, String correo,
+			long telefono, String rol, float sueldo, String stlaboral, int experiencia, String username,
+			String password, String stcontraro, long partdirigido, String entrenandoEquipo) {
+		super(nombre, cedula, sexo, edad, nacionalidad, correo, telefono, rol, sueldo, stlaboral, experiencia, username,
+				password);
+		this.stcontraro = stcontraro;
+		this.partdirigido = partdirigido;
 		this.entrenandoEquipo = entrenandoEquipo;
-        this.partdirigido = partdirigido;
-        this.stcontraro = stcontraro;
-    }
+	}
 
-	public Entrenador() {}
+	public Entrenador(){}
 
-	//Getters and Setters
 	public String getStcontraro() {
 		return stcontraro;
 	}
+
 	public void setStcontraro(String stcontraro) {
 		this.stcontraro = stcontraro;
 	}
@@ -40,15 +35,18 @@ public class Entrenador extends Usuario{
 	public long getPartdirigido() {
 		return partdirigido;
 	}
+
 	public void setPartdirigido(long partdirigido) {
 		this.partdirigido = partdirigido;
 	}
 
-	public String getentrenandoEquipo() {
+	public String getEntrenandoEquipo() {
 		return entrenandoEquipo;
 	}
-	public void setentrenandoEquipo(String entrenandoEquipo) {
+
+	public void setEntrenandoEquipo(String entrenandoEquipo) {
 		this.entrenandoEquipo = entrenandoEquipo;
 	}
 
+	
 }

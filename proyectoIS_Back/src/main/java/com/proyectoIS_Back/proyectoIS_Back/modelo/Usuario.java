@@ -14,32 +14,31 @@ public class Usuario extends Empleado{
 	
     private String username;
     private String password;
-	
-	//constructor
-    public Usuario(String password, String username, String nombre, int cedula, String sexo, int edad, String nacionalidad,
-					String correo, long telefono, String rol, float sueldo, String stlaboral, int experiencia) {
-        
+
+	public Usuario(String nombre, int cedula, String sexo, int edad, String nacionalidad, String correo, long telefono,
+			String rol, float sueldo, String stlaboral, int experiencia, String username, String password) {
 		super(nombre, cedula, sexo, edad, nacionalidad, correo, telefono, rol, sueldo, stlaboral, experiencia);
-        
+		this.username = username;
 		this.password = password;
-        this.username = username;
-    }
+	}
 
-	public Usuario() {}
+	public Usuario(){}
 
-	//Getters and Setters
 	public String getUsername() {
 		return username;
 	}
+
 	public void setUsername(String username) {
 		this.username = username;
 	}
-    
-	public String getpassword() {
+
+	public String getPassword() {
 		return password;
 	}
-	public void setpassword(String password) {
+
+	public void setPassword(String password) {
 		this.password = password;
 	}
-    
+
+	
 }

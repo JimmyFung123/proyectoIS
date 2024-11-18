@@ -30,19 +30,13 @@ public class Persona {
 		this.edad = edad;
 		this.nacionalidad = nacionalidad;
 	}
-
+	
 	public Persona() {}
-
-	public Long getId() {
-		return id;
-	}
-	public void setId(Long id) {
-		this.id = id;
-	}
 
 	public String getNombre() {
 		return nombre;
 	}
+
 	public void setNombre(String nombre) {
 		this.nombre = nombre;
 	}
@@ -50,6 +44,7 @@ public class Persona {
 	public int getCedula() {
 		return cedula;
 	}
+
 	public void setCedula(int cedula) {
 		this.cedula = cedula;
 	}
@@ -57,6 +52,7 @@ public class Persona {
 	public String getSexo() {
 		return sexo;
 	}
+
 	public void setSexo(String sexo) {
 		this.sexo = sexo;
 	}
@@ -64,6 +60,7 @@ public class Persona {
 	public int getEdad() {
 		return edad;
 	}
+
 	public void setEdad(int edad) {
 		this.edad = edad;
 	}
@@ -71,9 +68,10 @@ public class Persona {
 	public String getNacionalidad() {
 		return nacionalidad;
 	}
+
 	public void setNacionalidad(String nacionalidad) {
 		this.nacionalidad = nacionalidad;
 	}
-	
+
 	
 }
