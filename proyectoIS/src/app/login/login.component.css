@@ -1,119 +1,167 @@
-*{
-    margin: 0;
-    padding: 0;
-    font-family: arial;
-    color: #fff;
-}
-
-body{
-    width: 100vw;
-    height: 100vw;
-    background: #081b29;
-    display: grid;
-    justify-content: center;
-    align-content: center;
-}
-
-::-webkit-input-placeholder{
-    color: #eee;
-}
-
-.wrapper{
+.sidebar-form {
+    display: flex;
+    font-family:"Cabin", sans-serif;
+    overflow: hidden;
+    width: 100%;
+    flex-direction: row;
+    height: 100%;
+  }
+  
+  .sidebar {
+    width: 200px;
+    background: linear-gradient(145deg, #22ac50, #000000);
+    color: #ffffff;
+    transition: all 0.3s ease;
     position: relative;
-    width: 800px;
-    height: 65vh;
-    display: grid;
-    grid-template-columns: 2fr 2fr;
-    border: 3px solid #00ffff;
-    box-shadow: 0 0 50px 0 #00a6bc;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+  }
+  
+  .sidebar.collapsed {
+    width: 70px;
+  }
+  
+  
+  
+  .logo-section {
+    padding: 20px;
+    text-align: center;
+  }
+  
+  .logo {
+    width: 61px;
+    height: 84px;
+    border-radius: 10px;
+    object-fit: cover;
+  }
+
+  @media (max-width: 768px) {
+    .sidebar {
+      position: fixed;
+      z-index: 1000;
+    }
+    
+    .formbold-main-wrapper {
+      margin-left: 70px;
+    }
+    
+    .sidebar:not(.collapsed) {
+      transform: translateX(0);
+    }
+    
+    .sidebar.collapsed {
+      transform: translateX(-100%);
+    }
+  }
+
+  .sidebar-form{
+    font-family: cabin;
 }
 
-.banner{
-    position: absolute;
-    top: 0; right: 0;
-    width: 450px; height: 100%;
-    background: linear-gradient(to right, #0ef, #c800ff);
-    clip-path: polygon(0 0, 100% 0, 100% 100%, 60% 100%);
-    padding-right: 70px;
-    text-align: right;
+  #cuadroLogin {
+    background-color: rgb(255, 255, 255);
+    padding: 20px;
+    display: flex;
+    width: 35%;
+    margin-left: auto;
+    margin-right: auto;
+    flex-direction: column;
+    border-radius: 30px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  }
+
+  #camposLogin {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    list-style: none;
+  }
+
+  body {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    align-items: flex-end;
+    background-color: #f5f6fa;
+    height: auto;
+    font-family:"Cabin", sans-serif;
 }
 
-.wel_text{
-    position: relative;
-    top: 50px;
-    bottom: 10px;
-    font-size: 40px;
-    margin-top: -50px;
-    line-height: 60px;
-}
-
-.para{
-    position: relative;
-    bottom: 200px; right: 150px;
-    margin-top: 10px;
-    font-size: 25px;
-    line-height: 24px;
-    letter-spacing: normal;
-}
-
-.imgCentral{
-    position: absolute;
-    top: -15px; right: -20px; 
-    width: 260px; 
-}
-
-.form{
+#items {
+    list-style: none;
+    margin-top: auto;
+    margin-bottom: auto;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    align-items: center;
+    gap: 40px;
 }
 
-.title{
-    font-size: 35px;
+.input {
+    border-radius: 20px;
+    height: 40px;
+    width: 65%;
+    padding: 7px;
+    border: 0.2px solid rgb(122, 122, 122);
+    box-shadow: 8px 8px 10px rgba(34, 172, 80, 0.2);
+    margin-right: 25px;
 }
 
-.inp{
-    padding-bottom: 10px;
-    border-bottom: 2px solid #eee;
-}
-
-.input{
-    border: none;
+input:focus {
     outline: none;
-    background: none;
-    width: 260px;
-    margin-top: 40px;
-    padding-right: 10px;
-    font-size: 17px;
-    color: #0ef;
 }
 
-.btn{
-    border: none; outline: none;
-    width: 288px;
-    margin-top: 25px;
-    padding: 10px 0;
-    font-size: 20px;
-    border-radius: 40px;
-    letter-spacing: 1px;
+#tituloLogin {
+    margin-bottom: -40px;
+    margin-top: 50px;
+}
+
+#tituloUAP {
+    display: flex;
+    justify-content: center;
+}
+
+#boton {
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: calc(30% - 20px);
+    align-items: center;
+    list-style: none;
+    height: 40px;
+    width: calc(100% - 35px);
+    border-radius: 10px;
     cursor: pointer;
-    background: linear-gradient(45deg, #0ef, #c800ff);
+    transition: background-color 0.2s;
+    border: none;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    background-color: rgb(34, 172, 80);
+    color: rgb(245, 245, 245);
     font-weight: bold;
 }
 
-.footer{
-    margin-top: 15px;
-    margin-left: 30px;
-    letter-spacing: 0.5px;
-    font-size: 14px;
+#boton:hover {
+    background-color: #2fdb69;
 }
 
-.link{
-    color: #0ef;
-    text-decoration: none;
+.cabin-fuente {
+    font-family: "Cabin", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-variation-settings:"wdth" 100;
+  }
+
+  html, body {
+    height: 100%;
+    font-family: "Cabin", sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+main {
+    display: flex;
+    flex: 1;
+    padding: 30px;
+}
+
+@font-face {
+    font-family:cabin;
+    src: url("/front-proyecto/public/Cabin-VariableFont_wdth,wght.ttf");
 }

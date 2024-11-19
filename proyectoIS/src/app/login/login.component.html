@@ -1,31 +1,43 @@
-<!DOCTYPE html>
 <html lang="en">
+    <link rel="stylesheet" href="login.component.css">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="login.component.css">
+    <script src="https://kit.fontawesome.com/14bdab9544.js" crossorigin="anonymous"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+
     <title>Login web</title>
 </head>
 <body>
-    <div class="wrapper">
-        <form action="" class="form">
-            <h1 class="title">Login</h1>
-            <div class="inp">
-                <input type="text" name="" id="" class="input" placeholder="Usuario" required>
-                <i class="fa-solid fa-user"></i>
+    <main>
+        <div class="sidebar">
+      
+            <div class="sidebar-content">
+              <div class="logo-section">
+                <img src="/proyectoIS/public/logotemplateUAP10.png" alt="Union Atletico Paraiso" class="logo">
+                <h3 class="title">Unión Atlético Paraíso</h3>
+              </div>
             </div>
-            <div class="inp">
-                <input type="password" name="" id="" class="input" placeholder="Contraseña" required>
-                <i class="fa-solid fa-lock"></i>
+        </div>  
+        <section id="cuadroLogin">
+            <div  id="tituloUAP">
+                <h1>U.A.P. Control System</h1>
             </div>
-            <button class="btn" onclick="iniciarSeccion()">Iniciar sesión</button>
-        </form>
-        <div></div>
-        <div class="banner">
-            <h1 class="wel_text">BIENVENIDOS</h1>
-            <h1 class="para">U.A.P <br>System Control</h1>
-            <img class="imgCentral" src="balonPared.png">
-        </div>
-    </div>
+            <ul id="items">
+                <li id="tituloLogin">
+                    <h1>Login</h1>
+                </li>
+                <li id="usuarioLi">
+                    <input  id="campoUsuario" type="text" name="" class="input" placeholder="Usuario" required>
+                    <i class="fa-solid fa-user"></i>
+                </li>
+                <li id="passwordLi">
+                    <input  id="campoPassword" type="password" name="" class="input" placeholder="Contraseña" required>
+                    <i class="fa-solid fa-lock"></i>
+                </li>
+            </ul>
+            <button id="boton" class="btn" onclick="iniciarSeccion()">Iniciar sesión</button>
+        </section>
+    </main>
 </body>
 </html>

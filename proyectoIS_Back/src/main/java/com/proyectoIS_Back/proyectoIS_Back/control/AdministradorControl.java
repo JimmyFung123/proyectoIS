@@ -20,31 +20,31 @@ import com.proyectoIS_Back.proyectoIS_Back.servicio.AdministradorServicio;
 @RequestMapping(path = "api/administrador")
 @CrossOrigin
 public class AdministradorControl {
-	
-	@Autowired
-	private AdministradorServicio administradorServicio;
 
-	public AdministradorControl(AdministradorServicio administradorServicio) {
-		this.administradorServicio = administradorServicio;
-	}
-	
-	@GetMapping()
-	public List<Administrador> obtenerAdministrador(){
-		return administradorServicio.getAdministrador();
-	}
+    @Autowired
+    private AdministradorServicio administradorServicio;
 
-	@GetMapping("/{id}")
-	public Optional<Administrador> obtenerAdministradorID(@PathVariable long id){
-		return administradorServicio.getAdministradorByID(id);
-	}
-	
-	@PostMapping("/save")
-	public Administrador guardarAdministrador(@RequestBody Administrador administrador) {
-		return administradorServicio.guardarAdministrador(administrador);
-	}
-	
-	@PutMapping("/update")
-	public Administrador modificAdministrador(@RequestBody Administrador administrador) {
-		return administradorServicio.guardarAdministrador(administrador);
-	}
+    public AdministradorControl(AdministradorServicio administradorServicio) {
+        this.administradorServicio = administradorServicio;
+    }
+
+    @GetMapping()
+    public List<Administrador> obtenerAdministrador() {
+        return administradorServicio.getAdministrador();
+    }
+
+    @GetMapping("/{id}")
+    public Optional<Administrador> obtenerAdministradorID(@PathVariable long id) {
+        return administradorServicio.getAdministradorByID(id);
+    }
+
+    @PostMapping("/save")
+    public Administrador guardarAdministrador(@RequestBody Administrador administrador) {
+        return administradorServicio.guardarAdministrador(administrador);
+    }
+
+    @PutMapping("/update")
+    public Administrador modificAdministrador(@RequestBody Administrador administrador) {
+        return administradorServicio.guardarAdministrador(administrador);
+    }
 }
