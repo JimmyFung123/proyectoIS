@@ -12,66 +12,73 @@ import jakarta.persistence.Table;
 @Table(name = "tbl_persona")
 @Inheritance(strategy = InheritanceType.JOINED)
 public class Persona {
-	
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Long id;
-	
-	private String nombre;
-	private int cedula;
-	private String sexo;
-	private int edad;
-	private String nacionalidad;
-	
-	public Persona(String nombre, int cedula, String sexo, int edad, String nacionalidad) {
-		this.nombre = nombre;
-		this.cedula = cedula;
-		this.sexo = sexo;
-		this.edad = edad;
-		this.nacionalidad = nacionalidad;
-	}
-	
-	public Persona() {}
 
-	public String getNombre() {
-		return nombre;
-	}
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-	public void setNombre(String nombre) {
-		this.nombre = nombre;
-	}
+    private String nombre;
+    private int cedula;
+    private String sexo;
+    private int edad;
+    private String nacionalidad;
 
-	public int getCedula() {
-		return cedula;
-	}
+    public Persona(String nombre, int cedula, String sexo, int edad, String nacionalidad) {
+        this.nombre = nombre;
+        this.cedula = cedula;
+        this.sexo = sexo;
+        this.edad = edad;
+        this.nacionalidad = nacionalidad;
+    }
 
-	public void setCedula(int cedula) {
-		this.cedula = cedula;
-	}
+    public Persona() {
+    }
 
-	public String getSexo() {
-		return sexo;
-	}
+    public Long getId() {
+        return id;
+    }
 
-	public void setSexo(String sexo) {
-		this.sexo = sexo;
-	}
+    public void setId(Long id) {
+        this.id = id;
+    }
 
-	public int getEdad() {
-		return edad;
-	}
+    public String getNombre() {
+        return nombre;
+    }
 
-	public void setEdad(int edad) {
-		this.edad = edad;
-	}
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
 
-	public String getNacionalidad() {
-		return nacionalidad;
-	}
+    public int getCedula() {
+        return cedula;
+    }
 
-	public void setNacionalidad(String nacionalidad) {
-		this.nacionalidad = nacionalidad;
-	}
+    public void setCedula(int cedula) {
+        this.cedula = cedula;
+    }
 
-	
+    public String getSexo() {
+        return sexo;
+    }
+
+    public void setSexo(String sexo) {
+        this.sexo = sexo;
+    }
+
+    public int getEdad() {
+        return edad;
+    }
+
+    public void setEdad(int edad) {
+        this.edad = edad;
+    }
+
+    public String getNacionalidad() {
+        return nacionalidad;
+    }
+
+    public void setNacionalidad(String nacionalidad) {
+        this.nacionalidad = nacionalidad;
+    }
 }
