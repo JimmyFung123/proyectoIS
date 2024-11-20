@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -19,26 +20,31 @@ import com.proyectoIS_Back.proyectoIS_Back.servicio.PersonalServicio;
 @RequestMapping(path = "api/personal")
 @CrossOrigin
 public class PersonalControl {
-	
-	@Autowired
-	private PersonalServicio personalServicio;
 
-	public PersonalControl(PersonalServicio personalServicio) {
-		this.personalServicio = personalServicio;
-	}
-	
-	@GetMapping()
-	public List<Personal> obtenerPersonal(){
-		return personalServicio.getPersonal();
-	}
+    @Autowired
+    private PersonalServicio personalServicio;
 
-	@GetMapping("/{id}")
-    public Optional<Personal> obtenerPersonalPorID(@PathVariable long id){
+    public PersonalControl(PersonalServicio personalServicio) {
+        this.personalServicio = personalServicio;
+    }
+
+    @GetMapping()
+    public List<Personal> obtenerPersonal() {
+        return personalServicio.getPersonal();
+    }
+
+    @GetMapping("/{id}")
+    public Optional<Personal> obtenerPersonalPorID(@PathVariable long id) {
         return personalServicio.getPersonalByID(id);
     }
-	
-	@PostMapping("/save")
-	public Personal guardarPersonal(@RequestBody Personal personal) {
-		return personalServicio.guardarPersonal(personal);
-	}
+
+    @PostMapping("/save")
+    public Personal guardarPersonal(@RequestBody Personal personal) {
+        return personalServicio.guardarPersonal(personal);
+    }
+
+    @PutMapping("/update")
+    public Personal modificarPersonal(@RequestBody Personal personal) {
+        return personalServicio.guardarPersonal(personal);
+    }
 }

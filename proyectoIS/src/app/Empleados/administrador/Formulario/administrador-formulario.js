@@ -49,3 +49,7 @@ let registrarAdministrador = async()=>{
     }
   
 };
+
+function volver(){
+    window.history.back(); //Regresa a la página anterior
+}

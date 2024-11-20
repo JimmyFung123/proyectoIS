@@ -29,7 +29,7 @@ let listarAdministrador = async () =>{
             <td>${admin.sueldo}</td>
             <td>
             <i onClick="consultarAdministradores(${admin.id})" class="material-icons button read">Consultar</i>
-            <i onClick="" class="material-icons button edit">Editar</i>
+            <i onClick="editarAdministrador(${admin.id})" class="material-icons button edit">Editar</i>
             <i onClick="" class="material-icons button delete">Borrar</i>
             <i onClick="crearUsuario(${admin.id})" class="material-icons button">Usuario</i>
             </td>
@@ -47,6 +47,11 @@ let listarAdministrador = async () =>{
 let consultarAdministradores = (id) =>{
     // Abrir una nueva ventana con el archivo consultaradministrador.html y pasar el ID del administrador en la URL
     window.location.href = `administrador-consultar.html?id=${id}`;
+}
+
+let editarAdministrador= (id) =>{
+    // Abrir una nueva ventana con el archivo editaradministrador.html y pasar el ID del administrador en la URL
+    window.location.href = `administrador-editar.html?id=${id}`
 }
 
 let crearUsuario = (id) =>{
