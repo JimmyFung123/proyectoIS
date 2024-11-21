@@ -22,7 +22,7 @@ import com.proyectoIS_Back.proyectoIS_Back.servicio.PersonalServicio;
 public class PersonalControl {
 
     @Autowired
-    private PersonalServicio personalServicio;
+    private final PersonalServicio personalServicio;
 
     public PersonalControl(PersonalServicio personalServicio) {
         this.personalServicio = personalServicio;

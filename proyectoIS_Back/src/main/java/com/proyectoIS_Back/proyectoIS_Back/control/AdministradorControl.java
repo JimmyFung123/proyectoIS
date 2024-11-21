@@ -5,6 +5,7 @@ import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -22,7 +23,7 @@ import com.proyectoIS_Back.proyectoIS_Back.servicio.AdministradorServicio;
 public class AdministradorControl {
 
     @Autowired
-    private AdministradorServicio administradorServicio;
+    private final AdministradorServicio administradorServicio;
 
     public AdministradorControl(AdministradorServicio administradorServicio) {
         this.administradorServicio = administradorServicio;
@@ -46,5 +47,10 @@ public class AdministradorControl {
     @PutMapping("/update")
     public Administrador modificAdministrador(@RequestBody Administrador administrador) {
         return administradorServicio.guardarAdministrador(administrador);
+    }
+
+    @DeleteMapping("/delete/{id}")
+    public void eliminarAdministrador(@PathVariable long id) {
+        administradorServicio.eliminarAdministrador(id);
     }
 }
