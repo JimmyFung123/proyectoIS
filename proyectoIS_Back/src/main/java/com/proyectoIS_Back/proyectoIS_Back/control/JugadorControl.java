@@ -70,4 +70,6 @@ public class JugadorControl {
 	public Jugador actualizarJugador(@RequestBody Jugador jugador) {
 		return (jugadorRepositorio.save(jugador));
 	}
+
+	//Bruno y Jimmy estuvieron aqui
 }
