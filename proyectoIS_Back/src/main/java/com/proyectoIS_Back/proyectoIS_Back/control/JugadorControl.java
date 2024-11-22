@@ -71,5 +71,5 @@ public class JugadorControl {
 		return (jugadorRepositorio.save(jugador));
 	}
 
-	//Bruno y Jimmy estuvieron aqui
+	//Bruno y Jimmy estuvieron aqui 2.0
 }
