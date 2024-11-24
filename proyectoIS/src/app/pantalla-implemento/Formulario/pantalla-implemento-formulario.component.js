@@ -4,6 +4,79 @@ boton.addEventListener("click", evento=>{
     registrarImplemento();
 });
 
+let verificarNombre = document.getElementById("nombre");
+
+verificarNombre.addEventListener("keypress",function(event){
+    const charCode = event.charCode;
+
+    if((charCode < 65 || charCode > 90) && (charCode <97 || charCode>122)&&(charCode!=32)){
+        event.preventDefault();
+    }
+
+    if(verificarNombre.value.length >= 20){
+        event.preventDefault();
+    }
+})
+
+let verificarTipo = document.getElementById("tipo");
+
+verificarTipo.addEventListener("keypress",function(event){
+    const charCode = event.charCode;
+
+    if((charCode < 65 || charCode > 90) && (charCode <97 || charCode>122)&&(charCode!=32)){
+        event.preventDefault();
+    }
+
+    if(verificarTipo.value.length >= 15){
+        event.preventDefault();
+    }
+})
+
+let verificarMaterial = document.getElementById("material");
+
+verificarMaterial.addEventListener("keypress",function(event){
+    const charCode = event.charCode;   
+    if((charCode < 65 || charCode > 90) && (charCode <97 || charCode>122)&&(charCode!=32)){
+        event.preventDefault();
+    }
+    
+    if(verificarMaterial.value.length >= 20){
+        event.preventDefault();
+    }
+})
+
+let verificarMarca = document.getElementById("marca");
+
+verificarMarca.addEventListener("keypress",function(event){
+    const charCode = event.charCode;
+
+    if((charCode < 65 || charCode > 90) && (charCode <97 || charCode>122)&&(charCode!=32)){
+        event.preventDefault();
+    }
+
+    if(verificarMarca.value.length >= 20){
+        event.preventDefault();
+    }
+})
+
+let verificarCantidad = document.getElementById("cantidad");
+let cantidadErrada = document.getElementById("cantidadError");
+
+/*verificarCantidad.addEventListener("blur",function(){
+    const cantValue = parseInt(verificarCantidad.value);
+
+    if(isNaN(cantValue)|| cantValue<0 || cant>40){
+        cantidadErrada.style.display = "inline";
+    }
+    else{
+        cantidadErrada.style.display = "none";
+    }
+})
+
+/*verificarCantidad.addEventListener("focus",function(){
+    cantidadErrada.style.display = "none";
+})*/
+
 let registrarImplemento = async()=>{
 
 let campos = {};
