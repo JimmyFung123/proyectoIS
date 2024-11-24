@@ -41,4 +41,12 @@ public class AdministradorServicio {
         //Eliminar el administrador
         administradorRepositorio.deleteById(id);
     }
+
+    /* public boolean existeAdministrador(int cel, String correo) {
+
+        boolean existeCedula = administradorRepositorio.existsByCedula(cel);
+        boolean existeCorreo = administradorRepositorio.existsByEmail(correo);
+
+        return existeCedula || existeCorreo;
+    }*/
 }
