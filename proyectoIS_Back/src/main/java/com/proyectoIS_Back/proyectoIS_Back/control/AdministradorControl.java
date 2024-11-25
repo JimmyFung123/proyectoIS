@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -12,9 +13,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-
 import com.proyectoIS_Back.proyectoIS_Back.modelo.Administrador;
 import com.proyectoIS_Back.proyectoIS_Back.servicio.AdministradorServicio;
 
@@ -55,8 +54,21 @@ public class AdministradorControl {
         administradorServicio.eliminarAdministrador(id);
     }
 
-    /*@PostMapping("/existe")
-    public boolean existeDatosAdministrador(@RequestParam int cedula, @RequestParam String correo) {
-        return administradorServicio.existeAdministrador(cedula, correo);
-    }*/
+    @GetMapping("/exist1/{cedula}")
+    public ResponseEntity<Boolean> verificarCedula(@PathVariable Long cedula) {
+        boolean existe = administradorServicio.existeAdministradorCedula(cedula);
+        return ResponseEntity.ok(existe);
+    }
+
+    @GetMapping("/exist2/{correo}")
+    public ResponseEntity<Boolean> verificarCorreo(@PathVariable String correo) {
+        boolean existe = administradorServicio.existeAdministradorCorreo(correo);
+        return ResponseEntity.ok(existe);
+    }
+
+    @GetMapping("/exist3/{telefono}")
+    public ResponseEntity<Boolean> verificarTelefono(@PathVariable long telefono) {
+        boolean existe = administradorServicio.existeAdministradorTelefono(telefono);
+        return ResponseEntity.ok(existe);
+    }
 }

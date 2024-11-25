@@ -46,7 +46,13 @@ let registrarAdministrador = async()=>{
             valid = false;
             valido1 = false;
         }else{
-            campos.cedula = parseInt(cedulaValue);
+            const exist1 = await verificarCampos(Number(cedulaValue),"",0,1);
+            if(exist1){
+                mensajeError += "La cédula ya existe.\n";
+                valid = false;
+            }else{
+                campos.cedula = Number(cedulaValue);
+            }
         }
 
         //Agregando el valor al campo.sexo
@@ -76,10 +82,12 @@ let registrarAdministrador = async()=>{
             mensajeError += "La nacionalidad no puede estar vacía.\n";
             valid = false;
         }else {
-            campos.nacionalidad = nacionalidadInput.value;
-            if(!nacionalidadRegex.test(campos.nacionalidad)){
+            
+            if(!nacionalidadRegex.test(nacionalidadInput.value)){
                 mensajeError += "La nacionalidad solo puede contener letras, espacios y/o guiones.\n";
                 valid = false;
+            }else{
+                campos.nacionalidad = nacionalidadInput.value;
             }
         }
 
@@ -94,7 +102,13 @@ let registrarAdministrador = async()=>{
             mensajeError += "El correo electrónico debe tener el formato: ejemplo@dominio.com.\n"
             valid = false;
         }else{
-            campos.correo = correoInput.value;
+            const exist2 = await verificarCampos(0,correoInput.value,0,2)
+            if(exist2){
+                mensajeError += "El correo electrónico ya existe.\n"
+                valid = false;
+            }else{
+                campos.correo = correoInput.value;
+            }
         }
 
         //Validación del campo telefono
@@ -112,7 +126,13 @@ let registrarAdministrador = async()=>{
                 mensajeError += "El teléfono no permite letras, ni caracteres especiales y solo se permiten 10 digitos. Y los prefijos que se deben de usar son 412, 414, 416, 424 y 426.\n"; 
                 valido3 = false;
             }else{
-                campos.telefono = Number(telefonoInput.value);
+                const exist3 = await verificarCampos(0,"",Number(telefonoValue),3);
+                if(exist3){
+                    mensajeError += "El teléfono ya existe.\n"
+                    valido3 = false;
+                }else{
+                    campos.telefono = Number(telefonoValue);
+                }
             }
         }
 
@@ -169,28 +189,23 @@ let registrarAdministrador = async()=>{
             limpiarCampos(valido1, valido2, valido3, valido4, valido5); //Limpia los input tipo number y tel
             return; //Salir de la función sin registrar
         }else{
-            /*if(!await verifcarExistencia(campos)){
-                alert("El administrador ya existe");
-                return;
-            }else{*/
-                // Aquí se registrará el administrador
-                const peticion = await fetch('http://localhost:8085/api/administrador/save', {
-                    method: "POST",
-                    headers: {
-                        'Accept': 'application/json',
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify(campos),
-                });
+            // Aquí se registrará el administrador
+            const peticion = await fetch('http://localhost:8085/api/administrador/save', {
+                method: "POST",
+                headers: {
+                    'Accept': 'application/json',
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(campos),
+            });
 
-                if (!peticion.ok) {
-                    throw new Error('Error en la respuesta de la API');
-                }else{
-                    alert("Administrador registrado exitosamente");
-                }
+            if (!peticion.ok) {
+                throw new Error('Error en la respuesta de la API');
+            }else{
+                alert("Administrador registrado exitosamente");
+            }
 
-                location.reload();
-            /*}*/
+            location.reload();
         }
 
     } catch (error) {
@@ -383,28 +398,22 @@ function limpiarCampos(v1,v2,v3,v4,v5){
     }
 }
 
-function verifcarExistencia(campos){
-    return fetch('http://localhost:8085/api/administrador/existe',{
-        method: 'POST',
-        headers: {
-            'Accept': 'application/json',
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(campos.cedula, campos.correo),
-    })
-    .then(response => {
-        if(!response.ok){
-            throw new Error('Error en la respuesta del servidor');
-        }
-        return response.json();
-    })
-    .then(data => {
-        return data.exite;
-    })
-    .catch(error =>{
-        console.error('Error al verificar la existencia:', error);
-        return false;
-    })
+let verificarCampos = async (cedula, correo, telefono, num)=>{
+    
+    switch (num) {
+        case 1:
+            const respuesta = await fetch(`http://localhost:8085/api/administrador/exist1/${cedula}`);
+            return await respuesta.json(); //Retorna true o false para cedula
+        case 2:
+            const respuesta2 = await fetch(`http://localhost:8085/api/administrador/exist2/${correo}`);
+            return await respuesta2.json(); //Retorna true o falase para correo
+        case 3:
+            const respuesta3 = await fetch(`http://localhost:8085/api/administrador/exist3/${telefono}`);
+            return await respuesta3.json(); //Retorna true o false para telefono
+        default:
+            return false;
+    }
+    
 }
 
 function volver(){

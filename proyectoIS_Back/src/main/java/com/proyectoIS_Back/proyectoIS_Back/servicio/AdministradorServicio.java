@@ -42,11 +42,15 @@ public class AdministradorServicio {
         administradorRepositorio.deleteById(id);
     }
 
-    /* public boolean existeAdministrador(int cel, String correo) {
+    public boolean existeAdministradorCedula(Long cedula) {
+        return administradorRepositorio.existsByCedula(cedula);
+    }
 
-        boolean existeCedula = administradorRepositorio.existsByCedula(cel);
-        boolean existeCorreo = administradorRepositorio.existsByEmail(correo);
+    public boolean existeAdministradorCorreo(String correo) {
+        return administradorRepositorio.existsByCorreo(correo);
+    }
 
-        return existeCedula || existeCorreo;
-    }*/
+    public boolean existeAdministradorTelefono(Long telefono) {
+        return administradorRepositorio.existsByTelefono(telefono);
+    }
 }

@@ -8,9 +8,9 @@ import com.proyectoIS_Back.proyectoIS_Back.modelo.Administrador;
 @Repository
 public interface AdministradorRepositorio extends JpaRepository<Administrador, Long> {
 
-    //Método para verificar si el administrador existe mediante la cédula
-    /*boolean existsByCedula(int cedula);
+    boolean existsByCedula(Long cedula); //Verificar si exite la cédula
 
-    //Método para verificar si el administrador existe mediante el correo
-    boolean existsByEmail(String email);*/
+    boolean existsByCorreo(String correo); //Verificar si existe el correo
+
+    boolean existsByTelefono(Long telefono); //Verificar si existe el teléfono
 }

@@ -8,75 +8,75 @@ import jakarta.persistence.Table;
 @Entity(name = "empleado")
 @Table(name = "tbl_empleado")
 @Inheritance(strategy = InheritanceType.JOINED)
-public class Empleado extends Persona{
+public class Empleado extends Persona {
 
-	private String correo;
-	private long telefono;
-	private String rol;
-	private float sueldo;
-	private String stlaboral;
-	private int experiencia; //AÑOS DE experiencia DEL EMPLEADO
-	
-	public Empleado(String nombre, int cedula, String sexo, int edad, String nacionalidad, String correo, long telefono,
-			String rol, float sueldo, String stlaboral, int experiencia) {
-		super(nombre, cedula, sexo, edad, nacionalidad);
-		this.correo = correo;
-		this.telefono = telefono;
-		this.rol = rol;
-		this.sueldo = sueldo;
-		this.stlaboral = stlaboral;
-		this.experiencia = experiencia;
-	}
+    private String correo;
+    private long telefono;
+    private String rol;
+    private float sueldo;
+    private String stlaboral;
+    private int experiencia; //AÑOS DE experiencia DEL EMPLEADO
 
-	public Empleado() {}
+    public Empleado(String nombre, Long cedula, String sexo, int edad, String nacionalidad, String correo, long telefono,
+            String rol, float sueldo, String stlaboral, int experiencia) {
+        super(nombre, cedula, sexo, edad, nacionalidad);
+        this.correo = correo;
+        this.telefono = telefono;
+        this.rol = rol;
+        this.sueldo = sueldo;
+        this.stlaboral = stlaboral;
+        this.experiencia = experiencia;
+    }
 
-	public String getCorreo() {
-		return correo;
-	}
+    public Empleado() {
+    }
 
-	public void setCorreo(String correo) {
-		this.correo = correo;
-	}
+    public String getCorreo() {
+        return correo;
+    }
 
-	public long getTelefono() {
-		return telefono;
-	}
+    public void setCorreo(String correo) {
+        this.correo = correo;
+    }
 
-	public void setTelefono(long telefono) {
-		this.telefono = telefono;
-	}
+    public long getTelefono() {
+        return telefono;
+    }
 
-	public String getRol() {
-		return rol;
-	}
+    public void setTelefono(long telefono) {
+        this.telefono = telefono;
+    }
 
-	public void setRol(String rol) {
-		this.rol = rol;
-	}
+    public String getRol() {
+        return rol;
+    }
 
-	public float getSueldo() {
-		return sueldo;
-	}
+    public void setRol(String rol) {
+        this.rol = rol;
+    }
 
-	public void setSueldo(float sueldo) {
-		this.sueldo = sueldo;
-	}
+    public float getSueldo() {
+        return sueldo;
+    }
 
-	public String getStlaboral() {
-		return stlaboral;
-	}
+    public void setSueldo(float sueldo) {
+        this.sueldo = sueldo;
+    }
 
-	public void setStlaboral(String stlaboral) {
-		this.stlaboral = stlaboral;
-	}
+    public String getStlaboral() {
+        return stlaboral;
+    }
 
-	public int getExperiencia() {
-		return experiencia;
-	}
+    public void setStlaboral(String stlaboral) {
+        this.stlaboral = stlaboral;
+    }
 
-	public void setExperiencia(int experiencia) {
-		this.experiencia = experiencia;
-	}
+    public int getExperiencia() {
+        return experiencia;
+    }
 
-	
+    public void setExperiencia(int experiencia) {
+        this.experiencia = experiencia;
+    }
+
 }

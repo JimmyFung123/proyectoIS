@@ -4,147 +4,181 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="administrador-formulario.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/14bdab9544.js" crossorigin="anonymous"></script>
     <title>Formulario Administrador</title>
 </head>
 <body>
-    <form>
-        <div>
-            <h1>Registrar Administrador</h1>
-            <div>
-                <div>
-                    <label for="nombre" aria-label="Full Name">Nombre completo</label>
-                    <input 
-                        type="text" 
-                        name="nombre" 
-                        id="nombre"
-                        formControlName="name"
-                        aria-required="true"
-                        minlength="1" maxlength="30"
-                        placeholder="Juan Martinez"
+    <div class="sidebar-form">
+        <div class="sidebar">
+            <div class="sidebar-content">
+                <div class="logo-section">
+                    <img src="/proyectoIS/proyectoIS/public/logotemplateUAP10.png" 
+                        alt="Union Atletico Paraiso" class="logo"
                     >
+                    <h3 class="title">Unión Atlética Paraíso</h3>
                 </div>
-
-                <div>
-                    <label for="cedula">Cédula</label>
-                    <input 
-                        type="number" 
-                        name="cedula" 
-                        id="cedula"
-                        placeholder="123456789"
-                    >
-                </div>
-
-                <div>
-                    <label for="sexo">Sexo</label>
-                    <select name="sexo" id="sexo">
-                        <option value="Masculino">Masculino</option>
-                        <option value="Femenino">Femenino</option>
-                    </select>
-                </div>
-
-                <div>
-                    <label for="edad">Edad</label>
-                    <input 
-                        type="number" 
-                        name="edad" 
-                        id="edad"
-                        min="20" max="80"
-                        placeholder="30"
-                    >
-                </div>
-
-                <div>
-                    <label for="nacionalidad">Nacionalidad</label>
-                    <input 
-                        type="text" 
-                        name="nacionalidad" 
-                        id="nacionalidad"
-                        minlength="4" maxlength="25"
-                        placeholder="Colombiano"
-                    >
-                </div>
-
-                <div>
-                    <label for="email">Correo Electrónico</label>
-                    <input 
-                        type="email" 
-                        name="email" 
-                        id="email"
-                        placeholder="juanmartinez@gmail.com"
-                    >
-                </div>
-
-                <div>
-                    <label for="telefono">Teléfono</label>
-                    <input 
-                        type="tel" 
-                        name="telefono" 
-                        id="telefono"
-                        placeholder="4125489652"
-                    >
-                </div>
-
-                <div>
-                    <label for="rol">Rol</label>
-                    <input 
-                        type="text" 
-                        id="rol"
-                        value="Administrador"
-                        readonly
-                    >
-                </div>
-
-                <div>
-                    <label for="sueldo">Sueldo ($)</label>
-                    <input 
-                        type="number" 
-                        name="sueldo" 
-                        id="sueldo"
-                        step="0.01"
-                        min="3.60" max="3000.00"
-                        placeholder="55.25"
-                    >
-                </div>
-
-                <div>
-                    <label for="stlaboral">Estado Laboral</label>
-                    <select name="stlaboral" id="stlaboral">
-                        <option value="Activo">Activo</option>
-                        <option value="Jubilado">Jubilado</option>
-                        <option value="Enfermo">Enfermo</option>
-                        <option value="Permiso por Maternidad">Permiso por Maternidad</option>
-                        <option value="Discapacidad">Discapacidad</option>
-                    </select>
-                </div>
-
-                <div>
-                    <label for="experiencia">Experiencia (años)</label>
-                    <input 
-                        type="number" 
-                        name="experiencia" 
-                        id="experiencia"
-                        min="0" max="60"
-                        step="0"
-                        placeholder="15"
-                    >
-                </div>
-
-                <div>
-                    <label for="especializacion">Especialización</label>
-                    <select name="especializacion" id="especializacion">
-                        <option value="Gestión Financiera">Gestión Financiera</option>
-                        <option value="Marketing y Comunidad">Marketing y Comunidad</option>
-                        <option value="Contratación y Gestión">Contratación y Gestión de Jugadores</option>
-                        <option value="Mantenimiento del Estadio">Mantenimiento del Estadio</option>
-                        <option value="Entrenador y Técnico">Entrenador y Técnico</option>
-                        <option value="Gestión de Personal">Gestión de Personal</option>
-                    </select>
-                </div>
+                <nav class="navigation">
+                    <a href="#" class="nav-item"><i class="fa-solid fa-users"></i> <span>Plantilla</span></a>
+                    <a href="/proyectoIS/proyectoIS/src/app/Empleados/menu/menu.html" class="nav-item"><i class="fa-solid fa-user-tie"></i> <span>Empleados</span></a>
+                    <a href="#" class="nav-item"><i class="fa-regular fa-futbol"></i> <span>Implementos</span></a>
+                    <a href="#" class="nav-item"><i class="fa-solid fa-person-running"></i> <span>Entrenamientos</span></a>
+                    <a href="#" class="nav-item"><i class="fa-solid fa-user"></i> <span>Usuarios</span></a>
+                </nav>
             </div>
         </div>
-        <button id="btnAdministrador">Registrar</button>
-    </form>
-    <button id="boton" onclick="volver()">Volver</button>
+
+        <form class="formbold-main-wrapper">
+            <div class="formbold-form-wrapper">
+                <div class="formbold-input-flex">
+                    <h1>Registrar Administrador</h1>
+                    <div class="form-columns">
+                        
+                        <div class="form-group">
+                            <label for="nombre" aria-label="Full Name" class="formbold-form-label">Nombre completo</label>
+                            <input 
+                                type="text" 
+                                name="nombre" 
+                                id="nombre"
+                                formControlName="name"
+                                aria-required="true"
+                                minlength="1" maxlength="30"
+                                placeholder="Juan Martinez"
+                                class="formbold-form-input"
+                            >
+                        </div>
+        
+                        <div class="form-group">
+                            <label for="cedula" class="formbold-form-label">Cédula</label>
+                            <input 
+                                type="number" 
+                                name="cedula" 
+                                id="cedula"
+                                placeholder="123456789"
+                                class="formbold-form-input"
+                            >
+                        </div>
+        
+                        <div class="form-group">
+                            <label for="sexo" class="formbold-form-label">Sexo</label>
+                            <select name="sexo" id="sexo">
+                                <option value="Masculino">Masculino</option>
+                                <option value="Femenino">Femenino</option>
+                            </select>
+                        </div>
+        
+                        <div class="form-group">
+                            <label for="edad" class="formbold-form-label">Edad</label>
+                            <input 
+                                type="number" 
+                                name="edad" 
+                                id="edad"
+                                min="20" max="80"
+                                placeholder="30"
+                                class="formbold-form-input"
+                            >
+                        </div>
+        
+                        <div class="form-group">
+                            <label for="nacionalidad" class="formbold-form-label">Nacionalidad</label>
+                            <input 
+                                type="text" 
+                                name="nacionalidad" 
+                                id="nacionalidad"
+                                minlength="4" maxlength="25"
+                                placeholder="Colombiano"
+                                class="formbold-form-input"
+                            >
+                        </div>
+        
+                        <div class="form-group">
+                            <label for="email" class="formbold-form-label" id="labelEmail">Email</label>
+                            <input 
+                                type="email" 
+                                name="email" 
+                                id="email"
+                                placeholder="juanmartinez@gmail.com"
+                                class="formbold-form-input"
+                            >
+                        </div>
+        
+                        <div class="form-group">
+                            <label for="telefono" class="formbold-form-label">Teléfono</label>
+                            <label id="num" class="formbold-form-label">+58</label>
+                            <input 
+                                type="tel" 
+                                name="telefono" 
+                                id="telefono"
+                                placeholder="4125489652"
+                                class="formbold-form-input"
+                            >
+                        </div>
+        
+                        <div class="form-group">
+                            <label for="rol" class="formbold-form-label">Rol</label>
+                            <input 
+                                type="text" 
+                                id="rol"
+                                value="Administrador"
+                                readonly
+                                class="formbold-form-input"
+                            >
+                        </div>
+        
+                        <div class="form-group">
+                            <label for="sueldo" class="formbold-form-label" id="label">Sueldo ($)</label>
+                            <input 
+                                type="number" 
+                                name="sueldo" 
+                                id="sueldo"
+                                step="0.01"
+                                min="3.60" max="3000.00"
+                                placeholder="55.25"
+                                class="formbold-form-input"
+                            >
+                        </div>
+        
+                        <div class="form-group">
+                            <label for="stlaboral" class="formbold-form-label" id="label">Estado Laboral</label>
+                            <select name="stlaboral" id="stlaboral">
+                                <option value="Activo">Activo</option>
+                                <option value="Enfermo">Enfermo</option>
+                                <option value="Permiso por Maternidad">Permiso por Maternidad</option>
+                                <option value="Discapacidad">Discapacidad</option>
+                            </select>
+                        </div>
+        
+                        <div class="form-group">
+                            <label for="experiencia" class="formbold-form-label" id="label">Experiencia (años)</label>
+                            <input 
+                                type="number" 
+                                name="experiencia" 
+                                id="experiencia"
+                                min="0" max="60"
+                                step="0"
+                                placeholder="15"
+                                class="formbold-form-input"
+                            >
+                        </div>
+        
+                        <div class="form-group">
+                            <label for="especializacion" class="formbold-form-label" id="label">Especialización</label>
+                            <select name="especializacion" id="especializacion">
+                                <option value="Gestión Financiera">Gestión Financiera</option>
+                                <option value="Marketing y Comunidad">Marketing y Comunidad</option>
+                                <option value="Contratación y Gestión">Contratación y Gestión de Jugadores</option>
+                                <option value="Mantenimiento del Estadio">Mantenimiento del Estadio</option>
+                                <option value="Entrenador y Técnico">Entrenador y Técnico</option>
+                                <option value="Gestión de Personal">Gestión de Personal</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+    <button id="btnVolver" onclick="volver()">Volver</button>
+    <button id="btnAdministrador">Registrar</button>
     <script src="administrador-formulario.js"></script>
 </body>
 </html>

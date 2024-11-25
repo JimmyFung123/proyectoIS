@@ -18,12 +18,12 @@ public class Persona {
     private Long id;
 
     private String nombre;
-    private int cedula;
+    private Long cedula;
     private String sexo;
     private int edad;
     private String nacionalidad;
 
-    public Persona(String nombre, int cedula, String sexo, int edad, String nacionalidad) {
+    public Persona(String nombre, Long cedula, String sexo, int edad, String nacionalidad) {
         this.nombre = nombre;
         this.cedula = cedula;
         this.sexo = sexo;
@@ -50,11 +50,11 @@ public class Persona {
         this.nombre = nombre;
     }
 
-    public int getCedula() {
+    public Long getCedula() {
         return cedula;
     }
 
-    public void setCedula(int cedula) {
+    public void setCedula(Long cedula) {
         this.cedula = cedula;
     }
 

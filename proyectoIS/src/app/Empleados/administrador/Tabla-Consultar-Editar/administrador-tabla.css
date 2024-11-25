@@ -2,10 +2,6 @@ td:first-child {
     padding: 0 15px 0 20px;
 }
 
-#formularioConsutarJugador{
-    visibility: hidden;
-}
-
 .cabin-fuente {
     font-family: "Cabin", sans-serif;
     font-optical-sizing: auto;
@@ -166,20 +162,23 @@ input:focus, textarea:focus {
 }
 
 button {
-    width: 100%;
+    position: relative;
+    bottom: 100px;
+    left: 420px;
+    width: 20%;
     padding: 14px;
     background-color: #22ac50;
     color: white;
     border: none;
     border-radius: 8px;
-    font-size: 16px;
+    font-size: 20px;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.3s ease;
 }
   
 button:hover {
-    background-color: #22ac50;
+    background-color: #0c963a;
     transform: translateY(-2px);
 }
   
@@ -187,6 +186,35 @@ button:disabled {
     background-color: #bdc3c7;
     cursor: not-allowed;
 } 
+
+.btnRegistrar{
+    display: inline-block;
+    position: relative;
+    bottom: 100px;
+    left: 700px;
+    width: 20%;
+    padding: 14px;
+    background-color: #22ac50;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    text-decoration: none;
+}
+
+.btnRegistrar:hover{
+    background-color: #0c963a;
+    transform: translateY(-2px);
+}
+
+.btnRegistrar:disabled{
+    background-color: #bdc3c7;
+    cursor: not-allowed;
+}
 
 @media (max-width: 768px) {
     .formbold-main-wrapper  {

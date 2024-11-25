@@ -23,7 +23,7 @@ async function cargarAdministrador() {
             document.getElementById("sexo").value = administrador.sexo;
             document.getElementById("edad").value = administrador.edad;
             document.getElementById("nacionalidad").value = administrador.nacionalidad;
-            document.getElementById("correo").value = administrador.correo;
+            document.getElementById("email").value = administrador.correo;
             document.getElementById("telefono").value = administrador.telefono;
             document.getElementById("rol").value = administrador.rol;
             document.getElementById("sueldo").value = administrador.sueldo;

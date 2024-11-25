@@ -7,79 +7,85 @@ import jakarta.persistence.Table;
 @Entity(name = "jugador")
 @Table(name = "tbl_jugador")
 @PrimaryKeyJoinColumn(name = "id", referencedColumnName = "id")
-public class Jugador extends Persona{
-	
-	private String posicion;
-	private int dorsal;
-	private float peso;
-	private float altura;
-	private int tarjetaRoja;
-	private int tarjetaAmarilla;
-	private int titulos;
-	
-	public Jugador(String nombre, int cedula, String sexo, int edad, String nacionalidad, String posicion, int dorsal,
-			float peso, float altura, int tarjetaRoja, int tarjetaAmarilla, int titulos) {
-		super(nombre, cedula, sexo, edad, nacionalidad);
-		this.posicion = posicion;
-		this.dorsal = dorsal;
-		this.peso = peso;
-		this.altura = altura;
-		this.tarjetaRoja = tarjetaRoja;
-		this.tarjetaAmarilla = tarjetaAmarilla;
-		this.titulos = titulos;
-	}
-	
-	public Jugador() {}
+public class Jugador extends Persona {
 
-	public String getPosicion() {
-		return posicion;
-	}
-	public void setPosicion(String posicion) {
-		this.posicion = posicion;
-	}
+    private String posicion;
+    private int dorsal;
+    private float peso;
+    private float altura;
+    private int tarjetaRoja;
+    private int tarjetaAmarilla;
+    private int titulos;
 
-	public int getDorsal() {
-		return dorsal;
-	}
-	public void setDorsal(int dorsal) {
-		this.dorsal = dorsal;
-	}
+    public Jugador(String nombre, Long cedula, String sexo, int edad, String nacionalidad, String posicion, int dorsal,
+            float peso, float altura, int tarjetaRoja, int tarjetaAmarilla, int titulos) {
+        super(nombre, cedula, sexo, edad, nacionalidad);
+        this.posicion = posicion;
+        this.dorsal = dorsal;
+        this.peso = peso;
+        this.altura = altura;
+        this.tarjetaRoja = tarjetaRoja;
+        this.tarjetaAmarilla = tarjetaAmarilla;
+        this.titulos = titulos;
+    }
 
-	public float getPeso() {
-		return peso;
-	}
-	public void setPeso(float peso) {
-		this.peso = peso;
-	}
+    public Jugador() {
+    }
 
-	public float getAltura() {
-		return altura;
-	}
-	public void setAltura(float altura) {
-		this.altura = altura;
-	}
+    public String getPosicion() {
+        return posicion;
+    }
 
-	public int getTarjetaRoja() {
-		return tarjetaRoja;
-	}
-	public void setTarjetaRoja(int tarjetaRoja) {
-		this.tarjetaRoja = tarjetaRoja;
-	}
+    public void setPosicion(String posicion) {
+        this.posicion = posicion;
+    }
 
-	public int getTarjetaAmarilla() {
-		return tarjetaAmarilla;
-	}
-	public void setTarjetaAmarilla(int tarjetaAmarilla) {
-		this.tarjetaAmarilla = tarjetaAmarilla;
-	}
+    public int getDorsal() {
+        return dorsal;
+    }
 
-	public int getTitulos() {
-		return titulos;
-	}
-	public void setTitulos(int titulos) {
-		this.titulos = titulos;
-	}
-	
-	
+    public void setDorsal(int dorsal) {
+        this.dorsal = dorsal;
+    }
+
+    public float getPeso() {
+        return peso;
+    }
+
+    public void setPeso(float peso) {
+        this.peso = peso;
+    }
+
+    public float getAltura() {
+        return altura;
+    }
+
+    public void setAltura(float altura) {
+        this.altura = altura;
+    }
+
+    public int getTarjetaRoja() {
+        return tarjetaRoja;
+    }
+
+    public void setTarjetaRoja(int tarjetaRoja) {
+        this.tarjetaRoja = tarjetaRoja;
+    }
+
+    public int getTarjetaAmarilla() {
+        return tarjetaAmarilla;
+    }
+
+    public void setTarjetaAmarilla(int tarjetaAmarilla) {
+        this.tarjetaAmarilla = tarjetaAmarilla;
+    }
+
+    public int getTitulos() {
+        return titulos;
+    }
+
+    public void setTitulos(int titulos) {
+        this.titulos = titulos;
+    }
 
 }
