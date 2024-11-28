@@ -7,5 +7,5 @@ import com.proyectoIS_Back.proyectoIS_Back.modelo.Jugador;
 
 @Repository
 public interface JugadorRepositorio extends JpaRepository<Jugador, Long>{
-
+    boolean existsByCedula(Long cedula);
 }
