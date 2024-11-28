@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
 import com.proyectoIS_Back.proyectoIS_Back.modelo.Administrador;
 import com.proyectoIS_Back.proyectoIS_Back.servicio.AdministradorServicio;
 
@@ -53,6 +54,7 @@ public class AdministradorControl {
     public void eliminarAdministrador(@PathVariable long id) {
         administradorServicio.eliminarAdministrador(id);
     }
+    //hola
 
     @GetMapping("/exist1/{cedula}")
     public ResponseEntity<Boolean> verificarCedula(@PathVariable Long cedula) {
