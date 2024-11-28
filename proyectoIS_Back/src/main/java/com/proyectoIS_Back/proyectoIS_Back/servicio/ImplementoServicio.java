@@ -34,4 +34,8 @@ public class ImplementoServicio {
     public void  delete(long id){
         implementoRepositorio.deleteById(id);
     }
+
+    public boolean nombreExistente(String nombre){
+        return implementoRepositorio.isNombreExiste(nombre);
+    }
 }
