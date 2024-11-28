@@ -32,12 +32,12 @@ public class ImplementoControl {
 	
     @GetMapping()
     public List<Implemento> getAllImplementos(){
-        return implementoServicio.getImplentos();
+        return implementoServicio.getImplementos();
     }
     //consigue todos los implementos 
     @GetMapping("/{id}")
     public Optional<Implemento> getImplementoPorid(@PathVariable long id){
-        return implementoServicio.getImplento(id);
+        return implementoServicio.getImplemento(id);
     }
     
     @PostMapping("/crearimplemento")
@@ -47,7 +47,7 @@ public class ImplementoControl {
 
     @DeleteMapping("/eliminar/{id}")
     public void  borrarImplemento(@PathVariable long id){
-        implementoServicio.delete(id);
+        implementoServicio.deleteImplemento(id);
     }
 
     @PutMapping("/update")
