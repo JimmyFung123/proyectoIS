@@ -13,42 +13,42 @@ import jakarta.persistence.EntityNotFoundException;
 
 @Service
 public class EntrenadorServicio {
-	
-	@Autowired
-	private EntrenadorRepositorio entrenadorRepositorio;
 
-	public EntrenadorServicio(EntrenadorRepositorio entrenadorRepositorio) {
-		this.entrenadorRepositorio = entrenadorRepositorio;
-	}
-	
-	public List<Entrenador> getEntrenador(){
-		return entrenadorRepositorio.findAll();
-	}
-	
-	public Optional<Entrenador> getEntrenadorByID(long id){
-		return entrenadorRepositorio.findById(id);
-	}
-	
-	public Entrenador guardarEntrenador(Entrenador entrenador){
-		return entrenadorRepositorio.save(entrenador);
-	}
+    @Autowired
+    private EntrenadorRepositorio entrenadorRepositorio;
 
-	public void deleteEntrenador(Long id){
-		if (!entrenadorRepositorio.existsById(id)) {
-			throw new EntityNotFoundException("Entrenador no encontrado con ID: " + id);
-		}
-		entrenadorRepositorio.deleteById(id);
-	}
+    public EntrenadorServicio(EntrenadorRepositorio entrenadorRepositorio) {
+        this.entrenadorRepositorio = entrenadorRepositorio;
+    }
 
-	public boolean existeEntrenadorCedula(Long cedula){
-		return entrenadorRepositorio.existsByCedula(cedula);
-	}
+    public List<Entrenador> getEntrenador() {
+        return entrenadorRepositorio.findAll();
+    }
 
-	public boolean existeEntrenadorCorreo(String correo){
+    public Optional<Entrenador> getEntrenadorByID(long id) {
+        return entrenadorRepositorio.findById(id);
+    }
+
+    public Entrenador guardarEntrenador(Entrenador entrenador) {
+        return entrenadorRepositorio.save(entrenador);
+    }
+
+    public void eliminarEntrenador(Long id) {
+        if (!entrenadorRepositorio.existsById(id)) {
+            throw new EntityNotFoundException("Entrenador no encontrado con ID: " + id);
+        }
+        entrenadorRepositorio.deleteById(id);
+    }
+
+    public boolean existeEntrenadorCedula(Long cedula) {
+        return entrenadorRepositorio.existsByCedula(cedula);
+    }
+
+    public boolean existeEntrenadorCorreo(String correo) {
         return entrenadorRepositorio.existsByCorreo(correo);
     }
 
-	public boolean existeEntrenadorTelefono(Long telefono){
+    public boolean existeEntrenadorTelefono(Long telefono) {
         return entrenadorRepositorio.existsByTelefono(telefono);
     }
 }
