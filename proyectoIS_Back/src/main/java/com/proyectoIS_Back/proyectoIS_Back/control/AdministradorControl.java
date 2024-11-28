@@ -46,7 +46,7 @@ public class AdministradorControl {
     }
 
     @PutMapping("/update")
-    public Administrador modificAdministrador(@RequestBody Administrador administrador) {
+    public Administrador modificarAdministrador(@RequestBody Administrador administrador) {
         return administradorServicio.guardarAdministrador(administrador);
     }
 

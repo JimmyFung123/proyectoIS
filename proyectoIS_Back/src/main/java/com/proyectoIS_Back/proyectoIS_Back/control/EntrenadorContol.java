@@ -21,30 +21,30 @@ import com.proyectoIS_Back.proyectoIS_Back.servicio.EntrenadorServicio;
 @CrossOrigin
 public class EntrenadorContol {
 
-	@Autowired
-	private EntrenadorServicio entrenadorServicio;
+    @Autowired
+    private EntrenadorServicio entrenadorServicio;
 
-	public EntrenadorContol(EntrenadorServicio entrenadorServicio) {
-		this.entrenadorServicio = entrenadorServicio;
-	}
-	
-	@GetMapping()
-	public List<Entrenador> obtenerEntrenador(){
-		return entrenadorServicio.getEntrenador();
-	}
+    public EntrenadorContol(EntrenadorServicio entrenadorServicio) {
+        this.entrenadorServicio = entrenadorServicio;
+    }
 
-	@GetMapping("/{id}")
-	public Optional<Entrenador> getEntrenadorById(@PathVariable long id){
-		return entrenadorServicio.getEntrenadorByID(id);
-	}
-	
-	@PostMapping("/save")
-	public Entrenador guardarEntrenador(@RequestBody Entrenador entrenador) {
-		return entrenadorServicio.guardarEntrenador(entrenador);
-	}
-	
-	@PutMapping("/update")
-	public Entrenador modificEntrenador(@RequestBody Entrenador entrenador) {
-		return entrenadorServicio.guardarEntrenador(entrenador);
-	}
+    @GetMapping()
+    public List<Entrenador> obtenerEntrenador() {
+        return entrenadorServicio.getEntrenador();
+    }
+
+    @GetMapping("/{id}")
+    public Optional<Entrenador> getEntrenadorById(@PathVariable long id) {
+        return entrenadorServicio.getEntrenadorByID(id);
+    }
+
+    @PostMapping("/save")
+    public Entrenador guardarEntrenador(@RequestBody Entrenador entrenador) {
+        return entrenadorServicio.guardarEntrenador(entrenador);
+    }
+
+    @PutMapping("/update")
+    public Entrenador modificarEntrenador(@RequestBody Entrenador entrenador) {
+        return entrenadorServicio.guardarEntrenador(entrenador);
+    }
 }
