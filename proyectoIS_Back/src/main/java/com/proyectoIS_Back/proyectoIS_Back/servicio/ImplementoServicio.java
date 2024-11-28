@@ -31,7 +31,7 @@ public class ImplementoServicio {
     public void saveImplemento(Implemento implemento){
         implementoRepositorio.save(implemento);
     }
-    public void  delete(long id){
+    public void  deleteImplemento(long id){
         implementoRepositorio.deleteById(id);
     }
 
