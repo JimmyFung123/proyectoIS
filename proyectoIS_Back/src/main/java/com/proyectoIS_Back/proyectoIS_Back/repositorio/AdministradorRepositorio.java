@@ -13,4 +13,6 @@ public interface AdministradorRepositorio extends JpaRepository<Administrador, L
     boolean existsByCorreo(String correo); //Verificar si existe el correo
 
     boolean existsByTelefono(Long telefono); //Verificar si existe el teléfono
+
+    boolean existsByUsername(String username); //Verificar si existe el username
 }

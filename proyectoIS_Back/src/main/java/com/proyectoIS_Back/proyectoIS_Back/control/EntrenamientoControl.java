@@ -80,5 +80,8 @@ public class EntrenamientoControl {
 		}
 	}
 
-	
+	public ResponseEntity<Boolean> verificarNombreDeEntrenamiento(@PathVariable String nombre){
+		boolean existe = entrenamientoRepositorio.isNombreEntrenamientoExiste(nombre);
+        return ResponseEntity.ok(existe);
+	}
 }

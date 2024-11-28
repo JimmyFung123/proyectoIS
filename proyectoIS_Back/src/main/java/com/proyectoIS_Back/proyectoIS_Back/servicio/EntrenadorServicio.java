@@ -9,6 +9,8 @@ import org.springframework.stereotype.Service;
 import com.proyectoIS_Back.proyectoIS_Back.modelo.Entrenador;
 import com.proyectoIS_Back.proyectoIS_Back.repositorio.EntrenadorRepositorio;
 
+import jakarta.persistence.EntityNotFoundException;
+
 @Service
 public class EntrenadorServicio {
 	
@@ -30,4 +32,23 @@ public class EntrenadorServicio {
 	public Entrenador guardarEntrenador(Entrenador entrenador){
 		return entrenadorRepositorio.save(entrenador);
 	}
+
+	public void deleteEntrenador(Long id){
+		if (!entrenadorRepositorio.existsById(id)) {
+			throw new EntityNotFoundException("Entrenador no encontrado con ID: " + id);
+		}
+		entrenadorRepositorio.deleteById(id);
+	}
+
+	public boolean existeEntrenadorCedula(Long cedula){
+		return entrenadorRepositorio.existsByCedula(cedula);
+	}
+
+	public boolean existeEntrenadorCorreo(String correo){
+        return entrenadorRepositorio.existsByCorreo(correo);
+    }
+
+	public boolean existeEntrenadorTelefono(Long telefono){
+        return entrenadorRepositorio.existsByTelefono(telefono);
+    }
 }

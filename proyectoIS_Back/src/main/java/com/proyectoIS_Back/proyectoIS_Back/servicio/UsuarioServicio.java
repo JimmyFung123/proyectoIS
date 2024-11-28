@@ -27,7 +27,4 @@ public class UsuarioServicio {
 		return usuarioRepositorio.findById(id);
 	}
 	
-	public Usuario guardarUsuario(Usuario usuario) {
-		return usuarioRepositorio.save(usuario);
-	}
 }

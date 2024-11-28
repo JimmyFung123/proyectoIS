@@ -30,4 +30,23 @@ public class PersonalServicio {
 	public Personal guardarPersonal(Personal personal) {
 		return personalRepositorio.save(personal);
 	}
+
+	public void eliminarPersonal(long id){
+		if(!personalRepositorio.existsById(id)){
+			throw new RuntimeException("El empleado no existe");
+		}
+		personalRepositorio.deleteById(id);
+	}
+
+	public boolean existePersonalCedula(Long cedula){
+		return personalRepositorio.existsByCedula(cedula);
+	}
+
+	public boolean existePersonalCorreo(String correo){
+        return personalRepositorio.existsByCorreo(correo);
+    }
+
+	public boolean existePersonalTelefono(Long telefono){
+        return personalRepositorio.existsByTelefono(telefono);
+    }
 }

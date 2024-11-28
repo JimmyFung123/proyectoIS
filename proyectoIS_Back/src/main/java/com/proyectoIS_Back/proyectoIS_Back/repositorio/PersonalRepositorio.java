@@ -8,5 +8,11 @@ import com.proyectoIS_Back.proyectoIS_Back.modelo.Personal;
 
 @Repository
 public interface PersonalRepositorio extends JpaRepository<Personal, Long>{
+    boolean existsByCedula(Long cedula); //Verificar si exite la cédula
 
+    boolean existsByCorreo(String correo); //Verificar si existe el correo
+
+    boolean existsByTelefono(Long telefono); //Verificar si existe el teléfono
+
+    boolean existsByUsername(String username); //Verificar si existe el username
 }

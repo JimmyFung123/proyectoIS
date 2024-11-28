@@ -30,5 +30,9 @@ public class EntrenamientoServicio {
 	public Entrenamiento guardarEntrenamiento(Entrenamiento entrenamiento) {
 		return entrenamientoRepositorio.save(entrenamiento);
 	}
+
+	public boolean existeEntrenamientoPorNombre(String nombre) {
+        return entrenamientoRepositorio.isNombreEntrenamientoExiste(nombre);
+    }
 	
 }

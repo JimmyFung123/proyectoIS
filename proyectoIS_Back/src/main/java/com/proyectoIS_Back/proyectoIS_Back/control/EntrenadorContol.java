@@ -4,7 +4,9 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -46,5 +48,29 @@ public class EntrenadorContol {
     @PutMapping("/update")
     public Entrenador modificarEntrenador(@RequestBody Entrenador entrenador) {
         return entrenadorServicio.guardarEntrenador(entrenador);
+    }
+
+
+    @DeleteMapping("/delete/{id}")
+    public void eliminarEntrenador(@RequestBody Long id){
+        entrenadorServicio.deleteEntrenador(id);
+    }
+
+    @GetMapping("/exist/{cedula}")
+    public ResponseEntity<Boolean> verificarCedula(@PathVariable Long cedula) {
+        boolean existe = entrenadorServicio.existeEntrenadorCedula(cedula);
+        return ResponseEntity.ok(existe);
+    }
+
+    @GetMapping("/exist/{correo}")
+    public ResponseEntity<Boolean> verificarCorreo(@PathVariable String correo) {
+        boolean existe = entrenadorServicio.existeEntrenadorCorreo(correo);
+        return ResponseEntity.ok(existe);
+    }
+
+    @GetMapping("/exist/{telefono}")
+    public ResponseEntity<Boolean> verificarTelefono(@PathVariable long telefono) {
+        boolean existe = entrenadorServicio.existeEntrenadorTelefono(telefono);
+        return ResponseEntity.ok(existe);
     }
 }

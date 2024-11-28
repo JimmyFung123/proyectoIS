@@ -4,7 +4,9 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -46,5 +48,28 @@ public class PersonalControl {
     @PutMapping("/update")
     public Personal modificarPersonal(@RequestBody Personal personal) {
         return personalServicio.guardarPersonal(personal);
+    }
+
+    @DeleteMapping("/delete/{id}")
+    public void eliminarPersonal(@PathVariable long id){
+        personalServicio.eliminarPersonal(id);
+    }
+
+    @GetMapping("/exist1/{cedula}")
+    public ResponseEntity<Boolean> verificarCedula(@PathVariable Long cedula) {
+        boolean existe = personalServicio.existePersonalCedula(cedula);
+        return ResponseEntity.ok(existe);
+    }
+
+    @GetMapping("/exist2/{correo}")
+    public ResponseEntity<Boolean> verificarCorreo(@PathVariable String correo) {
+        boolean existe = personalServicio.existePersonalCorreo(correo);
+        return ResponseEntity.ok(existe);
+    }
+
+    @GetMapping("/exist3/{telefono}")
+    public ResponseEntity<Boolean> verificarTelefono(@PathVariable long telefono) {
+        boolean existe = personalServicio.existePersonalTelefono(telefono);
+        return ResponseEntity.ok(existe);
     }
 }
