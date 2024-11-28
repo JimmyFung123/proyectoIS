@@ -20,11 +20,11 @@ public class ImplementoServicio {
 	}
 	
 	//consigue todos los objetos de la base de datos
-    public List<Implemento> getImplentos(){
+    public List<Implemento> getImplementos(){
     	return implementoRepositorio.findAll();
     }
     //consuigue el objeto implemento por su id 
-    public Optional<Implemento> getImplento(long id){
+    public Optional<Implemento> getImplemento(long id){
     	return implementoRepositorio.findById(id);
     }
 
