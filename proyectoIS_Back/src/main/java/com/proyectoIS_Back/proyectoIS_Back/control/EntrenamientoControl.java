@@ -77,6 +77,8 @@ public class EntrenamientoControl {
         }
     }
 
+    @CrossOrigin("http://127.0.0.1:5501")
+    @GetMapping("/api/existe/{nombre}")
     public ResponseEntity<Boolean> verificarNombreDeEntrenamiento(@PathVariable String nombre) {
         boolean existe = entrenamientoRepositorio.isNombreEntrenamientoExiste(nombre);
         return ResponseEntity.ok(existe);

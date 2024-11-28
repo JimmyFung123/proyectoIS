@@ -53,7 +53,7 @@ public class EntrenadorContol {
 
     @DeleteMapping("/delete/{id}")
     public void eliminarEntrenador(@RequestBody Long id){
-        entrenadorServicio.deleteEntrenador(id);
+        entrenadorServicio.eliminarEntrenador(id);
     }
 
     @GetMapping("/exist/{cedula}")
