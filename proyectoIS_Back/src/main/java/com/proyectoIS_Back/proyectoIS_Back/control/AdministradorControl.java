@@ -54,7 +54,6 @@ public class AdministradorControl {
     public void eliminarAdministrador(@PathVariable long id) {
         administradorServicio.eliminarAdministrador(id);
     }
-    //hola
 
     @GetMapping("/exist1/{cedula}")
     public ResponseEntity<Boolean> verificarCedula(@PathVariable Long cedula) {
