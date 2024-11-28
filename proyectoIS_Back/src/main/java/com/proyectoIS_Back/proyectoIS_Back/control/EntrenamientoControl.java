@@ -79,4 +79,6 @@ public class EntrenamientoControl {
 			return ResponseEntity.ok(opt.get());
 		}
 	}
+
+	
 }

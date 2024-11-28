@@ -67,5 +67,13 @@ public class JugadorControl {
         return (jugadorRepositorio.save(jugador));
     }
 
+    @CrossOrigin("http://127.0.0.1:5500")
+    @GetMapping("/api/jugador/exists/{cedula}")
+        public ResponseEntity<Boolean> verificarCedula(@PathVariable Long cedula) {
+        boolean existe = jugadorRepositorio.existsByCedula(cedula);
+        return ResponseEntity.ok(existe);
+    }
+
+
     //Bruno y Jimmy estuvieron aqui 2.0
 }
