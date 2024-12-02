@@ -5,8 +5,7 @@ import org.springframework.stereotype.Repository;
 
 import com.proyectoIS_Back.proyectoIS_Back.modelo.Implemento;
 
-
 @Repository
-public interface ImplementoRepositorio extends JpaRepository<Implemento, Long>{
-    boolean isNombreExiste (String nombre);
+public interface ImplementoRepositorio extends JpaRepository<Implemento, Long> {
+    //boolean isNombreExiste (String nombre);
 }

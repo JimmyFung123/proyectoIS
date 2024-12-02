@@ -4,7 +4,6 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -24,7 +23,7 @@ import com.proyectoIS_Back.proyectoIS_Back.servicio.EntrenadorServicio;
 public class EntrenadorContol {
 
     @Autowired
-    private EntrenadorServicio entrenadorServicio;
+    private final EntrenadorServicio entrenadorServicio;
 
     public EntrenadorContol(EntrenadorServicio entrenadorServicio) {
         this.entrenadorServicio = entrenadorServicio;
@@ -50,13 +49,12 @@ public class EntrenadorContol {
         return entrenadorServicio.guardarEntrenador(entrenador);
     }
 
-
     @DeleteMapping("/delete/{id}")
-    public void eliminarEntrenador(@RequestBody Long id){
+    public void eliminarEntrenador(@RequestBody Long id) {
         entrenadorServicio.eliminarEntrenador(id);
     }
 
-    @GetMapping("/exist/{cedula}")
+    /*@GetMapping("/exist/{cedula}")
     public ResponseEntity<Boolean> verificarCedula(@PathVariable Long cedula) {
         boolean existe = entrenadorServicio.existeEntrenadorCedula(cedula);
         return ResponseEntity.ok(existe);
@@ -69,8 +67,14 @@ public class EntrenadorContol {
     }
 
     @GetMapping("/exist/{telefono}")
-    public ResponseEntity<Boolean> verificarTelefono(@PathVariable long telefono) {
+    public ResponseEntity<Boolean> verificarTelefono(@PathVariable String telefono) {
         boolean existe = entrenadorServicio.existeEntrenadorTelefono(telefono);
         return ResponseEntity.ok(existe);
     }
+
+    @GetMapping("/exist/{username}")
+    public ResponseEntity<Boolean> verificarUsername(@PathVariable String username) {
+        boolean existe = entrenadorServicio.existeEntrenadorUsername(username);
+        return ResponseEntity.ok(existe);
+    }*/
 }

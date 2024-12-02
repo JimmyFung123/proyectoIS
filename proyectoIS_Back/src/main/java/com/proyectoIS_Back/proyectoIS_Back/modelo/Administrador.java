@@ -12,7 +12,7 @@ public class Administrador extends Usuario {
     private String especializacion;
 
     public Administrador(String nombre, Long cedula, String sexo, int edad, String nacionalidad, String correo,
-            long telefono, String rol, float sueldo, String stlaboral, int experiencia, String username,
+            String telefono, String rol, float sueldo, String stlaboral, int experiencia, String username,
             String password, String especializacion) {
         super(nombre, cedula, sexo, edad, nacionalidad, correo, telefono, rol, sueldo, stlaboral, experiencia, username,
                 password);

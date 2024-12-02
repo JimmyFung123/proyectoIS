@@ -10,11 +10,10 @@ import jakarta.persistence.Table;
 public class Personal extends Empleado {
 
     public Personal(String nombre, Long cedula, String sexo, int edad, String nacionalidad, String correo,
-            long telefono, String rol, float sueldo, String stlaboral, int experiencia) {
+            String telefono, String rol, float sueldo, String stlaboral, int experiencia) {
         super(nombre, cedula, sexo, edad, nacionalidad, correo, telefono, rol, sueldo, stlaboral, experiencia);
     }
 
     public Personal() {
     }
-
 }

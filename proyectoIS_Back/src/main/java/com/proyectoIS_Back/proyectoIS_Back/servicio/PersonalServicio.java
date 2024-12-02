@@ -11,42 +11,42 @@ import com.proyectoIS_Back.proyectoIS_Back.repositorio.PersonalRepositorio;
 
 @Service
 public class PersonalServicio {
-	
-	@Autowired
-	private PersonalRepositorio personalRepositorio;
 
-	public PersonalServicio(PersonalRepositorio personalRepositorio) {
-		this.personalRepositorio = personalRepositorio;
-	}
-	
-	public List<Personal> getPersonal(){
-		return personalRepositorio.findAll();
-	}
-	
-	public Optional<Personal> getPersonalByID(long id){
-		return personalRepositorio.findById(id);
-	}
-	
-	public Personal guardarPersonal(Personal personal) {
-		return personalRepositorio.save(personal);
-	}
+    @Autowired
+    private final PersonalRepositorio personalRepositorio;
 
-	public void eliminarPersonal(long id){
-		if(!personalRepositorio.existsById(id)){
-			throw new RuntimeException("El empleado no existe");
-		}
-		personalRepositorio.deleteById(id);
-	}
+    public PersonalServicio(PersonalRepositorio personalRepositorio) {
+        this.personalRepositorio = personalRepositorio;
+    }
 
-	public boolean existePersonalCedula(Long cedula){
-		return personalRepositorio.existsByCedula(cedula);
-	}
+    public List<Personal> getPersonal() {
+        return personalRepositorio.findAll();
+    }
 
-	public boolean existePersonalCorreo(String correo){
+    public Optional<Personal> getPersonalByID(long id) {
+        return personalRepositorio.findById(id);
+    }
+
+    public Personal guardarPersonal(Personal personal) {
+        return personalRepositorio.save(personal);
+    }
+
+    public void eliminarPersonal(long id) {
+        if (!personalRepositorio.existsById(id)) {
+            throw new RuntimeException("El empleado no existe");
+        }
+        personalRepositorio.deleteById(id);
+    }
+
+    public boolean existePersonalCedula(Long cedula) {
+        return personalRepositorio.existsByCedula(cedula);
+    }
+
+    public boolean existePersonalCorreo(String correo) {
         return personalRepositorio.existsByCorreo(correo);
     }
 
-	public boolean existePersonalTelefono(Long telefono){
+    public boolean existePersonalTelefono(String telefono) {
         return personalRepositorio.existsByTelefono(telefono);
     }
 }

@@ -11,23 +11,23 @@ import com.proyectoIS_Back.proyectoIS_Back.repositorio.JugadorRepositorio;
 
 @Service
 public class JugadorServicio {
-	
-	@Autowired
-	private JugadorRepositorio jugadorRepositorio;
 
-	public JugadorServicio(JugadorRepositorio jugadorRepositorio) {
-		this.jugadorRepositorio = jugadorRepositorio;
-	}
-	
-	public List<Jugador> getJugador(){
-		return jugadorRepositorio.findAll();
-	}
+    @Autowired
+    private final JugadorRepositorio jugadorRepositorio;
 
-	public Optional<Jugador> getJugadorByID(long id){
-		return jugadorRepositorio.findById(id);
-	}
-	
-	public Jugador guardarJugador(Jugador jugador){
-		return jugadorRepositorio.save(jugador);
-	}
+    public JugadorServicio(JugadorRepositorio jugadorRepositorio) {
+        this.jugadorRepositorio = jugadorRepositorio;
+    }
+
+    public List<Jugador> getJugador() {
+        return jugadorRepositorio.findAll();
+    }
+
+    public Optional<Jugador> getJugadorByID(long id) {
+        return jugadorRepositorio.findById(id);
+    }
+
+    public Jugador guardarJugador(Jugador jugador) {
+        return jugadorRepositorio.save(jugador);
+    }
 }

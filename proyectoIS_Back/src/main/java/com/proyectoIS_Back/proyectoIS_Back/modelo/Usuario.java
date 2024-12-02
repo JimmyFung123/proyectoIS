@@ -15,7 +15,7 @@ public class Usuario extends Empleado {
     private String username;
     private String password;
 
-    public Usuario(String nombre, Long cedula, String sexo, int edad, String nacionalidad, String correo, long telefono,
+    public Usuario(String nombre, Long cedula, String sexo, int edad, String nacionalidad, String correo, String telefono,
             String rol, float sueldo, String stlaboral, int experiencia, String username, String password) {
         super(nombre, cedula, sexo, edad, nacionalidad, correo, telefono, rol, sueldo, stlaboral, experiencia);
         this.username = username;

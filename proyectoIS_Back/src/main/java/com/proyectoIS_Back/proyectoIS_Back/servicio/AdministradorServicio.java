@@ -50,7 +50,11 @@ public class AdministradorServicio {
         return administradorRepositorio.existsByCorreo(correo);
     }
 
-    public boolean existeAdministradorTelefono(Long telefono) {
+    public boolean existeAdministradorTelefono(String telefono) {
         return administradorRepositorio.existsByTelefono(telefono);
+    }
+
+    public boolean existeAdministradorUsername(String username) {
+        return administradorRepositorio.existsByUsername(username);
     }
 }

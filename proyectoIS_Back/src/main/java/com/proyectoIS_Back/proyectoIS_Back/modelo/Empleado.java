@@ -11,13 +11,13 @@ import jakarta.persistence.Table;
 public class Empleado extends Persona {
 
     private String correo;
-    private long telefono;
+    private String telefono;
     private String rol;
     private float sueldo;
     private String stlaboral;
     private int experiencia; //AÑOS DE experiencia DEL EMPLEADO
 
-    public Empleado(String nombre, Long cedula, String sexo, int edad, String nacionalidad, String correo, long telefono,
+    public Empleado(String nombre, Long cedula, String sexo, int edad, String nacionalidad, String correo, String telefono,
             String rol, float sueldo, String stlaboral, int experiencia) {
         super(nombre, cedula, sexo, edad, nacionalidad);
         this.correo = correo;
@@ -39,11 +39,11 @@ public class Empleado extends Persona {
         this.correo = correo;
     }
 
-    public long getTelefono() {
+    public String getTelefono() {
         return telefono;
     }
 
-    public void setTelefono(long telefono) {
+    public void setTelefono(String telefono) {
         this.telefono = telefono;
     }
 

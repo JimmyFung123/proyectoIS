@@ -18,7 +18,7 @@ import com.proyectoIS_Back.proyectoIS_Back.repositorio.EntrenamientoRepositorio;
 @RestController
 public class EntrenamientoControl {
 
-    private final EntrenamientoRepositorio entrenamientoRepositorio;
+    private EntrenamientoRepositorio entrenamientoRepositorio;
 
     public EntrenamientoControl(EntrenamientoRepositorio entrenamientoRepositorio) {
         this.entrenamientoRepositorio = entrenamientoRepositorio;
@@ -77,10 +77,10 @@ public class EntrenamientoControl {
         }
     }
 
-    @CrossOrigin("http://127.0.0.1:5501")
+    /*@CrossOrigin("http://127.0.0.1:5501")
     @GetMapping("/api/existe/{nombre}")
     public ResponseEntity<Boolean> verificarNombreDeEntrenamiento(@PathVariable String nombre) {
         boolean existe = entrenamientoRepositorio.isNombreEntrenamientoExiste(nombre);
         return ResponseEntity.ok(existe);
-    }
+    }*/
 }

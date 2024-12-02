@@ -15,7 +15,7 @@ import jakarta.persistence.EntityNotFoundException;
 public class EntrenadorServicio {
 
     @Autowired
-    private EntrenadorRepositorio entrenadorRepositorio;
+    private final EntrenadorRepositorio entrenadorRepositorio;
 
     public EntrenadorServicio(EntrenadorRepositorio entrenadorRepositorio) {
         this.entrenadorRepositorio = entrenadorRepositorio;
@@ -48,7 +48,11 @@ public class EntrenadorServicio {
         return entrenadorRepositorio.existsByCorreo(correo);
     }
 
-    public boolean existeEntrenadorTelefono(Long telefono) {
+    public boolean existeEntrenadorTelefono(String telefono) {
         return entrenadorRepositorio.existsByTelefono(telefono);
+    }
+
+    public boolean existeEntrenadorUsername(String username) {
+        return entrenadorRepositorio.existsByUsername(username);
     }
 }

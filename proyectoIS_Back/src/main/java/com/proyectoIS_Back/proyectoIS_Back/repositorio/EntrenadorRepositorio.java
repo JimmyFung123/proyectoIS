@@ -6,12 +6,13 @@ import org.springframework.stereotype.Repository;
 import com.proyectoIS_Back.proyectoIS_Back.modelo.Entrenador;
 
 @Repository
-public interface EntrenadorRepositorio extends JpaRepository<Entrenador, Long>{
+public interface EntrenadorRepositorio extends JpaRepository<Entrenador, Long> {
+
     boolean existsByCedula(Long cedula); //Verificar si exite la cédula
 
     boolean existsByCorreo(String correo); //Verificar si existe el correo
 
-    boolean existsByTelefono(Long telefono); //Verificar si existe el teléfono
+    boolean existsByTelefono(String telefono); //Verificar si existe el teléfono
 
     boolean existsByUsername(String username); //Verificar si existe el username
 }

@@ -11,28 +11,27 @@ import com.proyectoIS_Back.proyectoIS_Back.repositorio.EntrenamientoRepositorio;
 
 @Service
 public class EntrenamientoServicio {
-	
-	@Autowired
-	private EntrenamientoRepositorio entrenamientoRepositorio;
 
-	public EntrenamientoServicio(EntrenamientoRepositorio entrenamientoRepositorio) {
-		this.entrenamientoRepositorio = entrenamientoRepositorio;
-	}
-	
-	public List<Entrenamiento> getEntrenamiento(){
-		return entrenamientoRepositorio.findAll();
-	}
+    @Autowired
+    private EntrenamientoRepositorio entrenamientoRepositorio;
 
-	public Optional<Entrenamiento> getEntrenamientoByID(Long id){
-		return entrenamientoRepositorio.findById(id);
-	}
-	
-	public Entrenamiento guardarEntrenamiento(Entrenamiento entrenamiento) {
-		return entrenamientoRepositorio.save(entrenamiento);
-	}
-
-	public boolean existeEntrenamientoPorNombre(String nombre) {
-        return entrenamientoRepositorio.isNombreEntrenamientoExiste(nombre);
+    public EntrenamientoServicio(EntrenamientoRepositorio entrenamientoRepositorio) {
+        this.entrenamientoRepositorio = entrenamientoRepositorio;
     }
-	
+
+    public List<Entrenamiento> getEntrenamiento() {
+        return entrenamientoRepositorio.findAll();
+    }
+
+    public Optional<Entrenamiento> getEntrenamientoByID(Long id) {
+        return entrenamientoRepositorio.findById(id);
+    }
+
+    public Entrenamiento guardarEntrenamiento(Entrenamiento entrenamiento) {
+        return entrenamientoRepositorio.save(entrenamiento);
+    }
+
+    /*public boolean existeEntrenamientoPorNombre(String nombre) {
+        return entrenamientoRepositorio.isNombreEntrenamientoExiste(nombre);
+    }*/
 }

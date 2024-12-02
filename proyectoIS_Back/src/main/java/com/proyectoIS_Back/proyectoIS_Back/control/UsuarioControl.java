@@ -18,21 +18,21 @@ import com.proyectoIS_Back.proyectoIS_Back.servicio.UsuarioServicio;
 @CrossOrigin
 public class UsuarioControl {
 
-	@Autowired
-	private UsuarioServicio usuarioServicio;
+    @Autowired
+    private final UsuarioServicio usuarioServicio;
 
-	public UsuarioControl(UsuarioServicio usuarioServicio) {
-		this.usuarioServicio = usuarioServicio;
-	}
-	
-	@GetMapping()
-	public List<Usuario> obtenerUsuario(){
-		return usuarioServicio.getUsuario();
-	}
-	
-	@GetMapping("/{id}")
-	public Optional<Usuario> obtenerUsuarioID(@PathVariable long id){
-		return usuarioServicio.getUsuarioID(id);
-	}
+    public UsuarioControl(UsuarioServicio usuarioServicio) {
+        this.usuarioServicio = usuarioServicio;
+    }
+
+    @GetMapping()
+    public List<Usuario> obtenerUsuario() {
+        return usuarioServicio.getUsuario();
+    }
+
+    @GetMapping("/{id}")
+    public Optional<Usuario> obtenerUsuarioID(@PathVariable long id) {
+        return usuarioServicio.getUsuarioID(id);
+    }
 
 }

@@ -46,13 +46,14 @@ let registrarAdministrador = async()=>{
             valid = false;
             valido1 = false;
         }else{
-            const exist1 = await verificarCampos(Number(cedulaValue),"",0,1);
+            /*const exist1 = await verificarCampos(Number(cedulaValue),"",0,1);
             if(exist1){
                 mensajeError += "La cédula ya existe.\n";
                 valid = false;
             }else{
                 campos.cedula = Number(cedulaValue);
-            }
+            }*/
+           campos.cedula = Number(cedulaValue);
         }
 
         //Agregando el valor al campo.sexo
@@ -102,17 +103,18 @@ let registrarAdministrador = async()=>{
             mensajeError += "El correo electrónico debe tener el formato: ejemplo@dominio.com.\n"
             valid = false;
         }else{
-            const exist2 = await verificarCampos(0,correoInput.value,0,2)
+            /*const exist2 = await verificarCampos(0,correoInput.value,0,2)
             if(exist2){
                 mensajeError += "El correo electrónico ya existe.\n"
                 valid = false;
             }else{
                 campos.correo = correoInput.value;
-            }
+            }*/
+           campos.correo = correoInput.value;
         }
 
         //Validación del campo telefono
-        const telefonoInput = document.getElementById("telefono");
+        /*const telefonoInput = document.getElementById("telefono");
 
         if(!telefonoInput){
             mensajeError += "El teléfono no puede estar vacío.\n";
@@ -134,7 +136,10 @@ let registrarAdministrador = async()=>{
                     campos.telefono = Number(telefonoValue);
                 }
             }
-        }
+        }*/
+        
+        //Agregar el valor al campo telefono
+        campos.telefono = document.getElementById("num").value + "-" + document.getElementById("telefono").value;
 
         //Agregando el valor del campo.rol
         campos.rol = document.getElementById("rol").value; 
@@ -402,13 +407,13 @@ let verificarCampos = async (cedula, correo, telefono, num)=>{
     
     switch (num) {
         case 1:
-            const respuesta = await fetch(`http://localhost:8085/api/administrador/exist1/${cedula}`);
+            const respuesta = await fetch(`http://localhost:8085/api/administrador/exist/${cedula}`);
             return await respuesta.json(); //Retorna true o false para cedula
         case 2:
-            const respuesta2 = await fetch(`http://localhost:8085/api/administrador/exist2/${correo}`);
+            const respuesta2 = await fetch(`http://localhost:8085/api/administrador/exist/${correo}`);
             return await respuesta2.json(); //Retorna true o falase para correo
         case 3:
-            const respuesta3 = await fetch(`http://localhost:8085/api/administrador/exist3/${telefono}`);
+            const respuesta3 = await fetch(`http://localhost:8085/api/administrador/exist/${telefono}`);
             return await respuesta3.json(); //Retorna true o false para telefono
         default:
             return false;

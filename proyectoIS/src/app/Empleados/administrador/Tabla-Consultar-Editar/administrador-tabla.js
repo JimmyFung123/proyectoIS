@@ -31,7 +31,6 @@ let listarAdministrador = async () =>{
             <i onClick="consultarAdministradores(${admin.id})" class="material-icons button read">Consultar</i>
             <i onClick="editarAdministrador(${admin.id})" class="material-icons button edit">Editar</i>
             <i onClick="eliminarAdministrador(${admin.id})" class="material-icons button delete">Borrar</i>
-            <i onClick="crearUsuario(${admin.id})" class="material-icons button">Usuario</i>
             </td>
             </tr>`
             contenidoTabla += contenidoFila;
@@ -77,11 +76,6 @@ let eliminarAdministrador = async(id) =>{
             alert("Error al eliminar el administrador");
         }
     }
-}
-
-let crearUsuario = (id) =>{
-    // Abrir una nueva ventana con el archivo usuario-formulario.html y pasar el ID del administrador
-    window.location.href = `usuario-crear.html?id=${id}`;
 }
 
 function volver(){

@@ -165,14 +165,15 @@ input, select {
 
 #telefono{
     position: relative;
-    bottom: 15px;
-    left: 15px;
+    bottom: 0px;
+    left: 0px;
+    width: 105px;
 }
 
 #num{
     position: relative;
-    top: 15px;
-    right: 15px;
+    top: 1px;
+    right: 0px;
 }
 
 #rol{

@@ -11,20 +11,20 @@ import com.proyectoIS_Back.proyectoIS_Back.repositorio.UsuarioRepositorio;
 
 @Service
 public class UsuarioServicio {
-	
-	@Autowired
-	private UsuarioRepositorio usuarioRepositorio;
 
-	public UsuarioServicio(UsuarioRepositorio usuarioRepositorio) {
-		this.usuarioRepositorio = usuarioRepositorio;
-	}
-	
-	public List<Usuario> getUsuario(){
-		return usuarioRepositorio.findAll();
-	}
-	
-	public Optional<Usuario> getUsuarioID(long id){
-		return usuarioRepositorio.findById(id);
-	}
-	
+    @Autowired
+    private final UsuarioRepositorio usuarioRepositorio;
+
+    public UsuarioServicio(UsuarioRepositorio usuarioRepositorio) {
+        this.usuarioRepositorio = usuarioRepositorio;
+    }
+
+    public List<Usuario> getUsuario() {
+        return usuarioRepositorio.findAll();
+    }
+
+    public Optional<Usuario> getUsuarioID(long id) {
+        return usuarioRepositorio.findById(id);
+    }
+
 }
