@@ -1,0 +1,176 @@
+/* Estilo básico para el documento */
+html, body {
+    height: 100%;
+    font-family: "Cabin", sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* Contenedor principal que alberga la barra lateral y el formulario */
+.sidebar-form {
+    display: flex; /* Utiliza flexbox para organizar los elementos */
+    height: 100vh; /* Asegura que ocupe toda la altura de la ventana */
+}
+
+/* Estilo de la barra lateral */
+.sidebar {
+    width: 200px; /* Ancho fijo para la barra lateral */
+    background: linear-gradient(145deg, #22ac50, #000000); /* Fondo con degradado */
+    color: #ffffff; /* Color del texto en la barra lateral */
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1); /* Sombra para dar profundidad */
+}
+
+/* Sección del logo en la barra lateral */
+.logo-section {
+    padding: 20px; /* Espaciado interno para la sección del logo */
+    text-align: center; /* Centrar el contenido */
+}
+
+/* Estilo de la imagen del logo */
+.logo {
+    width: 61px; /* Ancho de la imagen del logo */
+    height: 84px; /* Alto de la imagen del logo */
+    border-radius: 10px; /* Bordes redondeados para el logo */
+    object-fit: cover; /* Ajuste de la imagen */
+}
+
+/* Estilo de la navegación en la barra lateral */
+.navigation {
+    margin-top: 30px; /* Espacio superior para la navegación */
+}
+
+/* Estilo de los elementos de navegación */
+.nav-item {
+    display: flex; /* Usar flexbox para alinear los elementos */
+    align-items: center; /* Centrar verticalmente */
+    padding: 15px 20px; /* Espaciado interno */
+    color: #ffffff; /* Color del texto */
+    text-decoration: none; /* Sin subrayado */
+    transition: all 0.3s ease; /* Transición suave para efectos */
+    position: relative; /* Posicionamiento relativo para efectos */
+    cursor: pointer; /* Cambiar cursor al pasar sobre el elemento */
+}
+
+/* Efecto al pasar el mouse sobre los elementos de navegación */
+.nav-item:hover {
+    background: rgba(255,255,255,0.1); /* Color de fondo al pasar el mouse */
+    transform: translateX(5px); /* Desplazamiento al pasar el mouse */
+}
+
+/* Estilo del contenedor principal del formulario */
+.formbold-main-wrapper {
+    flex: 1; /* Ocupa el espacio restante */
+    padding: 20px; /* Espaciado interno */
+    background: #f5f6fa; /* Color de fondo del contenedor */    
+    overflow-y: auto; /* Permite el desplazamiento vertical si es necesario */
+}
+
+/* Estilo del contenedor del formulario */
+.formbold-form-wrapper {
+    max-width: 900px; /* Ancho máximo de la tabla */
+    margin: 40px auto; /* Margen superior e inferior, centrado horizontalmente */
+    background: #ffffff; /* Color de fondo de la tabla */
+    padding: 30px; /* Espaciado interno */
+    border-radius: 15px; /* Bordes redondeados */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1); /* Sombra para dar profundidad */
+}
+
+h2 {
+    color: #2c3e50; /* Color del texto del título */
+    text-align: center; /* Centrar el texto */
+    margin-bottom: 2rem; /* Margen inferior */
+    font-size: 2rem; /* Tamaño de fuente */
+}
+
+/* Estilos para la tabla */
+table {
+    width: 100%; /* La tabla ocupa todo el ancho del contenedor */
+    border-collapse: collapse; /* Para que no haya espacio entre celdas */
+    border-radius: 15px; /* Bordes redondeados para la tabla */
+    overflow: hidden; /* Ocultar el desbordamiento para que los bordes redondeados se vean */
+}
+
+th, td {
+    border: 1px solid #e0e0e0; /* Borde de las celdas */
+    padding: 12px; /* Espaciado interno */
+    text-align: left; /* Alineación del texto */
+}
+
+th {
+    background-color: #22ac50; /* Color de fondo para el encabez
+        /* Color de fondo para el encabezado */
+        color: white; /* Color del texto en el encabezado */
+        font-weight: bold; /* Negrita para el texto del encabezado */
+    }
+    
+    tbody tr:nth-child(even) {
+        background-color: #f2f2f2; /* Color de fondo alternativo para filas pares */
+    }
+    
+    tbody tr:hover {
+        background-color: #e0e0e0; /* Color de fondo al pasar el mouse sobre una fila */
+    }
+    
+    /* Estilos para el botón de agregar jugador */
+    button {
+        width: 100%; /* Botón ocupa todo el ancho */
+        padding: 14px; /* Espaciado interno */
+        background-color: #22ac50; /* Color de fondo del botón */
+        color: white; /* Color del texto del botón */
+        border: none; /* Sin borde */
+        border-radius: 8px; /* Bordes redondeados */
+        font-size: 16px; /* Tamaño de fuente */
+        font-weight: 600; /* Peso de la fuente */
+        cursor: pointer; /* Cambiar cursor al pasar sobre el botón */
+        transition: all 0.3s ease; /* Transición suave para efectos */
+    }
+    
+    button:hover {
+        background-color: #1a7f2a; /* Color de fondo al pasar el mouse */
+        transform: translateY(-2px); /* Desplazamiento al pasar el mouse */
+    }
+    
+    /* Estilos responsivos */
+    @media (max-width: 768px) {
+        .formbold-main-wrapper {
+            padding: 1rem; /* Espaciado interno reducido en pantallas pequeñas */
+            margin: 1rem; /* Margen reducido en pantallas pequeñas */
+        }
+    
+        .sidebar {
+            width: 150px; /* Ancho reducido de la barra lateral en pantallas pequeñas */
+        }
+    
+        .nav-item {
+            padding: 10px; /* Espaciado interno reducido para los elementos de navegación */
+        }
+    
+        h2 {
+            font-size: 1.5rem; /* Tamaño de fuente reducido para el título */
+        }
+    
+        button {
+            font-size: 14px; /* Tamaño de fuente reducido para el botón */
+        }
+    }
+    
+    /* Estilo para el botón de volver */
+    .volver-btn {
+        margin-top: 20px; /* Margen superior para separar del botón de registrar */
+        background-color: #e74c3c; /* Color de fondo rojo */
+        color: white; /* Color del texto en el botón */
+        border: none; /* Sin borde */
+        border-radius: 8px; /* Bordes redondeados */
+        padding: 14px; /* Espaciado interno */
+        font-size: 16px; /* Tamaño de la fuente */
+        font-weight: 600; /* Peso de la fuente */
+        cursor: pointer; /* Cambia el cursor al pasar sobre el botón */
+        transition: all 0.3s ease; /* Transición suave para efectos */
+        width: 100%; /* Ancho completo del botón */
+    }
+    
+    /* Efecto al pasar el mouse sobre el botón de volver */
+    .volver-btn:hover {
+        background-color: #c0392b; /* Color más oscuro al pasar el mouse */
+        transform: translateY(-2px); /* Desplazamiento hacia arriba al pasar el mouse */
+    }
