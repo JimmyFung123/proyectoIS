@@ -196,7 +196,6 @@ input:focus, textarea:focus {
 button {
     width: 20%;
     padding: 14px;
-    background-color: #22ac50;
     color: white;
     border: none;
     border-radius: 8px;
@@ -206,16 +205,6 @@ button {
     transition: all 0.3s ease;
 }
 
-button:hover {
-    background-color: #0c963a;
-    transform: translateY(-2px);
-}
-
-button:disabled {
-    background-color: #bdc3c7;
-    cursor: not-allowed;
-} 
-
 #btnGuardarCambios{
     position: relative;
     bottom: 190px;
@@ -223,11 +212,22 @@ button:disabled {
     width: 15%;
 }
 
+#btnGuardarCambios:hover {
+    background-color: #0c963a;
+    transform: translateY(-2px);
+}
+
 #btnVolver{
     position:relative;
     bottom: 190px;
     left: 565px;
     width: 15%;
+    background-color: #e74c3c;;
+}
+
+#btnVolver:hover {
+    background-color: #c0392b;
+    transform: translateY(-2px);
 }
 
 @media (max-width: 768px) {
