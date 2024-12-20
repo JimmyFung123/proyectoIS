@@ -206,6 +206,7 @@ button {
 }
 
 #btnGuardarCambios{
+    background-color: #22ac50;
     position: relative;
     bottom: 190px;
     left: 700px;

@@ -99,7 +99,7 @@ html, body {
 
 .formbold-form-wrapper{
     max-width: 600px;
-    height: 800px;
+    height: 850px;
     margin: 40px auto;
     background: #ffffff;
     padding: 30px;
@@ -215,7 +215,6 @@ input:focus, textarea:focus {
 button {
     width: 20%;
     padding: 14px;
-    background-color: #22ac50;
     color: white;
     border: none;
     border-radius: 8px;
@@ -225,28 +224,30 @@ button {
     transition: all 0.3s ease;
 }
 
-button:hover {
+#btnEntrenador{
+    background-color: #22ac50;
+    position: relative;
+    bottom: 110px;
+    left: 680px;
+    width: 15%;
+}
+
+#btnEntrenador:hover {
     background-color: #0c963a;
     transform: translateY(-2px);
 }
 
-button:disabled {
-    background-color: #bdc3c7;
-    cursor: not-allowed;
-} 
-
-#btnEntrenador{
-    position: relative;
-    bottom: 140px;
-    left: 700px;
+#btnVolver{
+    background-color: #e74c3c;
+    position:relative;
+    bottom: 110px;
+    left: 585px;
     width: 15%;
 }
 
-#btnVolver{
-    position:relative;
-    bottom: 140px;
-    left: 565px;
-    width: 15%;
+#btnVolver:hover {
+    background-color: #c0392b;;
+    transform: translateY(-2px);
 }
 
 @media (max-width: 768px) {

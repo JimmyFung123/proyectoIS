@@ -167,7 +167,6 @@ button {
     left: 420px;
     width: 20%;
     padding: 14px;
-    background-color: #22ac50;
     color: white;
     border: none;
     border-radius: 8px;
@@ -176,18 +175,9 @@ button {
     cursor: pointer;
     transition: all 0.3s ease;
 }
-  
-button:hover {
-    background-color: #0c963a;
-    transform: translateY(-2px);
-}
-  
-button:disabled {
-    background-color: #bdc3c7;
-    cursor: not-allowed;
-} 
 
-.btnRegistrar{
+#btnRegistrar{
+    background-color: #22ac50;
     display: inline-block;
     position: relative;
     bottom: 100px;
@@ -206,14 +196,22 @@ button:disabled {
     text-decoration: none;
 }
 
-.btnRegistrar:hover{
+#btnRegistrar:hover{
     background-color: #0c963a;
     transform: translateY(-2px);
 }
 
-.btnRegistrar:disabled{
-    background-color: #bdc3c7;
-    cursor: not-allowed;
+#btnVolver{
+    position:relative;
+    bottom: 100px;
+    left: 450px;
+    width: 15%;
+    background-color: #e74c3c;
+}
+
+#btnVolver:hover{
+    background-color: #c0392b;
+    transform: translateY(-2px);
 }
 
 @media (max-width: 768px) {
