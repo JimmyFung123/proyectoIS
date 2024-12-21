@@ -20,13 +20,17 @@ html, body {
 .sidebar-form {
     display: flex;
     overflow: hidden;
-    width: 100%;
+    width: 200%;
     flex-direction: row;
     height: 100%;
 }
 
 .sidebar {
+    position: relative;
+    bottom: 0px;
+    right: 0px;
     width: 200px;
+    height: 800px;
     background: linear-gradient(145deg, #22ac50, #000000);
     color: #ffffff;
     transition: all 0.3s ease;
@@ -98,8 +102,11 @@ html, body {
 }
 
 .formbold-form-wrapper{
+    position: relative;
+    right: 770px;
+    bottom: 20px;
     max-width: 600px;
-    height: 800px;
+    height: 750px;
     margin: 40px auto;
     background: #ffffff;
     padding: 30px;
@@ -165,14 +172,15 @@ input, select {
 
 #telefono{
     position: relative;
-    bottom: 15px;
-    left: 15px;
+    bottom: 0px;
+    left: 0px;
+    width: 105px;
 }
 
 #num{
     position: relative;
-    top: 15px;
-    right: 15px;
+    top: 1px;
+    right: 0px;
 }
 
 #label{
@@ -208,8 +216,8 @@ button {
 #btnGuardarCambios{
     background-color: #22ac50;
     position: relative;
-    bottom: 190px;
-    left: 700px;
+    bottom: 230px;
+    left: 750px;
     width: 15%;
 }
 
@@ -220,9 +228,9 @@ button {
 
 #btnVolver{
     position:relative;
-    bottom: 190px;
+    bottom: 230px;
     left: 565px;
-    width: 15%;
+    width: 10%;
     background-color: #e74c3c;;
 }
 

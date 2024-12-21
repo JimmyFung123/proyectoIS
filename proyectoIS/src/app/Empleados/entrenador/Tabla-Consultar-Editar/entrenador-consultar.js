@@ -29,10 +29,12 @@ document.addEventListener("DOMContentLoaded", async () => {
     span.textContent = entrenador.stlaboral;
     span = document.getElementById("experiencia");
     span.textContent = entrenador.experiencia;
+    
     span = document.getElementById("username");
-    span.textContent = entrenador.username
+    span.textContent = entrenador.username ? entrenador.username : "No registrado";
     span = document.getElementById("password");
-    span.textContent = entrenador.password
+    span.textContent = entrenador.password ? entrenador.password : "No registrado";
+
     span = document.getElementById("stContrato");
     span.textContent = entrenador.stcontrato;
     span = document.getElementById("partDirigido");
