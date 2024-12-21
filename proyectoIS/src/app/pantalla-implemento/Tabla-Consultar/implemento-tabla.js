@@ -23,6 +23,7 @@ let listarImplementos = async () => {
         <td>${imp.cantidad}</td>
         <td>
         <i onClick="consultarImplementos(${imp.id})"class="material-icons button read">consultar</i>
+        <i onClick="borrarImplemento(${imp.id})"class="material-icons button read">borrar</i>
         </td>
         </tr>`
         contenidoTabla += contenidoFila;
@@ -31,7 +32,7 @@ let listarImplementos = async () => {
     document.querySelector('#tablaImplementos tbody').outerHTML = contenidoTabla;
 }
 
-/*let borrarImplemento = async (id) => {
+let borrarImplemento = async (id) => {
     const peticion = await fetch('http://localhost:8085/api/implementos/eliminar/'+id,
         {
             method: 'DELETE',
@@ -42,9 +43,9 @@ let listarImplementos = async () => {
         }
     )
     listarImplementos();
-}*/
+}
 
 let consultarImplementos = (id) => {
     // Abrir una nueva ventana con el archivo consultarJugador.html y pasar el ID del jugador en la URL
-    window.location.href = `consultar-implemento.component.html?id=${id}`;
+    window.location.href = `implemento-consultar.html?id=${id}`;
 }
