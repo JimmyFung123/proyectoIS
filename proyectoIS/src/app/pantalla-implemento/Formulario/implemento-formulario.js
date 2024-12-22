@@ -135,14 +135,22 @@ if(!valid){
 
 try{
     const peticion = await fetch('http://localhost:8085/api/implementos/crearimplemento',	
-        {
-            method: 'POST',
-            headers: {
-                'Accept': 'application/json',
-                'content-Type': 'application/json'
-            },
-            body: JSON.stringify(campos)
-        });
+    {
+        method: 'POST',
+        headers: {
+            'Accept': 'application/json',
+            'content-Type': 'application/json'
+        },
+        body: JSON.stringify(campos)
+    });
+
+    if(peticion.ok){
+        alert("Implemento registrado existosamente");
+        window.location.href = "../Tabla-Consultar/implemento-tabla.html";
+    }else{
+        alert("Error al modificar el implemento");
+        console.error("Error:", await peticion.text());
+    }
 }catch (error){
     console.error('Error:', error);
     alert("Error al registrar el implemento.");

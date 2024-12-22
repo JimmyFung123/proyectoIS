@@ -23,6 +23,7 @@ let listarImplementos = async () => {
         <td>${imp.cantidad}</td>
         <td>
         <i onClick="consultarImplementos(${imp.id})"class="material-icons button read">consultar</i>
+        <i onClick="editarImplemento(${imp.id})"class="material-icons button read">editar</i>
         <i onClick="borrarImplemento(${imp.id})"class="material-icons button read">borrar</i>
         </td>
         </tr>`
@@ -30,6 +31,10 @@ let listarImplementos = async () => {
     }
 
     document.querySelector('#tablaImplementos tbody').outerHTML = contenidoTabla;
+}
+
+let editarImplemento = (id) => {
+    window.location.href = `../Modificar-Implemento/implemento-editar.html?id=${id}`;
 }
 
 let borrarImplemento = async (id) => {
