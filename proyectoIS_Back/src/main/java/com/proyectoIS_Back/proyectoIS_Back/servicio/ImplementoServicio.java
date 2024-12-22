@@ -37,7 +37,7 @@ public class ImplementoServicio {
         implementoRepositorio.deleteById(id);
     }
 
-    /*public boolean nombreExistente(String nombre){
-        return implementoRepositorio.isNombreExiste(nombre);
-    }*/
+    public boolean nombreExistente(String nombre) {
+        return implementoRepositorio.existsByNombre(nombre);
+    }
 }
