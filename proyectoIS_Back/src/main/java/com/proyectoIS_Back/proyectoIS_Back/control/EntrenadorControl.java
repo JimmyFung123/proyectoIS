@@ -20,12 +20,12 @@ import com.proyectoIS_Back.proyectoIS_Back.servicio.EntrenadorServicio;
 @RestController
 @RequestMapping(path = "api/entrenador")
 @CrossOrigin
-public class EntrenadorContol {
+public class EntrenadorControl {
 
     @Autowired
     private final EntrenadorServicio entrenadorServicio;
 
-    public EntrenadorContol(EntrenadorServicio entrenadorServicio) {
+    public EntrenadorControl(EntrenadorServicio entrenadorServicio) {
         this.entrenadorServicio = entrenadorServicio;
     }
 
