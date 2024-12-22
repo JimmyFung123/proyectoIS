@@ -33,15 +33,23 @@ let listarImplementos = async () => {
 }
 
 let borrarImplemento = async (id) => {
-    const peticion = await fetch('http://localhost:8085/api/implementos/eliminar/'+id,
-        {
-            method: 'DELETE',
-            headers: {
-                "Accept": "application/json",
-                "content-Type": "application/json"
-            }
+    const confirmacion = confirm("¿Estas seguro de borrar este implemento?");
+    if (confirmacion){
+        try{
+            const peticion = await fetch('http://localhost:8085/api/implementos/eliminar/'+id,
+                {
+                    method: 'DELETE',
+                    headers: {
+                        "Accept": "application/json",
+                        "content-Type": "application/json"
+                    }
+                }
+            )
+        }catch(error){
+            console.error("Error al eliminar el implemento:", error);
+            alert("Ocurrio un error al intentar eliminar el implemento.");
         }
-    )
+    }
     listarImplementos();
 }
 
