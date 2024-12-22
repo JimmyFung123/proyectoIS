@@ -181,6 +181,11 @@
       transition: all 0.3s ease;
     }
     
+    #btnVolver{
+      position:relative;
+      top: 12px;
+    }
+
     button:hover {
       background-color: #22ac50;
       transform: translateY(-2px);

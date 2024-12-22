@@ -1,6 +1,7 @@
 let boton = document.getElementById("boton");
 
 boton.addEventListener("click", evento=>{
+    evento.preventDefault();
     registrarImplemento();
 });
 
@@ -62,10 +63,10 @@ verificarMarca.addEventListener("keypress",function(event){
 let verificarCantidad = document.getElementById("cantidad");
 let cantidadErrada = document.getElementById("cantidadError");
 
-/*verificarCantidad.addEventListener("blur",function(){
+verificarCantidad.addEventListener("blur",function(){
     const cantValue = parseInt(verificarCantidad.value);
 
-    if(isNaN(cantValue)|| cantValue<0 || cant>40){
+    if(isNaN(cantValue)|| cantValue<0 || cantValue>40){
         cantidadErrada.style.display = "inline";
     }
     else{
@@ -73,9 +74,9 @@ let cantidadErrada = document.getElementById("cantidadError");
     }
 })
 
-/*verificarCantidad.addEventListener("focus",function(){
+verificarCantidad.addEventListener("focus",function(){
     cantidadErrada.style.display = "none";
-})*/
+})
 
 let registrarImplemento = async()=>{
 
@@ -87,14 +88,57 @@ campos.material = document.getElementById("material").value;
 campos.marca = document.getElementById("marca").value;
 campos.cantidad = document.getElementById("cantidad").value;
 
-const peticion = await fetch('http://localhost:8085/api/implementos/crearimplemento',	
-{
-    method: 'POST',
-    headers: {
-        'Accept': 'application/json',
-        'content-Type': 'application/json'
-    },
-    body: JSON.stringify(campos)
-});
+let mensajeError = "";
+let valid = true;
 
+if(!campos.nombre){
+    mensajeError += "Debe ingresar el nombre del implemento. ";
+    valid = false;
+}
+
+if(!campos.tipo){
+    mensajeError += "Debe ingresar el tipo del implemento. ";
+    valid = false;
+}
+
+if(!campos.material){
+    mensajeError += "Debe ingresar el material del implemento. ";
+    valid = false;
+}
+
+if(!campos.marca){
+    mensajeError += "Debe ingresar la marca del implemento. ";
+    valid = false;
+}
+
+if(isNaN(campos.cantidad) || campos.cantidad<0 || campos.cantidad > 40){
+    mensajeError += "Debe ingresar una cantidad válida entre 0 y 40. ";
+    valid = false;
+}
+
+if(!valid){
+    alert(mensajeError);
+    return;
+}
+
+try{
+    const peticion = await fetch('http://localhost:8085/api/implementos/crearimplemento',	
+        {
+            method: 'POST',
+            headers: {
+                'Accept': 'application/json',
+                'content-Type': 'application/json'
+            },
+            body: JSON.stringify(campos)
+        });
+}catch (error){
+    console.error('Error:', error);
+    alert("Error al registrar el implemento.");
+    return;
+}
+
+}
+
+function volver() {
+    window.history.back(); // Regresar a la página anterior
 }
