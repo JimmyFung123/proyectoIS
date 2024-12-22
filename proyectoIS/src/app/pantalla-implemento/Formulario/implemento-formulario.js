@@ -1,9 +1,21 @@
 let boton = document.getElementById("boton");
 
-boton.addEventListener("click", evento=>{
+boton.addEventListener("click", async evento=>{
     evento.preventDefault();
-    registrarImplemento();
+    const nombre = document.getElementById("nombre").value;
+    const existe = await verificarNombreConIsNombre(nombre);
+    if(existe){
+        alert("El nombre del implemento ya existe. Por favor, ingrese un nombre diferente.");
+        return;
+    }else{
+        registrarImplemento();
+    }
 });
+
+let verificarNombreConIsNombre = async (nombre)=>{
+    const respuesta = await fetch(`http://localhost:8085/api/implementos/existe/${nombre}`);
+    return await respuesta.json();
+};
 
 let verificarNombre = document.getElementById("nombre");
 
