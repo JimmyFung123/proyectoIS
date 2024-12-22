@@ -16,7 +16,7 @@ boton.addEventListener("click", async evento => {
 });
 
 let verificarCedula = async (cedula) => {
-    const respuesta = await fetch(`http://localhost:8080/api/jugador/existe/${cedula}`);
+    const respuesta = await fetch(`http://localhost:8085/api/jugador/existe/${cedula}`);
     return await respuesta.json(); // Retorna true o false
 };
 
@@ -333,7 +333,7 @@ if (isNaN(campos.titulosJugador) || campos.titulosJugador < 0 || campos.titulosJ
     }
 
     try {
-        const peticion = await fetch("http://localhost:8080/api/guardarJugadores", {
+        const peticion = await fetch("http://localhost:8085/api/guardarJugadores", {
             method: 'POST',
             headers: { 
                 'Accept': 'application/json',

@@ -1,5 +1,5 @@
 let obtenerJugadores = async () => {
-    const respuesta = await fetch("http://localhost:8080/api/jugadores");
+    const respuesta = await fetch("http://localhost:8085/api/jugadores");
     const jugadores = await respuesta.json();
 
     // Obtener el tbody de la tabla
@@ -54,7 +54,7 @@ async function eliminarJugador(id) {
     const confirmacion = confirm("¿Estás seguro de que deseas eliminar este jugador?");
     if (confirmacion) {
         try {
-            const respuesta = await fetch(`http://localhost:8080/api/jugador/${id}`, {
+            const respuesta = await fetch(`http://localhost:8085/api/jugador/${id}`, {
                 method: 'DELETE'
             });
             if (respuesta.ok) {

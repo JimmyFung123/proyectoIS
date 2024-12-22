@@ -46,13 +46,13 @@ public class JugadorControl {
 	
 	//para consultar
 	
-	@CrossOrigin("http://127.0.0.1:5500")
+	@CrossOrigin("http://127.0.0.1:5501")
 	@GetMapping("/api/jugadores")
 	public List<Jugador> obtenerJugadores(){
 		return repositorio.findAll();
 	}
 	
-	@CrossOrigin("http://127.0.0.1:5500")
+	@CrossOrigin("http://127.0.0.1:5501")
 	@GetMapping("/api/jugador/{id}")
 	public ResponseEntity<Jugador> obtenerJugador(@PathVariable Long id){
 		Optional<Jugador> opt = repositorio.findById(id);
@@ -65,13 +65,13 @@ public class JugadorControl {
 		}
 	}	
 	
-	@CrossOrigin("http://127.0.0.1:5500")
+	@CrossOrigin("http://127.0.0.1:5501")
 	@PostMapping("/api/guardarJugadores")
 	public Jugador guardarJugador(@RequestBody Jugador jugador) {
 		return (repositorio.save(jugador));
 	}
 	
-	@CrossOrigin("http://127.0.0.1:5500")
+	@CrossOrigin("http://127.0.0.1:5501")
 	@PutMapping("/api/jugador/{id}")
 	public ResponseEntity<Jugador> actualizarJugador(@PathVariable Long id, @RequestBody Jugador jugador) {
     	Optional<Jugador> opt = repositorio.findById(id);
@@ -84,7 +84,7 @@ public class JugadorControl {
 	}
 	
 	//Metodo de eliminar jugador
-	@CrossOrigin("http://127.0.0.1:5500")
+	@CrossOrigin("http://127.0.0.1:5501")
 	@DeleteMapping("/api/jugador/{id}")
 	public ResponseEntity<Void> eliminarJugador(@PathVariable Long id) {
     	Optional<Jugador> opt = repositorio.findById(id);
@@ -97,7 +97,7 @@ public class JugadorControl {
 	}
 
 	//Metodo para bsucar la cedula, esto nos ayudara para validar que no se inserten una cedula que ya este guardada
-	@CrossOrigin("http://127.0.0.1:5500")
+	@CrossOrigin("http://127.0.0.1:5501")
 	@GetMapping("/api/jugador/existe/{cedula}")
 	public ResponseEntity<Boolean> verificarCedula(@PathVariable Long cedula) {
     	boolean existe = repositorio.existsByCedula(cedula);

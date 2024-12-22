@@ -14,7 +14,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 });
 
 async function obtenerJugador(id) {
-    const respuesta = await fetch(`http://localhost:8080/api/jugador/${id}`);
+    const respuesta = await fetch(`http://localhost:8085/api/jugador/${id}`);
     if (!respuesta.ok) {
         throw new Error("Error al obtener el jugador");
     }
@@ -348,7 +348,7 @@ async function guardarCambios(id) {
     }
 
     try {
-        const respuesta = await fetch(`http://localhost:8080/api/jugador/${id}`, {
+        const respuesta = await fetch(`http://localhost:8085/api/jugador/${id}`, {
             method: 'PUT',
             headers: {
                 'Content-Type': 'application/json',

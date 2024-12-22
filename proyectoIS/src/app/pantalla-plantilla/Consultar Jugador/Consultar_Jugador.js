@@ -13,7 +13,7 @@ async function obtenerDetallesJugador() {
     }
 
     try {
-        const respuesta = await fetch(`http://localhost:8080/api/jugador/${id}`);
+        const respuesta = await fetch(`http://localhost:8085/api/jugador/${id}`);
         if (!respuesta.ok) {
             throw new Error("Error al obtener los detalles del jugador.");
         }
