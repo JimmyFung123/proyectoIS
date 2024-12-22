@@ -156,7 +156,7 @@ try {
         });
 
     if (peticion.ok) {
-        alert("Jugador registrado exitosamente.");
+        alert("Entrenamiento registrado exitosamente.");
         // Aquí puedes agregar lógica adicional, como limpiar el formulario o redirigir a otra página
         document.querySelector("form").reset(); // Limpiar el formulario
     } else {

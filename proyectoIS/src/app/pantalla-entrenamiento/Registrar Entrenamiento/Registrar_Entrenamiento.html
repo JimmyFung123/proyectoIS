@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="Registrar_Entrenamiento.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/14bdab9544.js" crossorigin="anonymous"></script>
+    <title>Agregar Entrenamiento</title>
+</head>
+
+<body>
+
+  <div class="sidebar-form">
+    <div class="sidebar">
+      
+      <div class="sidebar-content">
+        <div class="logo-section">
+          <img src="/proyectoIS/public/logotemplateUAP10.png" alt="Union Atletico Paraiso" class="logo">
+          <h3 class="title">Unión Atlético Paraíso</h3>
+        </div>
+        <nav class="navigation">
+          <a href="#" class="nav-item"><i class="fa-solid fa-users"></i> <span>Plantilla</span></a>
+          <a href="#" class="nav-item"><i class="fa-solid fa-user-tie"></i> <span>Empleados</span></a>
+          <a href="#" class="nav-item"><i class="fa-regular fa-futbol"></i> <span>Implementos</span></a>
+          <a href="#" class="nav-item"><i class="fa-solid fa-person-running"></i> <span>Entrenamientos</span></a>
+          <a href="#" class="nav-item"><i class="fa-solid fa-user"></i> <span>Usuarios</span></a>
+        </nav>
+      </div>
+    </div>
+
+
+      <div class="formbold-main-wrapper">
+        <div class="formbold-form-wrapper">
+          <form method="POST">
+            <div class="formbold-input-flex">
+              <h1>Agregar Entrenamiento</h1> <!--- registro de entrenamiento metodo POST -->
+              <div class="form-columns">
+
+                <div class="form-group">
+                  <label for="nombre" class="formbold-form-label"> Nombre </label>
+                  <input
+                    type="text"
+                    name="nombre"
+                    id="nombre"
+                    placeholder="Penales"
+                    class="formbold-form-input"
+                    />
+                </div>
+            
+                <div class="form-group">
+                  <label for="descripcion">Descripción del Entrenamiento:</label>
+                  <textarea   
+                    id="descripcion" 
+                    name="descripcion" 
+                    rows="4" 
+                    cols="50" 
+                    placeholder="Ingresa una descripción del entrenamiento...">
+                  </textarea>
+                </div> 
+            
+                <div class="form-group">
+                  <label for="duracion" class="formbold-form-label"> Duracion (minutos) </label>
+                  <input
+                    type="number"
+                    name="duracion"
+                    id="duracion"
+                    placeholder="15"
+                    class="formbold-form-input"
+                  />
+                  <span id="duracionError" class="error-message" style="color: red; display: none;">La duracion debe estar entre 5 y 30 min</span>
+                </div>
+              
+                <div class="form-group">
+                  <label for="dificultad" class="formbold-form-label"> Dificultad </label>
+                  <select id="dificultad" name="dificultad" required>
+                    <option value="Dificil">Dificil</option>
+                    <option value="Medio">Medio</option>
+                    <option value="Facil">Facil</option>
+                  </select>
+                </div>
+              
+                <div class="form-group">
+                  <label for="tipo" class="formbold-form-label"> Tipo </label>
+                  <input
+                    type="text"
+                    name="tipo"
+                    id="tipo"
+                    placeholder="Tecnico"
+                    class="formbold-form-input"
+                    />
+                </div>
+                
+                <div class="form-group">
+                  <label for="descripcion">Objetivo del entrenamiento:</label>
+                  <textarea   
+                      id="objetivo" 
+                      name="objetivo" 
+                      rows="4" 
+                      cols="50" 
+                      placeholder="Ingresa el objetivo del entrenamiento...">
+                  </textarea>
+                </div> 
+              </div>
+              <button id="btnRegistrarEntrenamiento" class="formbold-btn">
+                    Registrar
+              </button>
+            </div>
+          </form>
+          <button onclick="window.location.href='../Tabla Entrenamiento/Tabla_Entrenamiento.html'" class="formbold-btn volver-btn">
+            Volver
+        </button>
+        </div>
+        
+      </div>
+      <script src="Registrar_Entrenamiento.js"></script>
+  </div>
+</body>
+</html>
