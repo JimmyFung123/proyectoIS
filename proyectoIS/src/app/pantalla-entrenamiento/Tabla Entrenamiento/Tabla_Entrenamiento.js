@@ -16,7 +16,7 @@ let obtenerEntrenamientos = async () => {
             <td>${entrenamiento.dificultad}</td>
             <td>${entrenamiento.duracion}</td>
             <td> 
-                <i onClick="consultarEntrenamiento(${entrenamiento.id})" class="material-icons button consultar">consult</i> 
+                <i onClick="consultarEntrenamiento(${entrenamiento.id})" class="material-icons button consultar">edit</i> 
                 <i onClick="eliminarEntrenamiento(${entrenamiento.id})" class="material-icons button eliminar">delete</i>
             </td>
         `;
@@ -35,7 +35,7 @@ document.addEventListener("visibilitychange", () => {
 });
 
 function consultarEntrenamiento(id) {
-    window.location.href = `pantalla-entrenamiento-editar.component.html?id=${id}`;
+    window.location.href = `../Modificar Entrenamiento/Modificar_Entrenamiento.html?id=${id}`;
 }
 
 //Funcion para eliminar jugador
