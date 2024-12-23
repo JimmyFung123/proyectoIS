@@ -53,8 +53,4 @@ public class AdministradorServicio {
     public boolean existeAdministradorTelefono(String telefono) {
         return administradorRepositorio.existsByTelefono(telefono);
     }
-
-    public boolean existeAdministradorUsername(String username) {
-        return administradorRepositorio.existsByUsername(username);
-    }
 }

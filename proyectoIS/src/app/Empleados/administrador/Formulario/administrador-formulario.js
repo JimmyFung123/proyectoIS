@@ -5,190 +5,319 @@ boton.addEventListener("click", evento=>{
     registrarAdministrador();
 })
 
+
+//Registrar la entrada de caracteres en los campos de nombre
+let nombreInput = document.getElementById("nombre");
+let nombreError = document.getElementById("nombreError");
+
+//Validar en el evento blur
+nombreInput.addEventListener("blur", ()=>{
+    let nombreValue = nombreInput.value.trim();
+
+    if(nombreValue <2){
+        nombreError.style.display = "inline";
+        subirDivs(1);
+    }else{
+        nombreError.style.display = "none";
+        bajarDivs(1);
+    }
+})
+
+//Limpiar el mensaje de error en el evento focus
+nombreInput.addEventListener("focus", ()=>{
+    nombreError.style.display = "none";
+    bajarDivs(1);
+})
+
+//Entrada de caracteres permitidos en el campo nombre
+nombreInput.addEventListener("keypress", (evento)=>{
+    const charCode = evento.charCode;
+
+    //Permite solo letras, espacios, guiones y apóstrofes
+    if((charCode < 65 || charCode > 90) &&  //Letras mayúsculas
+        (charCode < 97 || charCode > 122) && //Letras minúsculas
+        (charCode != 32 && charCode != 45 && charCode != 39)){ //Espacio, guion y apóstrofe
+            evento.preventDefault();
+    }
+
+    //Verificar la longitud del campo nombre
+    if(nombreInput.value.length >= 30){
+        evento.preventDefault();
+    }
+
+})
+//Termina la validación del campo nombre
+
+//Validación del campo cédula
+let cedulaInput = document.getElementById("cedula");
+let cedulaError = document.getElementById("cedulaError");
+
+//Validar en el evento blur
+cedulaInput.addEventListener("blur", ()=>{
+    const cedulaValue = parseInt(cedulaInput.value);
+
+    //Verificar si la cédula es un número y esta en el rgo correcto
+    if(isNaN(cedulaValue) || cedulaValue < 10000000 || cedulaValue > 40000000){
+        cedulaError.style.display = "inline";
+        subirDivs(1);
+    }else{
+        cedulaError.style.display = "none";
+        bajarDivs(1);
+    }
+})
+
+//Limpiar el mensaje de error en el evento focus
+cedulaInput.addEventListener("focus", function(){
+    cedulaError.style.display = "none";
+    bajarDivs(1);
+})
+//Termina la validación del campo cédula
+
+//Validación del campo edad
+let edadInput = document.getElementById("edad");
+let edadError = document.getElementById("edadError");
+
+//Validar en el evento blur
+edadInput.addEventListener("blur", function(){
+    const edadValue = parseInt(edadInput.value);
+
+    //Verificar si la edad es un número y esta en el rango correcto
+    if(isNaN(edadValue) || edadValue < 20 || edadValue > 80){
+        edadError.style.display = "inline";
+    }else{
+        edadError.style.display = "none";
+    }
+})
+
+//Limpiar el mensaje de error en el evento focus
+edadInput.addEventListener("focus", function(){
+    edadError.style.display = "none";
+})
+//Termina la validación del campo edad
+
+//Validación del campo nacionalidad
+let nacionalidadInput = document.getElementById("nacionalidad");
+let nacionalidadError = document.getElementById("nacionalidadError");
+
+//Validar en el evento blur
+nacionalidadInput.addEventListener("blur", function(){
+    const nacionalidadValue = nacionalidadInput.value.trim();
+    
+    //Verificar si el campo está vacío o tiene menos de 2 caracteres
+    if(nacionalidadValue.length < 2){
+        nacionalidadError.style.display = "inline";
+    }else{
+        nacionalidadError.style.display = "none";
+    }
+})
+
+//Limpiar el mensaje de error en el evento focus
+nacionalidadInput.addEventListener("focus", function(){
+    nacionalidadError.style.display = "none";
+})
+
+//Entrada de caracteres permitidos en el campo nacionalidad
+nacionalidadInput.addEventListener("keypress", function(evento){
+    const charCode = evento.charCode;
+
+    //Permite solo letras y espacios
+    if((charCode < 65 && charCode > 90) && //A-Z
+        (charCode < 97 && charCode > 122) &&  //a-z
+        charCode !== 32){ //espacio
+            evento.preventDefault();
+    }
+
+    //Verificar la longitud del campo nacionalidad
+    if(nacionalidadInput.value.length < 2 || nacionalidadInput.value.length > 25){
+        evento.preventDefault();
+    }
+})
+//Termina la validación del campo nacionalidad
+
+//Validación del campo correo
+let emailInput = document.getElementById("email");
+let emailError = document.getElementById("emailError");
+
+//Validar en el evento blur
+emailInput.addEventListener("blur", function(){
+    const emailValue = emailInput.value.trim();
+
+    //Verificar si el campo está vacío
+    if(emailValue.length < 1){
+        emailError.style.display = "inline";
+    }else{
+        emailError.style.display = "none";
+    }
+})
+
+//Limpiar el mensaje de error en el evento focus
+emailInput.addEventListener("focus", function(){
+    emailError.style.display = "none";
+})
+
+//Entrada de caracteres permitidos en el campo email
+emailInput.addEventListener("keypress", function(evento){
+    const charCode = evento.charCode;
+
+    //Permite letras, números, guiones, guiones bajos, puntos y arrobas
+    if((charCode < 65 && charCode > 90) && //A-Z
+        (charCode < 97 && charCode > 122) &&  //a-z
+        (charCode < 48 && charCode > 57) &&  //0-9
+        (charCode !== 32) && //espacio
+        (charCode !== 45) && //guion
+        (charCode !== 95) && //guion bajo
+        (charCode !== 46) && //punto
+        (charCode !== 64)){ //arroba
+            evento.preventDefault();
+    }
+})
+//Termina la validación del campo email
+
+//Validación del campo teléfono
+let telefonoInput = document.getElementById("telefono");
+let telefonoError = document.getElementById("telefonoError");
+
+//Validar en el evento blur
+telefonoInput.addEventListener("blur", function(){
+    const telefonoValue = telefonoInput.value.trim();
+
+    //Verificar si el campo está vacío o tiene menos o más de 7 dígitos
+    if(telefonoValue.length < 7 || telefonoValue.length > 7 || isNaN(telefonoValue)){
+        telefonoError.style.display = "inline";
+    }else{
+        telefonoError.style.display = "none";
+    }
+
+})
+
+//Limpiar el mensaje de error en el evento focus
+telefonoInput.addEventListener("focus", function(){
+    telefonoError.style.display = "none";
+})
+
+//Entrada de caracteres permitidos en el campo teléfono
+telefonoInput.addEventListener("keypress", function(evento){
+    const charCode = evento.charCode;
+
+    //Permite números
+    if(charCode < 48 || charCode > 57){ //0-9
+        evento.preventDefault();
+    }
+})
+//Termina la validación del campo teléfono
+
+//Validación del campo sueldo
+let sueldoInput = document.getElementById("sueldo");
+let sueldoError = document.getElementById("sueldoError");
+
+//Validar en el evento blur
+sueldoInput.addEventListener("blur", function(){
+    const sueldoValue = parseFloat(sueldoInput.value);
+
+    //Verificar si el campo está vacío o que cumpla con el rgo permitido
+    if(isNaN(sueldoValue) || sueldoValue < 3.60 || sueldoValue > 3000.00){
+        sueldoError.style.display = "inline";
+    }else{
+        sueldoError.style.display = "none";
+    }
+})
+
+//Limpiar el mensaje de error en el evento focus
+sueldoInput.addEventListener("focus", function(){
+    sueldoError.style.display = "none";
+})
+//Termina la validación del campo sueldo
+
+//Validación del campo experiencia
+let experienciaInput = document.getElementById("experiencia");
+let experienciaError = document.getElementById("experienciaError");
+
+//Validar en el evento blur
+experienciaInput.addEventListener("blur", function(){
+    const experienciaValue = parseInt(experienciaInput.value);
+
+    //Verificar si el campo está vacío o que cumpla con el rgo permitido
+    if(isNaN(experienciaValue) || experienciaValue < 0 || experienciaValue > 60){
+        experienciaError.style.display = "inline";
+    }else{
+        experienciaError.style.display = "none";
+    }
+})
+
+//Limpiar el mensaje de error en el evento focus
+experienciaInput.addEventListener("focus", function(){
+    experienciaError.style.display = "none";
+})
+//Termina la validación del campo experiencia
+
 let registrarAdministrador = async()=>{
     
     try {
         let campos = {};
 
-        // Aquí se agregan las validaciones de los campos
-
-        let mensajeError = "";
-        let valid = true;
-        //Los validos se usaran para verificar si los campos númericos se tengan que limpiar o no
-        let valido1 = true //valido1 es para cedula
-        let valido2 = true //valido2 es para edad
-        let valido3 = true //valido3 es para telefono
-        let valido4 = true //valido4 es para sueldo
-        let valido5 = true; //valido5 es para experiencia
-
-        //Validación del campo nombre
         campos.nombre = document.getElementById("nombre").value;
-        const nombreRegex =  /^[A-Za-zÀ-ÿ\s'-.]+$/; // Regex para validar el nombre
-
-        if(!campos.nombre){
-            mensajeError += "El nombre no puede estar vacío.\n";
-            valid = false;
-        }else if(!nombreRegex.test(campos.nombre)){
-            mensajeError += "El nombre solo puede contener letras, espacios, guiones(-) y/o apóstrofes(').\n";
-            valid = false;
-        }
-
-        //Validación del campo cedula
-        const cedulaInput = document.getElementById("cedula");
-        const cedulaValue = cedulaInput.value;
-
-        if(cedulaValue === "" || isNaN(cedulaValue)){
-            mensajeError += "La cédula no puede estar vacía.\n";
-            valid = false
-            valido1 = false;
-        }else if(cedulaValue < 1000000 || cedulaValue > 9999999999){
-            mensajeError += "La cédula solo permite de 7 a 10 dígitos.\n";
-            valid = false;
-            valido1 = false;
-        }else{
-            /*const exist1 = await verificarCampos(Number(cedulaValue),"",0,1);
-            if(exist1){
-                mensajeError += "La cédula ya existe.\n";
-                valid = false;
-            }else{
-                campos.cedula = Number(cedulaValue);
-            }*/
-           campos.cedula = Number(cedulaValue);
-        }
-
-        //Agregando el valor al campo.sexo
+        campos.cedula = Number(document.getElementById("cedula").value);
         campos.sexo = document.getElementById("sexo").value;
-
-        //Validación de campo edad
-        const edadInput = document.getElementById("edad");
-        const edadValue = edadInput.value;
-
-        if(edadValue === "" || isNaN(edadValue)){
-            mensajeError += "La edad no puede estar vacío.\n";
-            valid = false;
-            valido2 = false;
-        }else if(edadValue < 20 || edadValue > 80){
-            mensajeError += "La edad debe ser mayor a 20 años y menor a 80 años.\n"
-            valid = false;
-            valido2 = false;
-        }else{
-            campos.edad = parseInt(document.getElementById("edad").value);
-        }
-
-        //Validación del campo nacionalidad
-        const nacionalidadRegex = /^[A-Za-zÀ-ÿ\s-]+$/;
-        const nacionalidadInput = document.getElementById("nacionalidad");
-        
-        if(!nacionalidadInput){
-            mensajeError += "La nacionalidad no puede estar vacía.\n";
-            valid = false;
-        }else {
-            
-            if(!nacionalidadRegex.test(nacionalidadInput.value)){
-                mensajeError += "La nacionalidad solo puede contener letras, espacios y/o guiones.\n";
-                valid = false;
-            }else{
-                campos.nacionalidad = nacionalidadInput.value;
-            }
-        }
-
-        //Validación del campo correo
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        const correoInput = document.getElementById("email");
-
-        if(!correoInput){
-            mensajeError += "El correo electrónico no puede estar vacío.\n";
-            valid = false
-        }else if(!emailRegex.test(correoInput.value)){
-            mensajeError += "El correo electrónico debe tener el formato: ejemplo@dominio.com.\n"
-            valid = false;
-        }else{
-            /*const exist2 = await verificarCampos(0,correoInput.value,0,2)
-            if(exist2){
-                mensajeError += "El correo electrónico ya existe.\n"
-                valid = false;
-            }else{
-                campos.correo = correoInput.value;
-            }*/
-           campos.correo = correoInput.value;
-        }
-
-        //Validación del campo telefono
-        /*const telefonoInput = document.getElementById("telefono");
-
-        if(!telefonoInput){
-            mensajeError += "El teléfono no puede estar vacío.\n";
-            valid = false
-            valido3 = false;
-        }else{
-            const telefonoRegex = /^(412|414|416|424|426)[0-9]{7}$/;
-            const telefonoValue = telefonoInput.value;
-
-            if(!telefonoRegex.test(telefonoValue)){
-                mensajeError += "El teléfono no permite letras, ni caracteres especiales y solo se permiten 10 digitos. Y los prefijos que se deben de usar son 412, 414, 416, 424 y 426.\n"; 
-                valido3 = false;
-            }else{
-                const exist3 = await verificarCampos(0,"",Number(telefonoValue),3);
-                if(exist3){
-                    mensajeError += "El teléfono ya existe.\n"
-                    valido3 = false;
-                }else{
-                    campos.telefono = Number(telefonoValue);
-                }
-            }
-        }*/
-        
-        //Agregar el valor al campo telefono
+        campos.edad = parseInt(document.getElementById("edad").value);
+        campos.nacionalidad = document.getElementById("nacionalidad").value;
+        campos.email = document.getElementById("email").value;      
         campos.telefono = document.getElementById("num").value + "-" + document.getElementById("telefono").value;
-
-        //Agregando el valor del campo.rol
         campos.rol = document.getElementById("rol").value; 
-
-        //Validando el campo sueldo
-        const sueldoInput = document.getElementById("sueldo");
-        const sueldoValue = sueldoInput.value;
-        
-        if(sueldoValue === "" || isNaN(sueldoValue)){
-            mensajeError += "El sueldo no puede estar vacío.\n";
-            valid = false;
-            valido4 = false;
-        }else if(sueldoValue < 3.60 || sueldoValue > 3000.00){
-            mensajeError += "El sueldo debe estar entre $3.60 y $3000.00.\n";
-            valid = false;
-            valido4 = false;
-        }else{
-            campos.sueldo = parseFloat(sueldoValue);
-        }
-
-        //Agregando el valor del campo.stlaboral
+        campos.sueldo = parseFloat(document.getElementById("sueldo").value);
         campos.stlaboral = document.getElementById("stlaboral").value;
-
-        //Validando el campo experiencia
-        const experienciaInput = document.getElementById("experiencia");
-        const experienciaValue = experienciaInput.value;
-        
-        if(experienciaValue === "" || isNaN(experienciaValue)){
-            mensajeError += "La experiencia laboral no puede estar vacía.\n";
-            valid = false;
-            valido5 = false;
-        }else if(experienciaValue >= edadValue){
-            mensajeError += "La experiencia laboral no puede ser mayor o igual a la edad del administrador.\n";
-            valid = false;
-            valido5 = false;
-        }else if((edadValue - experienciaValue)<20){
-            mensajeError += "Al restar la experiencia laboral y la edad del trabajador no debe ser menor 20 años.\n";
-            valid = false;
-            valido5 = false;
-        }
-        else{
-            campos.experiencia = parseInt(experienciaValue);
-        }
-
-        //Agreando los valores de los campos especializacion, password y username
+        campos.experiencia = parseInt(document.getElementById("experiencia").value);
         campos.especializacion = document.getElementById("especializacion").value;
         campos.password = "";
         campos.username = "";
 
+        //Validaciones
+        let valid = true;
+        let mensajeError = "";
+
+        //Los validos se usaran para verificar si los campos númericos se tengan que limpiar o no
+        let valido1 = true //valido1 es para cedula
+        let valido2 = true //valido2 es para edad
+        let valido3 = true //valido3 es para sueldo
+        let valido4 = true; //valido5 es para experiencia
+
+        if(!campos.nombre){
+            mensajeError += "El nombre no puede estar vacío.\n";
+            valid = false;
+        }
+
+        if(!campos.cedula){
+            mensajeError += "La cédula no puede estar vacía.\n";
+            valid = false;
+            valido1 = false;
+        }else if(!verificarCampos(campos.cedula, "", "", 1)){
+            mensajeError += "La cédula ya está registrada.\n";
+            valid = false;
+            valido1 = false;
+        }
+        
+        if(!campos.edad){
+            mensajeError += "La edad no puede estar vacía.\n";
+            valid = false;
+            valido2 = false;
+        }
+
+        if(!campos.nacionalidad){
+            mensajeError += "La nacionalidad no puede estar vacía.\n";
+            valid = false;
+        }
+
+        if(!campos.correo){
+            mensajeError += "El correo no puede estar vacío.\n";
+            valid = false;
+        }else if(!verificarCampos("", campos.correo, "", 2)){
+            mensajeError += "El correo ya está registrado.\n";
+            valid = false;
+        }
+
+        /*if(!campos.telefono){
+            mensajeError += "El teléfono no puede estar vacío.\n";
+            valid = false;
+    */
         if(!valid){
             alert(mensajeError);
             limpiarCampos(valido1, valido2, valido3, valido4, valido5); //Limpia los input tipo number y tel
@@ -419,6 +548,89 @@ let verificarCampos = async (cedula, correo, telefono, num)=>{
             return false;
     }
     
+}
+
+function subirDivs(num){
+    switch (num) {
+        case 1:
+            let div1 = document.getElementById("divSexo");
+            div1.style.bottom = "45px"; //Para mover el div de Sexo cuando aparece el mensaje de error
+        
+            let div2 = document.getElementById("divEdad");
+            div2.style.bottom = "45px"; //Para mover el div de Edad cuando aparece el mensaje de error
+
+            let div3 = document.getElementById("divNacionalidad");
+            div3.style.bottom = "45px"; //Para mover el div de Nacionalidad cuando aparece el mensaje de error
+
+            let div4 = document.getElementById("divEmail");
+            div4.style.bottom = "45px"; //Para mover el div de Email cuando aparece el mensaje de error
+
+            let div5 = document.getElementById("divTelefono");
+            div5.style.bottom = "45px"; //Para mover el div de Teléfono cuando aparece el mensaje de error
+        
+            let div6 = document.getElementById("divRol");
+            div6.style.bottom = "45px"; //Para mover el div de Rol cuando aparece el mensaje de error
+
+            let div7 = document.getElementById("divSueldo");
+            div7.style.bottom = "45px"; //Para mover el div de Sueldo cuando aparece el mensaje de error
+
+            let div8 = document.getElementById("divStLaboral");
+            div8.style.bottom = "45px"; //Para mover el div de Estado Laboral cuando aparece el mensaje de error
+
+            let div9 = document.getElementById("divExperiencia");
+            div9.style.bottom = "45px"; //Para mover el div de Experiencia cuando aparece el mensaje de error
+
+            let div10 = document.getElementById("divEspecializacion");
+            div10.style.bottom = "45px"; //Para mover el div de Especialización cuando
+            break;
+        case 2:
+            div1 = document.getElementById("divSexo");
+            div1.style.bottom = "45px"; //Para mover el div de Sexo cuando aparece el mensaje de error
+
+            div2 = document.getElementById("divEdad");
+            div2.style.bottom = "45px"; //Para mover el div de Edad cuando aparece el mensaje de error
+            break;
+        default:
+            break;
+    }
+}
+
+function bajarDivs(num){
+    switch (num) {
+        case 1:
+            const div1 = document.getElementById("divSexo");
+            div1.style.bottom = "20px"; //Para mover el div de Sexo cuando aparece el mensaje de error
+        
+            const div2 = document.getElementById("divEdad");
+            div2.style.bottom = "20px"; //Para mover el div de Edad cuando aparece el mensaje de error
+
+            const div3 = document.getElementById("divNacionalidad");
+            div3.style.bottom = "20px"; //Para mover el div de Nacionalidad cuando aparece el mensaje de error
+
+            const div4 = document.getElementById("divEmail");
+            div4.style.bottom = "20px"; //Para mover el div de Email cuando aparece el mensaje de error
+
+            const div5 = document.getElementById("divTelefono");
+            div5.style.bottom = "20px"; //Para mover el div de Teléfono cuando aparece el mensaje de error
+        
+            const div6 = document.getElementById("divRol");
+            div6.style.bottom = "20px"; //Para mover el div de Rol cuando aparece el mensaje de error
+
+            const div7 = document.getElementById("divSueldo");
+            div7.style.bottom = "20px"; //Para mover el div de Sueldo cuando aparece el mensaje de error
+
+            const div8 = document.getElementById("divStLaboral");
+            div8.style.bottom = "20px"; //Para mover el div de Estado Laboral cuando aparece el mensaje de error
+
+            const div9 = document.getElementById("divExperiencia");
+            div9.style.bottom = "20px"; //Para mover el div de Experiencia cuando aparece el mensaje de error
+
+            const div10 = document.getElementById("divEspecializacion");
+            div10.style.bottom = "20px"; //Para mover el div de Especialización cuando
+            break;
+        default:
+            break;
+    }
 }
 
 function volver(){

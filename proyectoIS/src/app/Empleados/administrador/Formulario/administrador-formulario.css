@@ -193,6 +193,16 @@ input, select {
     bottom: 20px;
 }
 
+#movSueldo, #movStLaboral, #movExperiencia, #movEspecializacion{
+    position: relative;
+    top: 20px;
+}
+
+#experienciaError, #sueldoError{
+    position: relative;
+    bottom: 20px;
+}
+
 .error-message {
     color: #e74c3c;
     font-size: 14px;
