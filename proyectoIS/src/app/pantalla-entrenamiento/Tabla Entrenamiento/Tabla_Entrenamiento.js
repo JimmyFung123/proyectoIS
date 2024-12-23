@@ -15,7 +15,10 @@ let obtenerEntrenamientos = async () => {
             <td>${entrenamiento.tipo}</td>
             <td>${entrenamiento.dificultad}</td>
             <td>${entrenamiento.duracion}</td>
-            <td> <i onClick="consultarEntrenamiento(${entrenamiento.id})" class="material-icons button consultar">consult</i> </td>
+            <td> 
+                <i onClick="consultarEntrenamiento(${entrenamiento.id})" class="material-icons button consultar">consult</i> 
+                <i onClick="eliminarEntrenamiento(${entrenamiento.id})" class="material-icons button eliminar">delete</i>
+            </td>
         `;
         tbody.appendChild(fila);
     });
@@ -33,4 +36,25 @@ document.addEventListener("visibilitychange", () => {
 
 function consultarEntrenamiento(id) {
     window.location.href = `pantalla-entrenamiento-editar.component.html?id=${id}`;
+}
+
+//Funcion para eliminar jugador
+async function eliminarEntrenamiento(id) {
+    const confirmacion = confirm("¿Estás seguro de que deseas eliminar este Entrenamiento?");
+    if (confirmacion) {
+        try {
+            const respuesta = await fetch(`http://localhost:8085/api/eliminarEntrenamiento/${id}`, {
+                method: 'DELETE'
+            });
+            if (respuesta.ok) {
+                alert("Entrenamiento eliminado con éxito.");
+                obtenerEntrenamientos(); // Actualizar la tabla después de eliminar
+            } else {
+                alert("Error al eliminar el entrenamiento.");
+            }
+        } catch (error) {
+            console.error("Error al eliminar el entrenamiento:", error);
+            alert("Ocurrió un error al intentar eliminar el entrenamiento.");
+        }
+    }
 }
