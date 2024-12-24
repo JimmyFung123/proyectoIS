@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import com.proyectoIS_Back.proyectoIS_Back.modelo.Administrador;
@@ -31,6 +32,16 @@ public class AdministradorServicio {
 
     public Administrador guardarAdministrador(Administrador administrador) {
         return administradorRepositorio.save(administrador);
+    }
+
+    public ResponseEntity<Administrador> modificarAdministrador(Administrador administrador, Long id) {
+        Optional<Administrador> opt = administradorRepositorio.findById(id);
+        if (opt.isPresent()) {
+            administrador.setId(id);
+            return ResponseEntity.ok(administradorRepositorio.save(administrador));
+        } else {
+            return ResponseEntity.notFound().build();
+        }
     }
 
     public void eliminarAdministrador(Long id) {
