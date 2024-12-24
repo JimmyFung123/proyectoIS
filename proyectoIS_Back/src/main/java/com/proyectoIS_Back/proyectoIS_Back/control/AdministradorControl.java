@@ -61,13 +61,13 @@ public class AdministradorControl {
         return ResponseEntity.ok(existe);
     }
 
-    @GetMapping("/exist/{correo}")
+    @GetMapping("/exist2/{correo}")
     public ResponseEntity<Boolean> verificarCorreo(@PathVariable String correo) {
         boolean existe = administradorServicio.existeAdministradorCorreo(correo);
         return ResponseEntity.ok(existe);
     }
 
-    @GetMapping("/exist/{telefono}")
+    @GetMapping("/exist3/{telefono}")
     public ResponseEntity<Boolean> verificarTelefono(@PathVariable String telefono) {
         boolean existe = administradorServicio.existeAdministradorTelefono(telefono);
         return ResponseEntity.ok(existe);

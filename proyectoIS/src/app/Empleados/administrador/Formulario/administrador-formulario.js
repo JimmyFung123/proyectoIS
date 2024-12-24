@@ -1,10 +1,56 @@
 let boton = document.getElementById("btnAdministrador")
 
-boton.addEventListener("click", evento=>{
+boton.addEventListener("click", async evento=>{
     evento.preventDefault();
+    
+    if(!isNaN(parseInt(document.getElementById("cedula").value))){
+        const cedula = parseInt(document.getElementById("cedula").value);
+        const existeCedula = await verificarCedula(cedula);
+        if(existeCedula){
+            alert("La cédula ya está registrada");
+            return;
+        }
+    }else{
+        alert("No hay ningún dato en el campo cédula");
+        return;
+    }
+    
+    if(document.getElementById("email").value !== ""){
+        const correo = document.getElementById("email").value;
+        const existeCorreo = await verificarCorreo(correo);
+        if(existeCorreo){
+            alert("El correo electrónico ya está registrado");
+            return;
+        }        
+    }else{
+        alert("No hay ningún dato en el campo correo electrónico");
+        return;
+    }
+
+    const telefono = document.getElementById("num").value + "-" + document.getElementById("telefono").value;
+    const existeTelefono = await verificarTelefono(telefono);
+    if(existeTelefono){
+        alert("El teléfono ya está registrado");
+        return;
+    }
+
     registrarAdministrador();
 })
 
+let verificarCedula = async (cedula)=>{
+    const respuesta = await fetch(`http://localhost:8085/api/administrador/exist/${cedula}`);
+    return await respuesta.json();
+}
+
+let verificarCorreo = async (correo)=>{
+    const respuesta = await fetch(`http://localhost:8085/api/administrador/exist2/${correo}`);
+    return await respuesta.json();
+}
+
+let verificarTelefono = async (telefono)=>{
+    const respuesta = await fetch(`http://localhost:8085/api/administrador/exist3/${telefono}`);
+    return await respuesta.json();
+}
 
 //Registrar la entrada de caracteres en los campos de nombre
 let nombreInput = document.getElementById("nombre");
@@ -16,17 +62,14 @@ nombreInput.addEventListener("blur", ()=>{
 
     if(nombreValue <2){
         nombreError.style.display = "inline";
-        subirDivs(1);
     }else{
         nombreError.style.display = "none";
-        bajarDivs(1);
     }
 })
 
 //Limpiar el mensaje de error en el evento focus
 nombreInput.addEventListener("focus", ()=>{
     nombreError.style.display = "none";
-    bajarDivs(1);
 })
 
 //Entrada de caracteres permitidos en el campo nombre
@@ -36,7 +79,7 @@ nombreInput.addEventListener("keypress", (evento)=>{
     //Permite solo letras, espacios, guiones y apóstrofes
     if((charCode < 65 || charCode > 90) &&  //Letras mayúsculas
         (charCode < 97 || charCode > 122) && //Letras minúsculas
-        (charCode != 32 && charCode != 45 && charCode != 39)){ //Espacio, guion y apóstrofe
+        (charCode != 32 && charCode != 45 && charCode != 39) ){ //Espacio, guion y apóstrofe
             evento.preventDefault();
     }
 
@@ -59,17 +102,14 @@ cedulaInput.addEventListener("blur", ()=>{
     //Verificar si la cédula es un número y esta en el rgo correcto
     if(isNaN(cedulaValue) || cedulaValue < 10000000 || cedulaValue > 40000000){
         cedulaError.style.display = "inline";
-        subirDivs(1);
     }else{
         cedulaError.style.display = "none";
-        bajarDivs(1);
     }
 })
 
 //Limpiar el mensaje de error en el evento focus
 cedulaInput.addEventListener("focus", function(){
     cedulaError.style.display = "none";
-    bajarDivs(1);
 })
 //Termina la validación del campo cédula
 
@@ -95,43 +135,43 @@ edadInput.addEventListener("focus", function(){
 })
 //Termina la validación del campo edad
 
-//Validación del campo nacionalidad
+// Restringir la entrada de caracteres en el campo de nacionalidad
 let nacionalidadInput = document.getElementById("nacionalidad");
-let nacionalidadError = document.getElementById("nacionalidadError");
+let nacionalidadError = document.getElementById("nacionalidadError"); 
 
-//Validar en el evento blur
-nacionalidadInput.addEventListener("blur", function(){
-    const nacionalidadValue = nacionalidadInput.value.trim();
-    
-    //Verificar si el campo está vacío o tiene menos de 2 caracteres
-    if(nacionalidadValue.length < 2){
-        nacionalidadError.style.display = "inline";
-    }else{
-        nacionalidadError.style.display = "none";
+// Validar en el evento blur
+nacionalidadInput.addEventListener("blur", function() {
+    const nacionalidadValue = nacionalidadInput.value.trim(); 
+
+    // Verificar si el campo está vacío o tiene menos de 2 caracteres
+    if (nacionalidadValue.length < 2) {
+        nacionalidadError.style.display = "inline"; 
+    } else {
+        nacionalidadError.style.display = "none"; 
     }
-})
+});
 
-//Limpiar el mensaje de error en el evento focus
-nacionalidadInput.addEventListener("focus", function(){
-    nacionalidadError.style.display = "none";
-})
+// Limpiar el mensaje de error en el evento focus
+nacionalidadInput.addEventListener("focus", function() {
+    nacionalidadError.style.display = "none"; 
+});
 
-//Entrada de caracteres permitidos en el campo nacionalidad
-nacionalidadInput.addEventListener("keypress", function(evento){
-    const charCode = evento.charCode;
+// Restringir la entrada de caracteres permitidos
+nacionalidadInput.addEventListener("keypress", function(event) {
+    const charCode = event.charCode;
 
-    //Permite solo letras y espacios
-    if((charCode < 65 && charCode > 90) && //A-Z
-        (charCode < 97 && charCode > 122) &&  //a-z
-        charCode !== 32){ //espacio
-            evento.preventDefault();
+    // Permitir solo letras (a-z, A-Z) y espacios (charCode 32)
+    if ((charCode < 65 || charCode > 90) && // A-Z
+        (charCode < 97 || charCode > 122) && // a-z
+        charCode !== 32) { // espacio
+        event.preventDefault(); 
     }
 
-    //Verificar la longitud del campo nacionalidad
-    if(nacionalidadInput.value.length < 2 || nacionalidadInput.value.length > 25){
-        evento.preventDefault();
+    // Verificar la longitud máxima
+    if (nacionalidadInput.value.length >= 25) {
+        event.preventDefault(); 
     }
-})
+});
 //Termina la validación del campo nacionalidad
 
 //Validación del campo correo
@@ -260,11 +300,11 @@ let registrarAdministrador = async()=>{
         campos.sexo = document.getElementById("sexo").value;
         campos.edad = parseInt(document.getElementById("edad").value);
         campos.nacionalidad = document.getElementById("nacionalidad").value;
-        campos.email = document.getElementById("email").value;      
+        campos.correo = document.getElementById("email").value;      
         campos.telefono = document.getElementById("num").value + "-" + document.getElementById("telefono").value;
         campos.rol = document.getElementById("rol").value; 
         campos.sueldo = parseFloat(document.getElementById("sueldo").value);
-        campos.stlaboral = document.getElementById("stlaboral").value;
+        campos.stlaboral = document.getElementById("stLaboral").value;
         campos.experiencia = parseInt(document.getElementById("experiencia").value);
         campos.especializacion = document.getElementById("especializacion").value;
         campos.password = "";
@@ -274,53 +314,48 @@ let registrarAdministrador = async()=>{
         let valid = true;
         let mensajeError = "";
 
-        //Los validos se usaran para verificar si los campos númericos se tengan que limpiar o no
-        let valido1 = true //valido1 es para cedula
-        let valido2 = true //valido2 es para edad
-        let valido3 = true //valido3 es para sueldo
-        let valido4 = true; //valido5 es para experiencia
-
-        if(!campos.nombre){
-            mensajeError += "El nombre no puede estar vacío.\n";
+        if(!campos.nombre || campos.nombre.length < 2 || campos.nombre.length > 30){
+            mensajeError += "El nombre no puede estar vacío y solo se permiten de 2 a 30 caracteres.\n";
             valid = false;
         }
 
-        if(!campos.cedula){
-            mensajeError += "La cédula no puede estar vacía.\n";
+        if(isNaN(campos.cedula) || campos.cedula <= 10000000 || campos.cedula >= 40000000){
+            mensajeError += "La cédula debe ser un número entre 10,000,000 y 40,000,000 y no puede estar vacío.\n";;
             valid = false;
-            valido1 = false;
-        }else if(!verificarCampos(campos.cedula, "", "", 1)){
-            mensajeError += "La cédula ya está registrada.\n";
-            valid = false;
-            valido1 = false;
         }
         
-        if(!campos.edad){
-            mensajeError += "La edad no puede estar vacía.\n";
+        if(isNaN(campos.edad) || campos.edad < 20 || campos.edad > 80){
+            mensajeError += "La edad debe de ser un número entre 20 y 80, y no puede estar vacía.\n";
             valid = false;
-            valido2 = false;
         }
 
-        if(!campos.nacionalidad){
-            mensajeError += "La nacionalidad no puede estar vacía.\n";
+        if(!campos.nacionalidad || campos.nacionalidad.length < 3 || campos.nacionalidad.length > 25){
+            mensajeError += "La nacionalidad no puede estar vacía y solo se permiten de 3 a 25 caracteres.\n";
             valid = false;
         }
 
         if(!campos.correo){
             mensajeError += "El correo no puede estar vacío.\n";
             valid = false;
-        }else if(!verificarCampos("", campos.correo, "", 2)){
-            mensajeError += "El correo ya está registrado.\n";
+        }
+
+        if(!campos.telefono || campos.telefono.length < 12 || campos.telefono.length > 12){
+            mensajeError += "El teléfono no puede estar vacío y debe tener 7 dígitos.\n";
             valid = false;
         }
 
-        /*if(!campos.telefono){
-            mensajeError += "El teléfono no puede estar vacío.\n";
+        if(isNaN(campos.sueldo) || campos.sueldo < 3.60 || campos.sueldo > 3000.00){
+            mensajeError += "El sueldo debe ser un número entre $3.60 y $3000.00, y no puede estar vacío.\n";
             valid = false;
-    */
+        }
+
+        if(isNaN(campos.experiencia) || campos.experiencia < 0 || campos.experiencia > 60){
+            mensajeError += "La experiencia debe ser un número entre 0 y 60, y no puede estar vacía.\n";
+            valid = false;
+        }
+
         if(!valid){
             alert(mensajeError);
-            limpiarCampos(valido1, valido2, valido3, valido4, valido5); //Limpia los input tipo number y tel
             return; //Salir de la función sin registrar
         }else{
             // Aquí se registrará el administrador
@@ -333,305 +368,20 @@ let registrarAdministrador = async()=>{
                 body: JSON.stringify(campos),
             });
 
-            if (!peticion.ok) {
-                throw new Error('Error en la respuesta de la API');
-            }else{
+            if (peticion.ok) {
                 alert("Administrador registrado exitosamente");
+                window.location.href = "/proyectoIS/src/app/Empleados/administrador/Tabla-Consultar-Editar/administrador-tabla.html";
+            }else{
+                throw new Error('Error en la respuesta de la API');
             }
-
-            location.reload();
         }
 
     } catch (error) {
         console.error("Error al registrar administrador:", error);
+        alert("Ocurrió un error. Intentelo más tarde.");
     }
   
 };
-
-function limpiarCampos(v1,v2,v3,v4,v5){
-
-    //Limpieza de un solo campo númerico 
-    if(!v1 && (v2 && v3 && v4 && v5)){ 
-        
-        document.getElementById("cedula").value = ""; 
-
-    }else if(!v2 && (v1 && v3 && v4 && v5)) {
-        
-        document.getElementById("edad").value = ""; 
-
-    }else if(!v3 && (v1 && v2 && v4 && v5)) {
-        
-        document.getElementById("telefono").value = ""; 
-
-    }else if(!v4 && (v1 && v2 && v3 && v5)) {
-        
-        document.getElementById("sueldo").value = ""; 
-
-    }else if(!v5 && (v1 && v2 && v3 && v4)) {
-        
-        document.getElementById("experiencia").value = "";
-    }
-
-    //Limpieza de dos campos númericos
-    if(!(v1 || v2) && (v3 && v4 && v5)){
-        
-        document.getElementById("cedula").value = "";
-        document.getElementById("edad").value = "";
-
-    }else if(!(v1 || v3) && (v2 && v4 && v5)){
-        
-        document.getElementById("cedula").value = "";
-        document.getElementById("telefono").value = "";
-
-    }else if(!(v1 || v4) && (v2 && v3 && v5)){
-        
-        document.getElementById("cedula").value = "";
-        document.getElementById("sueldo").value = "";
-
-    }else if(!(v1 || v5) && (v2 && v3 && v4)){
-        
-        document.getElementById("cedula").value = "";
-        document.getElementById("experiencia").value = "";
-
-    }else if(!(v2 || v3) && (v1 && v4 && v5)){
-        
-        document.getElementById("edad").value = "";
-        document.getElementById("telefono").value = "";
-
-    }else if(!(v2 || v4) && (v1 && v3 && v5)){
-        
-        document.getElementById("edad").value = "";
-        document.getElementById("sueldo").value = "";
-
-    }else if(!(v2 || v5) && (v1 && v3 && v4)){
-        
-        document.getElementById("edad").value = "";
-        document.getElementById("experiencia").value = "";
-
-    }else if(!(v3 || v4) && (v1 && v2 && v4)){
-        
-        document.getElementById("telefono").value = "";
-        document.getElementById("sueldo").value = "";
-
-    }else if(!(v3 || v5) && (v1 && v2 && v4)){
-        
-        document.getElementById("telefono").value = "";
-        document.getElementById("experiencia").value = "";
-
-    }else if(!(v4 || v5) && (v1 && v2 && v3)){
-        
-        document.getElementById("sueldo").value = "";
-        document.getElementById("experiencia").value = "";
-
-    }
-
-    //Limpieza de tres campos númericos
-    if(!(v1 || v2 || v3) && (v4 && v5)){
-        
-        document.getElementById("cedula").value = "";
-        document.getElementById("edad").value = "";
-        document.getElementById("telefono").value = "";
-
-    }else if (!(v1 || v2 || v4) && (v3 && v5)){
-        
-        document.getElementById("cedula").value = "";
-        document.getElementById("edad").value = "";
-        document.getElementById("sueldo").value = "";
-
-    }else if(!(v1 || v2 || v5) && (v3 && v4)){        
-        
-        document.getElementById("cedula").value = "";
-        document.getElementById("edad").value = "";
-        document.getElementById("experiencia").value = "";
-
-    }else if(!(v1 || v3 || v4) && (v2 && v5)){
-        
-        document.getElementById("cedula").value = "";
-        document.getElementById("telefono").value = "";
-        document.getElementById("sueldo").value = "";
-
-    }else if(!(v1 || v3 || v5) && (v2 && v4)){
-        
-        document.getElementById("cedula").value = "";
-        document.getElementById("telefono").value = "";
-        document.getElementById("experiencia").value = "";
-
-    }else if(!(v2 || v3 || v4) && (v1 && v5)){
-        
-        document.getElementById("edad").value = "";
-        document.getElementById("telefono").value = "";
-        document.getElementById("sueldo").value = "";
-
-    }else if(!(v2 || v3 || v5) && (v1 && v4)){
-        
-        document.getElementById("edad").value = "";
-        document.getElementById("telefono").value = "";
-        document.getElementById("experiencia").value = "";
-
-    }else if(!(v2 || v4 || v5) && (v1 && v3)){
-        
-        document.getElementById("edad").value = "";
-        document.getElementById("sueldo").value = "";
-        document.getElementById("experiencia").value = "";
-
-    }else if(!(v3 || v4 || v5) && (v1 && v2)){
-        
-        document.getElementById("telefono").value = "";
-        document.getElementById("sueldo").value = "";
-        document.getElementById("experiencia").value = "";
-
-    }
-
-    //Limpieza de cuatro campos númericos
-    if(!(v1 || v2 || v3 || v4) && (v5)){
-        
-        document.getElementById("cedula").value = "";
-        document.getElementById("edad").value = "";
-        document.getElementById("telefono").value = "";
-        document.getElementById("sueldo").value = "";
-
-    }else if(!(v1 || v2 || v3 || v5) && (v4)){
-        
-        document.getElementById("cedula").value = "";
-        document.getElementById("edad").value = "";
-        document.getElementById("telefono").value = "";
-        document.getElementById("experiencia").value = "";
-
-    }else if(!(v1 || v2 || v4 || v5) && (v3)){
-        
-        document.getElementById("cedula").value = "";
-        document.getElementById("edad").value = "";
-        document.getElementById("sueldo").value = "";
-        document.getElementById("experiencia").value = "";
-
-    }else if(!(v1 || v3 || v4 || v5) && (v2)){
-        
-        document.getElementById("cedula").value = "";
-        document.getElementById("telefono").value = "";
-        document.getElementById("sueldo").value = "";
-        document.getElementById("experiencia").value = "";
-
-    }else if(!(v2 || v3 || v4 || v5) && (v1)){
-        
-        document.getElementById("edad").value = "";
-        document.getElementById("telefono").value = "";
-        document.getElementById("sueldo").value = "";
-        document.getElementById("experiencia").value = "";
-
-    }
-
-    //Limpieza completa de los campos númericos
-    if(!(v1 || v2 || v3 || v4 || v5)){
-        
-        document.getElementById("cedula").value = "";
-        document.getElementById("edad").value = "";
-        document.getElementById("telefono").value = "";
-        document.getElementById("sueldo").value = "";
-        document.getElementById("experiencia").value = "";
-
-    }
-}
-
-let verificarCampos = async (cedula, correo, telefono, num)=>{
-    
-    switch (num) {
-        case 1:
-            const respuesta = await fetch(`http://localhost:8085/api/administrador/exist/${cedula}`);
-            return await respuesta.json(); //Retorna true o false para cedula
-        case 2:
-            const respuesta2 = await fetch(`http://localhost:8085/api/administrador/exist/${correo}`);
-            return await respuesta2.json(); //Retorna true o falase para correo
-        case 3:
-            const respuesta3 = await fetch(`http://localhost:8085/api/administrador/exist/${telefono}`);
-            return await respuesta3.json(); //Retorna true o false para telefono
-        default:
-            return false;
-    }
-    
-}
-
-function subirDivs(num){
-    switch (num) {
-        case 1:
-            let div1 = document.getElementById("divSexo");
-            div1.style.bottom = "45px"; //Para mover el div de Sexo cuando aparece el mensaje de error
-        
-            let div2 = document.getElementById("divEdad");
-            div2.style.bottom = "45px"; //Para mover el div de Edad cuando aparece el mensaje de error
-
-            let div3 = document.getElementById("divNacionalidad");
-            div3.style.bottom = "45px"; //Para mover el div de Nacionalidad cuando aparece el mensaje de error
-
-            let div4 = document.getElementById("divEmail");
-            div4.style.bottom = "45px"; //Para mover el div de Email cuando aparece el mensaje de error
-
-            let div5 = document.getElementById("divTelefono");
-            div5.style.bottom = "45px"; //Para mover el div de Teléfono cuando aparece el mensaje de error
-        
-            let div6 = document.getElementById("divRol");
-            div6.style.bottom = "45px"; //Para mover el div de Rol cuando aparece el mensaje de error
-
-            let div7 = document.getElementById("divSueldo");
-            div7.style.bottom = "45px"; //Para mover el div de Sueldo cuando aparece el mensaje de error
-
-            let div8 = document.getElementById("divStLaboral");
-            div8.style.bottom = "45px"; //Para mover el div de Estado Laboral cuando aparece el mensaje de error
-
-            let div9 = document.getElementById("divExperiencia");
-            div9.style.bottom = "45px"; //Para mover el div de Experiencia cuando aparece el mensaje de error
-
-            let div10 = document.getElementById("divEspecializacion");
-            div10.style.bottom = "45px"; //Para mover el div de Especialización cuando
-            break;
-        case 2:
-            div1 = document.getElementById("divSexo");
-            div1.style.bottom = "45px"; //Para mover el div de Sexo cuando aparece el mensaje de error
-
-            div2 = document.getElementById("divEdad");
-            div2.style.bottom = "45px"; //Para mover el div de Edad cuando aparece el mensaje de error
-            break;
-        default:
-            break;
-    }
-}
-
-function bajarDivs(num){
-    switch (num) {
-        case 1:
-            const div1 = document.getElementById("divSexo");
-            div1.style.bottom = "20px"; //Para mover el div de Sexo cuando aparece el mensaje de error
-        
-            const div2 = document.getElementById("divEdad");
-            div2.style.bottom = "20px"; //Para mover el div de Edad cuando aparece el mensaje de error
-
-            const div3 = document.getElementById("divNacionalidad");
-            div3.style.bottom = "20px"; //Para mover el div de Nacionalidad cuando aparece el mensaje de error
-
-            const div4 = document.getElementById("divEmail");
-            div4.style.bottom = "20px"; //Para mover el div de Email cuando aparece el mensaje de error
-
-            const div5 = document.getElementById("divTelefono");
-            div5.style.bottom = "20px"; //Para mover el div de Teléfono cuando aparece el mensaje de error
-        
-            const div6 = document.getElementById("divRol");
-            div6.style.bottom = "20px"; //Para mover el div de Rol cuando aparece el mensaje de error
-
-            const div7 = document.getElementById("divSueldo");
-            div7.style.bottom = "20px"; //Para mover el div de Sueldo cuando aparece el mensaje de error
-
-            const div8 = document.getElementById("divStLaboral");
-            div8.style.bottom = "20px"; //Para mover el div de Estado Laboral cuando aparece el mensaje de error
-
-            const div9 = document.getElementById("divExperiencia");
-            div9.style.bottom = "20px"; //Para mover el div de Experiencia cuando aparece el mensaje de error
-
-            const div10 = document.getElementById("divEspecializacion");
-            div10.style.bottom = "20px"; //Para mover el div de Especialización cuando
-            break;
-        default:
-            break;
-    }
-}
 
 function volver(){
     window.history.back(); //Regresa a la página anterior

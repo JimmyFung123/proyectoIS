@@ -13,6 +13,4 @@ public interface EntrenadorRepositorio extends JpaRepository<Entrenador, Long> {
     boolean existsByCorreo(String correo); //Verificar si existe el correo
 
     boolean existsByTelefono(String telefono); //Verificar si existe el teléfono
-
-    boolean existsByUsername(String username); //Verificar si existe el username
 }

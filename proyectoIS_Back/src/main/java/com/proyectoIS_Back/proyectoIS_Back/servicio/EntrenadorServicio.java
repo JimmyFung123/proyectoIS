@@ -51,8 +51,4 @@ public class EntrenadorServicio {
     public boolean existeEntrenadorTelefono(String telefono) {
         return entrenadorRepositorio.existsByTelefono(telefono);
     }
-
-    public boolean existeEntrenadorUsername(String username) {
-        return entrenadorRepositorio.existsByUsername(username);
-    }
 }

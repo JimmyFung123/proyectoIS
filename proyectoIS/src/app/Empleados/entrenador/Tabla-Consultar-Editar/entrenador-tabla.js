@@ -79,5 +79,5 @@ let eliminarEntrenador = async(id) =>{
 }
 
 function volver(){
-    window.history.back(); //Regresa a la página anterior
+    window.location.href = "/proyectoIS/src/app/Empleados/menu/menu.html";
 }
