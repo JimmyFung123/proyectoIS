@@ -51,7 +51,7 @@ duracionInput.addEventListener("blur", function() {
     const duracionValue = parseInt(duracionInput.value);
 
     // Verificar si el valor es un número y está en el rango duración
-    if (isNaN(duracionValue) || duracionValue <= 5 || duracionValue >= 30) {
+    if (isNaN(duracionValue) || duracionValue < 5 || duracionValue > 30) {
         duracionError.style.display = "inline"; // Mostrar mensaje de error
     } else {
         duracionError.style.display = "none"; // Ocultar mensaje de error
@@ -123,7 +123,7 @@ if (!campos.descripcion) {
 }
 
 // Validar duracion
-if (isNaN(campos.duracion) || campos.duracion <= 5 || campos.duracion >= 30) {
+if (isNaN(campos.duracion) || campos.duracion < 5 || campos.duracion > 30) {
     mensajeError += "La duracion debe estar entre 5 min y 30 min y no puede estar vacío.\n";
     valid = false;
 }
@@ -155,15 +155,14 @@ try {
             body: JSON.stringify(campos) 
         });
 
-    if (peticion.ok) {
-        alert("Entrenamiento registrado exitosamente.");
-        // Aquí puedes agregar lógica adicional, como limpiar el formulario o redirigir a otra página
-        window.location.href = '../Tabla Entrenamiento/Tabla_Entrenamiento.html';
-    } else {
-        alert("Error al registrar el entrenamiento. Intente nuevamente.");
-    }
+        if (respuesta.ok) {
+            alert("Entrenamiento actualizado con éxito");
+            window.location.href = "../Tabla Entrenamiento/Tabla_Entrenamiento.html"; // Redirigir a la tabla de entrenamientos
+        } else {
+            alert("Error al actualizar el entrenamiento");
+        }
 } catch (error) {
     console.error("Error en la petición:", error);
     alert("Ocurrió un error al intentar registrar el entrenamiento.");
 }
-};
+}

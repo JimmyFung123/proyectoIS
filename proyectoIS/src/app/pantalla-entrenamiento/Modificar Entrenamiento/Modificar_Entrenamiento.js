@@ -63,7 +63,7 @@ duracionInput.addEventListener("blur", function() {
     const duracionValue = parseInt(duracionInput.value);
 
     // Verificar si el valor es un número y está en el rango correcto
-    if (isNaN(duracionValue) || duracionValue < 5 || duracionValue >= 30) {
+    if (isNaN(duracionValue) || duracionValue < 5 || duracionValue > 30) {
         duracionError.style.display = "inline"; // Mostrar mensaje de error
     } else {
         duracionError.style.display = "none"; // Ocultar mensaje de error
@@ -138,7 +138,7 @@ async function guardarCambios() {
     }
 
     // Validar duración
-    if (isNaN(entrenamiento.duracion) || entrenamiento.duracion <= 5 || entrenamiento.duracion >= 30) {
+    if (isNaN(entrenamiento.duracion) || entrenamiento.duracion < 5 || entrenamiento.duracion > 30) {
         mensajeError += "La duración debe estar entre 5 min y 30 min y no puede estar vacía.\n";
         valid = false;
     }
@@ -166,9 +166,9 @@ async function guardarCambios() {
         const respuesta = await fetch(`http://localhost:8085/api/guardarEntrenamientos`, {
             method: 'PUT',
             headers: {
-                'Content-Type': 'application/json'
+                'Content-Type': 'application/json',
             },
-            body: JSON.stringify(entrenamiento)
+            body: JSON.stringify(entrenamiento),
         });
 
         if (respuesta.ok) {

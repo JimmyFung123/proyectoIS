@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.proyectoIS_Back.proyectoIS_Back.modelo.Entrenamiento;
-import com.proyectoIS_Back.proyectoIS_Back.modelo.Jugador;
+
 import com.proyectoIS_Back.proyectoIS_Back.repositorio.EntrenamientoRepositorio;
 
 @RestController
