@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import com.proyectoIS_Back.proyectoIS_Back.modelo.Entrenador;
@@ -31,6 +32,26 @@ public class EntrenadorServicio {
 
     public Entrenador guardarEntrenador(Entrenador entrenador) {
         return entrenadorRepositorio.save(entrenador);
+    }
+
+    public ResponseEntity<Entrenador> guardarEntrenador(Entrenador entrenador, Long id) {
+        Optional<Entrenador> opt = entrenadorRepositorio.findById(id);
+        if (opt.isPresent()) {
+            entrenador.setId(id);
+            return ResponseEntity.ok(entrenadorRepositorio.save(entrenador));
+        } else {
+            return ResponseEntity.notFound().build();
+        }
+    }
+
+    public ResponseEntity<Entrenador> modificarEntrenador(Entrenador entrenador, Long id) {
+        Optional<Entrenador> opt = entrenadorRepositorio.findById(id);
+        if (opt.isPresent()) {
+            entrenador.setId(id);
+            return ResponseEntity.ok(entrenadorRepositorio.save(entrenador));
+        } else {
+            return ResponseEntity.notFound().build();
+        }
     }
 
     public void eliminarEntrenador(Long id) {

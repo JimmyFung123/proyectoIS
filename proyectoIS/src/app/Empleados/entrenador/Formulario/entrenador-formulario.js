@@ -334,7 +334,6 @@ equipoDirigidoInput.addEventListener("focus", function(){
 })
 //Termina la validación del campo equipoDirigido
 
-
 let registrarEntrenador = async()=>{
     
     try {

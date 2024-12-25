@@ -46,7 +46,7 @@ public class AdministradorControl {
     }
 
     @PutMapping("/update/{id}")
-    public ResponseEntity<Administrador> modificarAdministrador(@RequestBody Administrador administrador, @PathVariable long id) {
+    public ResponseEntity<Administrador> modificarAdministrador(@RequestBody Administrador administrador, @PathVariable Long id) {
         return administradorServicio.modificarAdministrador(administrador, id);
     }
 
