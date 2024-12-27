@@ -14,20 +14,16 @@ body {
 
 #cuadroFormulario {
     background-color: rgb(255, 255, 255);
-    padding: 25px;
+    padding: 20px;
     display: flex;
     width: 35%;
-    height: 90%;
+    height: 89%;
     margin-left: auto;
     margin-right: auto;
     flex-direction: column;
     border-radius: 30px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-}
-
-#formularioEntrenador{
-    position: relative;
-    bottom: 20px;
+    
 }
 
 h1{
@@ -167,20 +163,20 @@ html, body {
 
 @media (max-width: 768px) {
     .sidebar {
-      position: fixed;
-      z-index: 1000;
+        position: fixed;
+        z-index: 1000;
     }
     
     .formbold-main-wrapper {
-      margin-left: 70px;
+        margin-left: 70px;
     }
     
     .sidebar:not(.collapsed) {
-      transform: translateX(0);
+        transform: translateX(0);
     }
     
     .sidebar.collapsed {
-      transform: translateX(-100%);
+        transform: translateX(-100%);
     }
 }
 

@@ -280,6 +280,72 @@ experienciaInput.addEventListener("focus", function(){
 })
 //Termina la validación del campo experiencia
 
+let verificarCedula = async (cedula,num)=>{
+    try {
+        let respuesta
+        if(num===1){
+            respuesta = await fetch(`http://localhost:8085/api/administrador/exist/${cedula}`);
+        }else if(num===2){
+            respuesta = await fetch(`http://localhost:8085/api/entrenador/exist/${cedula}`);
+        }else{
+            respuesta = await fetch(`http://localhost:8085/api/personal/exist/${cedula}`);  
+        }
+
+        if(respuesta.ok){
+            return await respuesta.json(); //Retorna true o false para cedula
+        }else{
+            throw new Error("Error en la petición: ", respuesta.statusText);
+        }
+    } catch (error) {
+        console.error("Error al verificar la cédula: ", error);
+        return false;
+    }
+}
+
+let verificarCorreo = async (correo, num)=>{
+    try {
+        let respuesta;
+        if(num===1){
+            respuesta = await fetch(`http://localhost:8085/api/administrador/exist2/${correo}`);
+        }else if(num===2){
+            respuesta = await fetch(`http://localhost:8085/api/entrenador/exist2/${correo}`);
+        }else{
+            respuesta = await fetch(`http://localhost:8085/api/personal/exist2/${correo}`);
+        }
+
+        if(respuesta.ok){
+            return await respuesta.json(); //Retorna true o false para correo
+        }else{
+            throw new Error("Error en la petición: ", respuesta.statusText);
+        }
+    } catch (error) {
+        console.error("Error al verificar el correo: ", error);
+        return false;
+    }
+}
+
+let verificarTelefono = async (telefono,num)=>{
+    try {
+        let respuesta;
+        if(num===1){
+            respuesta = await fetch(`http://localhost:8085/api/administrador/exist3/${telefono}`);
+        }else if(num===2){
+            respuesta = await fetch(`http://localhost:8085/api/entrenador/exist3/${telefono}`);
+        }else{
+            respuesta = await fetch(`http://localhost:8085/api/personal/exist3/${telefono}`);
+        }
+
+        if(respuesta.ok){
+            return await respuesta.json(); //Retorna true o false para telefono
+        }else{
+            throw new Error("Error en la petición: ", respuesta.statusText);
+        }
+    } catch (error) {
+        console.error("Error al verificar el teléfono: ", error);
+        return false
+    }
+}
+
 async function guardarCambios(administrador,id){
     
     try{
@@ -289,9 +355,9 @@ async function guardarCambios(administrador,id){
         campos.nombre = document.getElementById("nombre").value;
         
         if(parseInt(document.getElementById("cedula").value) === administrador.cedula){
-            campos.cedula = parseInt(document.getElementById("cedula").value);
+            campos.cedula = parseInt(document.getElementById("cedula").value); //Si la cédula no cambia
         }else{
-            campos.cedula = parseInt(document.getElementById("cedula").value);
+            campos.cedula = parseInt(document.getElementById("cedula").value); //Si la cédula cambia
             cedula = false;
         }
         
@@ -300,16 +366,16 @@ async function guardarCambios(administrador,id){
         campos.nacionalidad = document.getElementById("nacionalidad").value;
         
         if(document.getElementById("email").value === administrador.correo){
-            campos.correo = document.getElementById("email").value;
+            campos.correo = document.getElementById("email").value; //Si el correo no cambia
         }else{
-            campos.correo = document.getElementById("email").value;
+            campos.correo = document.getElementById("email").value; //Si el correo cambia
             correo = false;
         }
 
         if(document.getElementById("num").value + "-" + document.getElementById("telefono").value === administrador.telefono){
-            campos.telefono = document.getElementById("num").value + "-" + document.getElementById("telefono").value;
+            campos.telefono = document.getElementById("num").value + "-" + document.getElementById("telefono").value; //Si el teléfono no cambia
         }else{
-            campos.telefono = document.getElementById("num").value + "-" + document.getElementById("telefono").value;
+            campos.telefono = document.getElementById("num").value + "-" + document.getElementById("telefono").value;   //Si el teléfono cambia
             telefono = false;
         }
         
@@ -334,9 +400,14 @@ async function guardarCambios(administrador,id){
             mensajeError += "La cédula debe ser un número entre 10,000,000 y 40,000,000 y no puede estar vacío.\n";;
             valid = false;
         }else if(!cedula){
-            const existeCedula = await verificarCedula(campos.cedula);
-            if(existeCedula){
-                mensajeError += "La cédula ya existe en el sistema.\n";
+            if(await verificarCedula(campos.cedula,1)){
+                mensajeError += "Existe un administrador registrado con esa misma cedula.\n";
+                valid = false;
+            }else if(await verificarCedula(campos.cedula,2)){
+                mensajeError += "Existe un entrenador registrado con esa misma cedula.\n";
+                valid = false;
+            }else if(await verificarCedula(campos.cedula,3)){
+                mensajeError += "Existe un empleado común registrado con esa misma cedula.\n";
                 valid = false;
             }
         }
@@ -355,9 +426,14 @@ async function guardarCambios(administrador,id){
             mensajeError += "El correo no puede estar vacío.\n";
             valid = false;
         }else if(!correo){
-            const existeCorreo = await verificarCorreo(campos.correo);
-            if(existeCorreo){
-                mensajeError += "El correo ya existe en el sistema.\n";
+            if(await verificarCorreo(campos.correo,1)){
+                mensajeError += "Existe un administrador registrado con ese mismo correo.\n";
+                valid = false;
+            }else if(await verificarCorreo(campos.correo,2)){
+                mensajeError += "Existe un entrenador registrado con ese mismo correo.\n";
+                valid = false;
+            }else if(await verificarCorreo(campos.correo,3)){
+                mensajeError += "Existe un empleado común registrado con ese mismo correo.\n";
                 valid = false;
             }
         }
@@ -366,9 +442,14 @@ async function guardarCambios(administrador,id){
             mensajeError += "El teléfono no puede estar vacío y debe tener 7 dígitos.\n";
             valid = false;
         }else if(!telefono){
-            const existeTelefono = await verificarTelefono(campos.telefono);
-            if(existeTelefono){
-                mensajeError += "El teléfono ya existe en el sistema.\n";
+            if(await verificarTelefono(campos.telefono,1)){
+                mensajeError += "Existe un administrador registrado con ese mismo teléfono.\n";
+                valid = false;
+            }else if(await verificarTelefono(campos.telefono,2)){
+                mensajeError += "Existe un entrenador registrado con ese mismo teléfono.\n";
+                valid = false;
+            }else if(await verificarTelefono(campos.telefono,3)){
+                mensajeError += "Existe un empleado común registrado con ese mismo teléfono.\n";
                 valid = false;
             }
         }
@@ -407,21 +488,6 @@ async function guardarCambios(administrador,id){
         alert("Ocurrió un error. Intentelo más tarde.");
     }
 
-}
-
-let verificarCedula = async(cedula) => {
-    const respuesta = await fetch(`http://localhost:8085/api/administrador/exist/${cedula}`);
-    return await respuesta.json();
-}
-
-let verificarCorreo = async(correo) => {
-    const respuesta = await fetch(`http://localhost:8085/api/administrador/exist2/${correo}`);
-    return await respuesta.json();
-}
-
-let verificarTelefono = async(telefono) => {
-    const respuesta = await fetch(`http://localhost:8085/api/administrador/exist3/${telefono}`);
-    return await respuesta.json();
 }
 
 function volver(){

@@ -55,6 +55,7 @@ public class AdministradorControl {
         administradorServicio.eliminarAdministrador(id);
     }
 
+    //Para verificar si exite Cedula, Correo y Telefono en algún administrador ya registardo
     @GetMapping("/exist/{cedula}")
     public ResponseEntity<Boolean> verificarCedula(@PathVariable Long cedula) {
         boolean existe = administradorServicio.existeAdministradorCedula(cedula);
@@ -72,5 +73,4 @@ public class AdministradorControl {
         boolean existe = administradorServicio.existeAdministradorTelefono(telefono);
         return ResponseEntity.ok(existe);
     }
-
 }
