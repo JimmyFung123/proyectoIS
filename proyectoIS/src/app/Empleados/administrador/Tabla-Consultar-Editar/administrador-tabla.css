@@ -19,18 +19,13 @@ html, body {
 
 .sidebar-form {
     display: flex;
-    overflow: hidden;
-    width: 100%;
-    flex-direction: row;
-    height: 100%;
+    height: 100vh;
 }
 
 .sidebar {
     width: 200px;
     background: linear-gradient(145deg, #22ac50, #000000);
     color: #ffffff;
-    transition: all 0.3s ease;
-    position: relative;
     box-shadow: 2px 0 10px rgba(0,0,0,0.1);
 }
 
@@ -95,7 +90,7 @@ html, body {
     padding: 20px;
     background: #f5f6fa;
     overflow-y: auto;
-    width: 100%;
+    /*width: 100%;*/
 }
 
 .formbold-form-wrapper{
@@ -107,58 +102,11 @@ html, body {
     box-shadow: 0 5px 15px rgba(0,0,0,0.1);
 }
 
-.form-columns {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
-
-}
-
-.form-column2 {
-  align-self: self-end;
-    justify-self: self-end;
-}
-
-
 h2 {
     color: #2c3e50;
     text-align: center;
     margin-bottom: 2rem;
     font-size: 2rem;
-}
-
-.form-group{
-    margin-bottom: 1.5rem;
-    position: relative;
-
-}
-
-label {
-  display: block;
-    color: #34495e;
-    font-weight: 500;
-    font-size: 0.95rem;
-}
-
-input, select {
-    padding: 0.8rem;
-    border: 2px solid #e0e0e0;
-    border-radius: 8px;
-    font-size: 1rem;
-    transition: all 0.3s ease;
-}
-
-.error-message {
-    color: #e74c3c;
-    font-size: 14px;
-    margin-top: 5px;
-    animation: shake 0.5s ease-in-out;
-}
-
-input:focus, textarea:focus {
-    border-color: #22ac50;
-    box-shadow: 0 0 0 2px rgba(1, 94, 27, 0.438);
-    outline: none;
 }
 
 button {
@@ -220,52 +168,40 @@ button {
       padding: 1rem;
       margin: 1rem;
     }
-  
-    .form-columns {
-      flex-direction: column;
-      gap: 1rem;
-    }
-  
-    .form-column {
-      min-width: 100%;
-    }
-}
 
-@media (max-width: 768px) {
     .sidebar {
-        position: fixed;
-        z-index: 1000;
+        width: 150px;
     }
 
-    .formbold-main-wrapper {
-        margin-left: 70px;
+    .nav-item {
+        padding: 10px;
     }
 
-    .sidebar:not(.collapsed) {
-        transform: translateX(0);
+    h2 {
+        font-size: 1.5rem;
     }
 
-    .sidebar.collapsed {
-        transform: translateX(-100%);
+    button {
+        font-size: 14px;
     }
 }
 
 /* Estilos para la tabla */
 table {
-  width: 100%; /* La tabla ocupa todo el ancho del contenedor */
-  border-collapse: collapse; /* Para que no haya espacio entre celdas */
+    width: 100%; /* La tabla ocupa todo el ancho del contenedor */
+    border-collapse: collapse; /* Para que no haya espacio entre celdas */
+    border-radius: 15px; /* Bordes redondeados para la tabla */ 
 }
 
 th, td {
-  border: 1px solid #e0e0e0; /* Borde de las celdas */
-  padding: 12px; /* Espaciado interno */
-  text-align: left; /* Alineación del texto */
+    border: 1px solid #e0e0e0; /* Borde de las celdas */
+    padding: 12px; /* Espaciado interno */
+    text-align: left; /* Alineación del texto */
 }
 
 th {
     background-color: #22ac50; /* Color de fondo para el encabezado */
     color: white; /* Color del texto en el encabezado*/
-    color: white; /* Color del texto en el encabezado */
     font-weight: bold; /* Negrita para el texto del encabezado */
 }
 
