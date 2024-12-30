@@ -1,15 +1,88 @@
 let boton = document.getElementById("btnPersonal")
 
+let verificarCedula = async (cedula,num)=>{
+    try {
+        let respuesta
+        if(num===1){
+            respuesta = await fetch(`http://localhost:8085/api/personal/exist/${cedula}`);  
+        }else if(num===2){
+            respuesta = await fetch(`http://localhost:8085/api/administrador/exist/${cedula}`);
+        }else{
+            respuesta = await fetch(`http://localhost:8085/api/entrenador/exist/${cedula}`);
+        }
+
+        if(respuesta.ok){
+            return await respuesta.json(); //Retorna true o false para cedula
+        }else{
+            throw new Error("Error en la petición: ", respuesta.statusText);
+        }
+    } catch (error) {
+        console.error("Error al verificar la cédula: ", error);
+        return false;
+    }
+}
+
+let verificarCorreo = async (correo, num)=>{
+    try {
+        let respuesta;
+        if(num===1){
+            respuesta = await fetch(`http://localhost:8085/api/personal/exist2/${correo}`);
+        }else if(num===2){
+            respuesta = await fetch(`http://localhost:8085/api/administrador/exist2/${correo}`);
+        }else{
+            respuesta = await fetch(`http://localhost:8085/api/entrenador/exist2/${correo}`);
+        }
+
+        if(respuesta.ok){
+            return await respuesta.json(); //Retorna true o false para correo
+        }else{
+            throw new Error("Error en la petición: ", respuesta.statusText);
+        }
+    } catch (error) {
+        console.error("Error al verificar el correo: ", error);
+        return false;
+    }
+}
+
+let verificarTelefono = async (telefono,num)=>{
+    try {
+        let respuesta;
+        if(num===1){
+            respuesta = await fetch(`http://localhost:8085/api/personal/exist3/${telefono}`);
+        }else if(num===2){
+            respuesta = await fetch(`http://localhost:8085/api/administrador/exist3/${telefono}`);
+        }else{
+            respuesta = await fetch(`http://localhost:8085/api/entrenador/exist3/${telefono}`);
+        }
+
+        if(respuesta.ok){
+            return await respuesta.json(); //Retorna true o false para telefono
+        }else{
+            throw new Error("Error en la petición: ", respuesta.statusText);
+        }
+    } catch (error) {
+        console.error("Error al verificar el teléfono: ", error);
+        return false
+    }
+}
+
 boton.addEventListener("click", async evento=>{
     evento.preventDefault();
 
     if(!isNaN(parseInt(document.getElementById("cedula").value))){
         const cedula = parseInt(document.getElementById("cedula").value);
-        const existeCedula = await verificarCedula(cedula);
-        if(existeCedula){
-            alert("La cedula ya existe");
+        
+        if(await verificarCedula(cedula,1)){
+            alert("Existe un empleado común registrado con esa misma cedula");
+            return;
+        }else if(await verificarCedula(cedula,2)){
+            alert("Existe un administrador registrado con esa misma cedula");
+            return;
+        }else if(await verificarCedula(cedula,3)){
+            alert("Existe un entrenador registrado con esa misma cedula");
             return;
         }
+
     }else {
         alert("No hay ningún dato en el campo cédula");
         return;
@@ -17,11 +90,18 @@ boton.addEventListener("click", async evento=>{
 
     if(document.getElementById("email").value !== ""){
         const correo = document.getElementById("email").value;
-        const existeCorreo = await verificarCorreo(correo);
-        if(existeCorreo){
-            alert("El correo ya existe");
+        
+        if(await verificarCorreo(correo,1)){
+            alert("Existe un empleado común registrado con ese mismo email");
+            return;
+        }else if(await verificarCorreo(correo,2)){
+            alert("Existe un administrador registrado con ese mismo email");
+            return;
+        } else if(await verificarCorreo(correo,3)){
+            alert("Existe un entrenador registrado con ese mismo email");
             return;
         }
+
     } else {
         alert("No hay ningún dato en el campo correo");
         return;
@@ -29,11 +109,18 @@ boton.addEventListener("click", async evento=>{
 
     if(document.getElementById("telefono").value !== ""){
         const telefono = document.getElementById("num").value + "-" + document.getElementById("telefono").value;
-        const existeTelefono = await verificarTelefono(telefono);
-        if(existeTelefono){
-            alert("El teléfono ya existe");
+        
+        if(await verificarTelefono(telefono,1)){
+            alert("Existe un empleado común registrado con ese mismo teléfono");
+            return;
+        }else if(await verificarTelefono(telefono,2)){
+            alert("Existe un administrador registrado con ese mismo teléfono");
+            return;
+        }else if(await verificarTelefono(telefono,3)){
+            alert("Existe un entrenador registrado con ese mismo teléfono");
             return;
         }
+
     }else{
         alert("No hay ningún dato en el campo teléfono");
         return;
@@ -41,21 +128,6 @@ boton.addEventListener("click", async evento=>{
 
     registrarPersonal();
 })
-
-let verificarCedula = async (cedula)=>{
-    const respuesta = await fetch(`http://localhost:8085/api/personal/exist/${cedula}`);
-    return await respuesta.json(); //Retorna true o false para cedula
-}
-
-let verificarCorreo = async (correo)=>{
-    const respuesta = await fetch(`http://localhost:8085/api/personal/exist2/${correo}`);
-    return await respuesta.json(); //Retorna true o false para correo
-}
-
-let verificarTelefono = async (telefono)=>{
-    const respuesta = await fetch(`http://localhost:8085/api/personal/exist3/${telefono}`);
-    return await respuesta.json(); //Retorna true o false para telefono
-}
 
 //Registrar la entrada de caracteres en los campos de nombre
 let nombreInput = document.getElementById("nombre");

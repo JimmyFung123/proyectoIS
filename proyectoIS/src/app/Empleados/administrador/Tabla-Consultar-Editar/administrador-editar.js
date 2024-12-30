@@ -280,45 +280,112 @@ experienciaInput.addEventListener("focus", function(){
 })
 //Termina la validación del campo experiencia
 
+let verificarCedula = async (cedula,num)=>{
+    try {
+        let respuesta
+        if(num===1){
+            respuesta = await fetch(`http://localhost:8085/api/administrador/exist/${cedula}`);
+        }else if(num===2){
+            respuesta = await fetch(`http://localhost:8085/api/entrenador/exist/${cedula}`);
+        }else{
+            respuesta = await fetch(`http://localhost:8085/api/personal/exist/${cedula}`);  
+        }
+
+        if(respuesta.ok){
+            return await respuesta.json(); //Retorna true o false para cedula
+        }else{
+            throw new Error("Error en la petición: ", respuesta.statusText);
+        }
+    } catch (error) {
+        console.error("Error al verificar la cédula: ", error);
+        return false;
+    }
+}
+
+let verificarCorreo = async (correo, num)=>{
+    try {
+        let respuesta;
+        if(num===1){
+            respuesta = await fetch(`http://localhost:8085/api/administrador/exist2/${correo}`);
+        }else if(num===2){
+            respuesta = await fetch(`http://localhost:8085/api/entrenador/exist2/${correo}`);
+        }else{
+            respuesta = await fetch(`http://localhost:8085/api/personal/exist2/${correo}`);
+        }
+
+        if(respuesta.ok){
+            return await respuesta.json(); //Retorna true o false para correo
+        }else{
+            throw new Error("Error en la petición: ", respuesta.statusText);
+        }
+    } catch (error) {
+        console.error("Error al verificar el correo: ", error);
+        return false;
+    }
+}
+
+let verificarTelefono = async (telefono,num)=>{
+    try {
+        let respuesta;
+        if(num===1){
+            respuesta = await fetch(`http://localhost:8085/api/administrador/exist3/${telefono}`);
+        }else if(num===2){
+            respuesta = await fetch(`http://localhost:8085/api/entrenador/exist3/${telefono}`);
+        }else{
+            respuesta = await fetch(`http://localhost:8085/api/personal/exist3/${telefono}`);
+        }
+
+        if(respuesta.ok){
+            return await respuesta.json(); //Retorna true o false para telefono
+        }else{
+            throw new Error("Error en la petición: ", respuesta.statusText);
+        }
+    } catch (error) {
+        console.error("Error al verificar el teléfono: ", error);
+        return false
+    }
+}
+
 async function guardarCambios(administrador,id){
     
     try{
         let campos = {};
         let cedula = true; let correo = true; let telefono = true;
 
-
         campos.nombre = document.getElementById("nombre").value;
-        if(administrador.cedula === parseInt(document.getElementById("cedula").value)){
-            campos.cedula = parseInt(document.getElementById("cedula").value);
+        
+        if(parseInt(document.getElementById("cedula").value) === administrador.cedula){
+            campos.cedula = parseInt(document.getElementById("cedula").value); //Si la cédula no cambia
         }else{
-            campos.cedula = parseInt(document.getElementById("cedula").value);
+            campos.cedula = parseInt(document.getElementById("cedula").value); //Si la cédula cambia
             cedula = false;
         }
         
         campos.sexo = document.getElementById("sexo").value;
         campos.edad = parseInt(document.getElementById("edad").value);
         campos.nacionalidad = document.getElementById("nacionalidad").value;
-        if(administrador.correo === document.getElementById("email").value){
-            campos.correo = document.getElementById("email").value;
+        
+        if(document.getElementById("email").value === administrador.correo){
+            campos.correo = document.getElementById("email").value; //Si el correo no cambia
         }else{
-            campos.correo = document.getElementById("email").value;
+            campos.correo = document.getElementById("email").value; //Si el correo cambia
             correo = false;
         }
 
-        if(administrador.telefono === (document.getElementById("num").value + "-" + document.getElementById("telefono").value)){
-            campos.telefono = (document.getElementById("num").value + "-" + document.getElementById("telefono").value);
+        if(document.getElementById("num").value + "-" + document.getElementById("telefono").value === administrador.telefono){
+            campos.telefono = document.getElementById("num").value + "-" + document.getElementById("telefono").value; //Si el teléfono no cambia
         }else{
-            campos.telefono = (document.getElementById("num").value + "-" + document.getElementById("telefono").value);
+            campos.telefono = document.getElementById("num").value + "-" + document.getElementById("telefono").value;   //Si el teléfono cambia
             telefono = false;
         }
-
+        
         campos.rol = document.getElementById("rol").value;
         campos.sueldo = parseFloat(document.getElementById("sueldo").value);
         campos.stlaboral = document.getElementById("stLaboral").value;
         campos.experiencia = parseInt(document.getElementById("experiencia").value);
         campos.especializacion = document.getElementById("especializacion").value;
-        campos.username = "";
-        campos.password = "";
+        campos.username = administrador.username;
+        campos.password = administrador.password;
 
         //Validaciones
         let valid = true;
@@ -333,9 +400,14 @@ async function guardarCambios(administrador,id){
             mensajeError += "La cédula debe ser un número entre 10,000,000 y 40,000,000 y no puede estar vacío.\n";;
             valid = false;
         }else if(!cedula){
-            const existeCedula = await verificarCedula(campos.cedula);
-            if(existeCedula){
-                mensajeError += "La cédula ya existe en el sistema.\n";
+            if(await verificarCedula(campos.cedula,1)){
+                mensajeError += "Existe un administrador registrado con esa misma cedula.\n";
+                valid = false;
+            }else if(await verificarCedula(campos.cedula,2)){
+                mensajeError += "Existe un entrenador registrado con esa misma cedula.\n";
+                valid = false;
+            }else if(await verificarCedula(campos.cedula,3)){
+                mensajeError += "Existe un empleado común registrado con esa misma cedula.\n";
                 valid = false;
             }
         }
@@ -354,9 +426,14 @@ async function guardarCambios(administrador,id){
             mensajeError += "El correo no puede estar vacío.\n";
             valid = false;
         }else if(!correo){
-            const existeCorreo = await verificarCorreo(campos.correo);
-            if(existeCorreo){
-                mensajeError += "El correo ya existe en el sistema.\n";
+            if(await verificarCorreo(campos.correo,1)){
+                mensajeError += "Existe un administrador registrado con ese mismo correo.\n";
+                valid = false;
+            }else if(await verificarCorreo(campos.correo,2)){
+                mensajeError += "Existe un entrenador registrado con ese mismo correo.\n";
+                valid = false;
+            }else if(await verificarCorreo(campos.correo,3)){
+                mensajeError += "Existe un empleado común registrado con ese mismo correo.\n";
                 valid = false;
             }
         }
@@ -365,9 +442,14 @@ async function guardarCambios(administrador,id){
             mensajeError += "El teléfono no puede estar vacío y debe tener 7 dígitos.\n";
             valid = false;
         }else if(!telefono){
-            const existeTelefono = await verificarTelefono(campos.telefono);
-            if(existeTelefono){
-                mensajeError += "El teléfono ya existe en el sistema.\n";
+            if(await verificarTelefono(campos.telefono,1)){
+                mensajeError += "Existe un administrador registrado con ese mismo teléfono.\n";
+                valid = false;
+            }else if(await verificarTelefono(campos.telefono,2)){
+                mensajeError += "Existe un entrenador registrado con ese mismo teléfono.\n";
+                valid = false;
+            }else if(await verificarTelefono(campos.telefono,3)){
+                mensajeError += "Existe un empleado común registrado con ese mismo teléfono.\n";
                 valid = false;
             }
         }
@@ -395,200 +477,19 @@ async function guardarCambios(administrador,id){
             });
 
             if(respuesta.ok){
-                alert("Se ha actualizado el administrador con éxito.");
-                window.location.href = "/proyectoIS/src/app/Empleados/administrador/Tabla-Consultar-Editar/administrador-tabla.html";
+                alert('Se han modificado los datos del Administrador con éxito.');
+                window.location.href = "/proyectoIS/src/app/Empleados/administrador/Tabla-Consultar-Editar/administrador-tabla.html" ;
             }else{
-                alert("Ocurrió un error al actualizar el administrador.");
+                alert('Ha ocurrido un error al modificar los datos del Administrador.');
             }
         }
     }catch(error){
-        console.error("Error al registrar administrador:", error);
+        console.error("Error en la petición:", error);
         alert("Ocurrió un error. Intentelo más tarde.");
     }
 
 }
 
-let verificarCedula = async(cedula) => {
-    const respuesta = await fetch(`http://localhost:8085/api/administrador/exist/${cedula}`);
-    return await respuesta.json();
-}
-
-let verificarCorreo = async(correo) => {
-    const respuesta = await fetch(`http://localhost:8085/api/administrador/exist2/${correo}`);
-    return await respuesta.json();
-}
-
-let verificarTelefono = async(telefono) => {
-    const respuesta = await fetch(`http://localhost:8085/api/administrador/exist3/${telefono}`);
-    return await respuesta.json();
-}
-
-/*async function cargarAdministrador() {
-    const params = new URLSearchParams(window.location.search);
-    const id = params.get('id');
-    
-    //Valider que el ID no sea nulo o vacío
-    if(!id){
-        alert('No se proporcionó el ID del administrador');
-        return;
-    }
-
-    try {
-        const peticion = await fetch(`http://localhost:8085/api/administrador/${id}`);
-        
-        if(!peticion.ok){
-            throw new Error('Error al cargar el administrador');
-        }
-        
-        const administrador = await peticion.json();
-
-        if(administrador){
-            document.getElementById("nombre").value = administrador.nombre;
-            document.getElementById("cedula").value = administrador.cedula;
-            document.getElementById("sexo").value = administrador.sexo;
-            document.getElementById("edad").value = administrador.edad;
-            document.getElementById("nacionalidad").value = administrador.nacionalidad;
-            document.getElementById("email").value = administrador.correo;
-            document.getElementById("telefono").value = administrador.telefono;
-            document.getElementById("rol").value = administrador.rol;
-            document.getElementById("sueldo").value = administrador.sueldo;
-            document.getElementById("stLaboral").value = administrador.stlaboral;
-            document.getElementById("experiencia").value = administrador.experiencia;
-            document.getElementById("especializacion").value = administrador.especializacion;
-        }else{
-            alert("No se encontró el administrador");
-        }
-    } catch (error) {
-        alert("Ocurrió un error: "+error.message);
-    }
-        
-}
-
-async function guardarCambios() {
-    const params = new URLSearchParams(window.location.search);
-    const id = params.get('id');
-    
-    if(document.getElementById("rol").value === "Administrador"){
-        const administrador = {
-            id: id,
-            nombre: document.getElementById("nombre").value,
-            cedula: document.getElementById("cedula").value,
-            sexo: document.getElementById("sexo").value,
-            edad: parseInt(document.getElementById("edad").value),
-            nacionalidad: document.getElementById("nacionalidad").value,
-            correo: document.getElementById("correo").value,
-            telefono: Number(document.getElementById("telefono").value),
-            rol: document.getElementById("rol").value,
-            sueldo: parseFloat(document.getElementById("sueldo").value),
-            stlaboral: document.getElementById("stlaboral").value, 
-            especializacion: document.getElementById("especializacion").value,
-            experiencia: parseInt(document.getElementById("experiencia").value),
-            username: "",
-            password: ""
-        };
-    
-        try {
-            const peticion = await fetch(`http://localhost:8085/api/administrador/update`, {
-                method: 'PUT',
-                headers: {
-                    'Accept': 'application/json',
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify(administrador)
-            })
-    
-            if(peticion.ok){
-                alert("Administrador actualizado con éxito");
-                window.location.href = "administrador-tabla.html";
-            }else{
-                alert("Error al actualizar los datos del administrador");
-            }
-        } catch (error) {
-            alert("Ocurrió un error al intentar actualizar el entrenamiento.");
-        }
-    }else if(document.getElementById("rol").value === "Entrenador"){
-        const entrenador = {
-            id: id,
-            nombre: document.getElementById("nombre").value,
-            cedula: document.getElementById("cedula").value,
-            sexo: document.getElementById("sexo").value,
-            edad: parseInt(document.getElementById("edad").value),
-            nacionalidad: document.getElementById("nacionalidad").value,
-            correo: document.getElementById("correo").value,
-            telefono: Number(document.getElementById("telefono").value),
-            rol: document.getElementById("rol").value,
-            sueldo: parseFloat(document.getElementById("sueldo").value),
-            stlaboral: document.getElementById("stlaboral").value,
-            experiencia: parseInt(document.getElementById("experiencia").value),
-            username: "",
-            password: "",
-            stcontrato: "",
-            partdirigido: 0,
-            entrenandoEquipo: ""
-        };
-
-        try {
-            const peticion = await fetch(`http://localhost:8085/api/entrenador/update`, {
-                method: 'PUT',
-                headers: {
-                    'Accept': 'application/json',
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify(entrenador)
-            })
-
-            if(peticion.ok){
-                alert("Entrenador actualizado con éxito. Ir a la tabla de entrenadores para terminar de agregar los demás datos.");
-                window.location.href = "administrador-tabla.html";
-            }else{
-                alert("Error al actualizar los datos del entrenador.");
-            }
-
-        } catch (error) {
-            alert("Ocurrió un error al intentar actualizar el entrenador.");
-        }
-    }else{
-        const personal = {
-            id: id,
-            nombre: document.getElementById("nombre").value,
-            cedula: parseInt(document.getElementById("cedula").value),
-            sexo: document.getElementById("sexo").value,
-            edad: parseInt(document.getElementById("edad").value),
-            nacionalidad: document.getElementById("nacionalidad").value,
-            correo: document.getElementById("correo").value,
-            telefono: Number(document.getElementById("telefono").value),
-            rol: document.getElementById("rol").value,
-            sueldo: parseFloat(document.getElementById("sueldo").value),
-            stlaboral: document.getElementById("stlaboral").value,
-            experiencia: parseInt(document.getElementById("experiencia").value),
-        }
-
-        try {
-            const peticion = await fetch(`http://localhost:8085/api/personal/update`, {
-                method: 'PUT',
-                headers: {
-                    'Accept': 'application/json',
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify(personal)
-            })
-
-            if(peticion.ok){
-                alert("Personal actualizado con éxito.");
-                window.location.href = "administrador-tabla.html";
-            }else{
-                alert("Error al actualizar los datos del personal.");
-            }
-
-        } catch (error) {
-            alert("Ocurrió un error al intentar actualizar el personal.");
-        }
-    }
-    
-}
-
-document.addEventListener("DOMContentLoaded", cargarAdministrador);
-
 function volver(){
-    window.history.back(); //Regresa a la página anterior
-}*/
+    window.location.href = "/proyectoIS/src/app/Empleados/administrador/Tabla-Consultar-Editar/administrador-tabla.html" ;
+}

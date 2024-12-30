@@ -45,9 +45,9 @@ public class EntrenadorControl {
         return entrenadorServicio.guardarEntrenador(entrenador);
     }
 
-    @PutMapping("/update")
-    public Entrenador modificarEntrenador(@RequestBody Entrenador entrenador) {
-        return entrenadorServicio.guardarEntrenador(entrenador);
+    @PutMapping("/update/{id}")
+    public ResponseEntity<Entrenador> modificarEntrenador(@RequestBody Entrenador entrenador, @PathVariable Long id) {
+        return entrenadorServicio.modificarEntrenador(entrenador, id);
     }
 
     @DeleteMapping("/delete/{id}")

@@ -45,9 +45,9 @@ public class PersonalControl {
         return personalServicio.guardarPersonal(personal);
     }
 
-    @PutMapping("/update")
-    public Personal modificarPersonal(@RequestBody Personal personal) {
-        return personalServicio.guardarPersonal(personal);
+    @PutMapping("/update/{id}")
+    public ResponseEntity<Personal> modificarPersonal(@RequestBody Personal personal, @PathVariable Long id) {
+        return personalServicio.modificarPersonal(personal, id);
     }
 
     @DeleteMapping("/delete/{id}")

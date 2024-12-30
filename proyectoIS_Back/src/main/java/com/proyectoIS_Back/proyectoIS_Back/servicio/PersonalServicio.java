@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import com.proyectoIS_Back.proyectoIS_Back.modelo.Personal;
@@ -29,6 +30,16 @@ public class PersonalServicio {
 
     public Personal guardarPersonal(Personal personal) {
         return personalRepositorio.save(personal);
+    }
+
+    public ResponseEntity<Personal> modificarPersonal(Personal personal, Long id) {
+        Optional<Personal> opt = personalRepositorio.findById(id);
+        if (opt.isPresent()) {
+            personal.setId(id);
+            return ResponseEntity.ok(personalRepositorio.save(personal));
+        } else {
+            return ResponseEntity.notFound().build();
+        }
     }
 
     public void eliminarPersonal(long id) {

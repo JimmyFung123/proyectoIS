@@ -28,9 +28,9 @@ let listarAdministrador = async () =>{
             <td>${admin.edad}</td>
             <td>${admin.sueldo}</td>
             <td>
-            <i onClick="consultarAdministradores(${admin.id})" class="material-icons button read">Consultar</i>
-            <i onClick="editarAdministrador(${admin.id})" class="material-icons button edit">Editar</i>
-            <i onClick="eliminarAdministrador(${admin.id})" class="material-icons button delete">Borrar</i>
+            <i onClick="consultarAdministradores(${admin.id})" class="material-icons button consultar">visibility</i>
+            <i onClick="editarAdministrador(${admin.id})" class="material-icons button editar">edit</i>
+            <i onClick="eliminarAdministrador(${admin.id})" class="material-icons button eliminar">delete</i>
             </td>
             </tr>`
             contenidoTabla += contenidoFila;
