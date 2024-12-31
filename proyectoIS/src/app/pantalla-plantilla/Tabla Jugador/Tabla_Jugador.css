@@ -20,6 +20,10 @@ html, body {
     box-shadow: 2px 0 10px rgba(0,0,0,0.1); /* Sombra para dar profundidad */
 }
 
+.sidebar.collapsed {
+    width: 70px; /* Ancho reducido de la barra lateral */
+}
+
 /* Sección del logo en la barra lateral */
 .logo-section {
     padding: 20px; /* Espaciado interno para la sección del logo */
@@ -55,6 +59,28 @@ html, body {
 .nav-item:hover {
     background: rgba(255,255,255,0.1); /* Color de fondo al pasar el mouse */
     transform: translateX(5px); /* Desplazamiento al pasar el mouse */
+}
+
+/* Estilo del elemento de navegación activo */
+.nav-item.active {
+    background: rgba(255,255,255,0.2); /* Color de fondo para el elemento activo */
+    border-left: 4px solid #ffffff; /* Borde izquierdo de color blanco */
+}
+
+/* Estilo del icono en los elementos de navegación */
+.nav-item i {
+    font-size: 20px; /* Tamaño del icono */
+    margin-right: 15px; /* Margen derecho */
+}
+
+.nav-text{
+    font-size: 16px;
+    white-space: nowrap;
+    text-align: left;
+}
+
+.nav-item:hover .tooltip {
+    opacity: 1;
 }
 
 /* Estilo del contenedor principal del formulario */
@@ -97,80 +123,90 @@ th, td {
 }
 
 th {
-    background-color: #22ac50; /* Color de fondo para el encabez
-        /* Color de fondo para el encabezado */
-        color: white; /* Color del texto en el encabezado */
-        font-weight: bold; /* Negrita para el texto del encabezado */
-    }
+    background-color: #22ac50; /* Color de fondo para el encabez*/
+    color: white; /* Color del texto en el encabezado */
+    font-weight: bold; /* Negrita para el texto del encabezado */
+}
     
-    tbody tr:nth-child(even) {
-        background-color: #f2f2f2; /* Color de fondo alternativo para filas pares */
-    }
+tbody tr:nth-child(even) {
+    background-color: #f2f2f2; /* Color de fondo alternativo para filas pares */
+}
     
-    tbody tr:hover {
-        background-color: #e0e0e0; /* Color de fondo al pasar el mouse sobre una fila */
-    }
+tbody tr:hover {
+    background-color: #e0e0e0; /* Color de fondo al pasar el mouse sobre una fila */
+}
     
-    /* Estilos para el botón de agregar jugador */
+/* Estilos para el botón de agregar jugador */
+button {
+    width: 100%; /* Botón ocupa todo el ancho */
+    padding: 14px; /* Espaciado interno */
+    background-color: #22ac50; /* Color de fondo del botón */
+    color: white; /* Color del texto del botón */
+    border: none; /* Sin borde */
+    border-radius: 8px; /* Bordes redondeados */
+    font-size: 16px; /* Tamaño de fuente */
+    font-weight: 600; /* Peso de la fuente */
+    cursor: pointer; /* Cambiar cursor al pasar sobre el botón */
+    transition: all 0.3s ease; /* Transición suave para efectos */
+}
+    
+button:hover {
+    background-color: #1a7f2a; /* Color de fondo al pasar el mouse */
+    transform: translateY(-2px); /* Desplazamiento al pasar el mouse */
+}
+
+/* Estilos responsivos */
+@media (max-width: 768px) {
+    .formbold-main-wrapper {
+        padding: 1rem; /* Espaciado interno reducido en pantallas pequeñas */
+        margin: 1rem; /* Margen reducido en pantallas pequeñas */
+    }
+
+    .sidebar {
+        width: 150px; /* Ancho reducido de la barra lateral en pantallas pequeñas */
+    }
+
+    .nav-item {
+        padding: 10px; /* Espaciado interno reducido para los elementos de navegación */
+    }
+
+    h2 {
+        font-size: 1.5rem; /* Tamaño de fuente reducido para el título */
+    }
+
     button {
-        width: 100%; /* Botón ocupa todo el ancho */
-        padding: 14px; /* Espaciado interno */
-        background-color: #22ac50; /* Color de fondo del botón */
-        color: white; /* Color del texto del botón */
-        border: none; /* Sin borde */
-        border-radius: 8px; /* Bordes redondeados */
-        font-size: 16px; /* Tamaño de fuente */
-        font-weight: 600; /* Peso de la fuente */
-        cursor: pointer; /* Cambiar cursor al pasar sobre el botón */
-        transition: all 0.3s ease; /* Transición suave para efectos */
+        font-size: 14px; /* Tamaño de fuente reducido para el botón */
     }
-    
-    button:hover {
-        background-color: #1a7f2a; /* Color de fondo al pasar el mouse */
-        transform: translateY(-2px); /* Desplazamiento al pasar el mouse */
-    }
-    
-    /* Estilos responsivos */
-    @media (max-width: 768px) {
-        .formbold-main-wrapper {
-            padding: 1rem; /* Espaciado interno reducido en pantallas pequeñas */
-            margin: 1rem; /* Margen reducido en pantallas pequeñas */
-        }
-    
-        .sidebar {
-            width: 150px; /* Ancho reducido de la barra lateral en pantallas pequeñas */
-        }
-    
-        .nav-item {
-            padding: 10px; /* Espaciado interno reducido para los elementos de navegación */
-        }
-    
-        h2 {
-            font-size: 1.5rem; /* Tamaño de fuente reducido para el título */
-        }
-    
-        button {
-            font-size: 14px; /* Tamaño de fuente reducido para el botón */
-        }
-    }
-    
-    /* Estilo para el botón de volver */
-    .volver-btn {
-        margin-top: 20px; /* Margen superior para separar del botón de registrar */
-        background-color: #e74c3c; /* Color de fondo rojo */
-        color: white; /* Color del texto en el botón */
-        border: none; /* Sin borde */
-        border-radius: 8px; /* Bordes redondeados */
-        padding: 14px; /* Espaciado interno */
-        font-size: 16px; /* Tamaño de la fuente */
-        font-weight: 600; /* Peso de la fuente */
-        cursor: pointer; /* Cambia el cursor al pasar sobre el botón */
-        transition: all 0.3s ease; /* Transición suave para efectos */
-        width: 100%; /* Ancho completo del botón */
-    }
-    
-    /* Efecto al pasar el mouse sobre el botón de volver */
-    .volver-btn:hover {
-        background-color: #c0392b; /* Color más oscuro al pasar el mouse */
-        transform: translateY(-2px); /* Desplazamiento hacia arriba al pasar el mouse */
-    }
+}
+
+/* Estilo para el botón de volver */
+.volver-btn {
+    margin-top: 20px; /* Margen superior para separar del botón de registrar */
+    background-color: #e74c3c; /* Color de fondo rojo */
+    color: white; /* Color del texto en el botón */
+    border: none; /* Sin borde */
+    border-radius: 8px; /* Bordes redondeados */
+    padding: 14px; /* Espaciado interno */
+    font-size: 16px; /* Tamaño de la fuente */
+    font-weight: 600; /* Peso de la fuente */
+    cursor: pointer; /* Cambia el cursor al pasar sobre el botón */
+    transition: all 0.3s ease; /* Transición suave para efectos */
+    width: 100%; /* Ancho completo del botón */
+}
+
+/* Efecto al pasar el mouse sobre el botón de volver */
+.volver-btn:hover {
+    background-color: #c0392b; /* Color más oscuro al pasar el mouse */
+    transform: translateY(-2px); /* Desplazamiento hacia arriba al pasar el mouse */
+}
+
+/* Estilos para el icono de acción */
+.material-icons {
+    cursor: pointer; /* Cambiar el cursor al pasar sobre el icono */
+    color: #22ac50; /* Color del icono */
+    transition: color 0.3s; /* Transición suave para el color */
+}
+
+.material-icons:hover {
+    color: #1a7f2a; /* Color del icono al pasar el mouse */
+}

@@ -16,7 +16,7 @@ let obtenerEntrenamientos = async () => {
             <td>${entrenamiento.dificultad}</td>
             <td>${entrenamiento.duracion}</td>
             <td> 
-                <i onClick="consultarEntrenamiento(${entrenamiento.id})" class="material-icons button consultar">edit</i> 
+                <i onClick="consultarEntrenamiento(${entrenamiento.id})" class="material-icons button editar">edit</i> 
                 <i onClick="eliminarEntrenamiento(${entrenamiento.id})" class="material-icons button eliminar">delete</i>
             </td>
         `;
