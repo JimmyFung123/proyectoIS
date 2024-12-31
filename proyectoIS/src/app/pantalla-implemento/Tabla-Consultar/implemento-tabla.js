@@ -22,9 +22,9 @@ let listarImplementos = async () => {
         <td>${imp.nombre}</td>
         <td>${imp.cantidad}</td>
         <td>
-        <i onClick="consultarImplementos(${imp.id})"class="material-icons button read">consultar</i>
-        <i onClick="editarImplemento(${imp.id})"class="material-icons button read">editar</i>
-        <i onClick="borrarImplemento(${imp.id})"class="material-icons button read">borrar</i>
+        <i onClick="consultarImplementos(${imp.id})"class="material-icons button read">visibility</i>
+        <i onClick="editarImplemento(${imp.id})"class="material-icons button edit">edit</i>
+        <i onClick="borrarImplemento(${imp.id})"class="material-icons button delete">delete</i>
         </td>
         </tr>`
         contenidoTabla += contenidoFila;

@@ -56,13 +56,13 @@ body {
     transition: background-color 0.2s;
     border: none;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-    background-color: #22ac50;
+    background-color: #e74c3c;
     color: rgb(245, 245, 245);
     font-weight: bold;
 }
 
 #boton:hover {
-    background-color: #2fdb69;
+    background-color: #e74c3c ;
 }
 
 /*.sidebar {
