@@ -4,7 +4,6 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import com.proyectoIS_Back.proyectoIS_Back.modelo.Usuario;
@@ -31,14 +30,8 @@ public class UsuarioServicio {
     }
 
     //Guardar un nuevo usuario
-    public ResponseEntity<Usuario> guardarUsuario(Long id, Usuario usuario) {
-        Optional<Usuario> opt = usuarioRepositorio.findById(id);
-        if (opt.isPresent()) {
-            usuario.setId(id);
-            return ResponseEntity.ok(usuarioRepositorio.save(usuario));
-        } else {
-            return ResponseEntity.notFound().build();
-        }
+    public Usuario guardarUsuario(Usuario usuario) {
+        return usuarioRepositorio.save(usuario);
     }
 
     //Verificar si existe el username
