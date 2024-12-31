@@ -1,3 +1,16 @@
+document.addEventListener('DOMContentLoaded',()=>{
+    const userRol = localStorage.getItem('userRol');
+
+    if(userRol === "Entrenador"){
+        //Ocultar los enlaces de "Empleados" y "Usuarios"
+        document.querySelectorAll('.nav-item').forEach(item => {
+            if(item.textContent.includes('Empleados') || item.textContent.includes('Usuarios')){
+                item.style.display = 'none';
+            }
+        });
+    }
+});
+
 let obtenerJugadores = async () => {
     const respuesta = await fetch("http://localhost:8085/api/jugadores");
     const jugadores = await respuesta.json();
@@ -40,14 +53,10 @@ function consultarJugador(id) {
 }
 
 
-
 //funcion para editar jugador
-
 function editarJugador(id) {
     window.location.href = `../Modificar Jugador/Modificar_Jugador.html?id=${id}`;
 }
-
-
 
 //Funcion para eliminar jugador
 async function eliminarJugador(id) {

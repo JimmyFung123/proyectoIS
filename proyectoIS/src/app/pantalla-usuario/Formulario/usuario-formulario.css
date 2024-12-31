@@ -232,7 +232,7 @@ label {
 }
 
 #togglePassword{
-  color: #22ac50;
+  color: black;
   cursor: pointer;
 }
 
@@ -241,7 +241,7 @@ label {
 }
 
 #toggleConfirmPassword{
-  color: #22ac50;
+  color: black;
   cursor: pointer;
 }
 
