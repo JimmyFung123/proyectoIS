@@ -35,7 +35,7 @@ let listarUsuarios = async () => {
             <td>${usu.username}</td>
             <td>
             <i onClick="consultarUsuario(${usu.id})" class="material-icons button consultar">visibility</i>
-            <i onClick="" class="material-icons button editar">edit</i>
+            <i onClick="editarUsuario(${usu.id})" class="material-icons button editar">edit</i>
             <i onClick="" class="material-icons button eliminar">delete</i>
             </td>
             </tr>`
@@ -54,4 +54,9 @@ let registrarUsuario = (id) => {
 let consultarUsuario = (id) => {
     // Abrir una nueva ventana con el archivo pantalla-usuario-consultar.component.html y pasar el ID del usuario en la URL
     window.location.href = `pantalla-usuario-consultar.component.html?id=${id}`;
+}
+
+let editarUsuario = (id) => {
+    // Abrir una nueva ventana con el archivo pantalla-usuario-editar.component.html y pasar el ID del usuario en la URL
+    window.location.href = `/proyectoIS/src/app/pantalla-usuario/Tabla-Consultar-Editar/pantalla-usuario-editar.componente.html?id=${id}`;
 }

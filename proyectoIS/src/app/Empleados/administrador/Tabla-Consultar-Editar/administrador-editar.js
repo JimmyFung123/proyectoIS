@@ -489,7 +489,3 @@ async function guardarCambios(administrador,id){
     }
 
 }
-
-function volver(){
-    window.location.href = "/proyectoIS/src/app/Empleados/administrador/Tabla-Consultar-Editar/administrador-tabla.html" ;
-}

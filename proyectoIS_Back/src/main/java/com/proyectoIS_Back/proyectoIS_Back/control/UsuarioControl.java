@@ -41,9 +41,9 @@ public class UsuarioControl {
     }
 
     //Guardar un nuevo usuario
-    @PostMapping("/save/{id}")
-    public ResponseEntity<Usuario> guardarUsuario(@PathVariable long id, @RequestBody Usuario usuario) {
-        return usuarioServicio.guardarUsuario(id, usuario);
+    @PostMapping("/save")
+    public Usuario guardarUsuario(@RequestBody Usuario usuario) {
+        return usuarioServicio.guardarUsuario(usuario);
     }
 
     //Verificar si existe el username

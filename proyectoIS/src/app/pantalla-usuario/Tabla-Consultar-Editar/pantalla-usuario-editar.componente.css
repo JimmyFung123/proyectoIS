@@ -5,7 +5,7 @@ body {
     background: #f5f6fa;
     height: auto;
 }
-
+  
 #titulo {
     display: flex;
     margin-left: auto;
@@ -21,38 +21,42 @@ body {
     margin-right: auto;
     flex-direction: column;
     width: 35%;
+    height: 60%;
     margin: 40px auto;
     background: #ffffff;
     padding: 30px;
     border-radius: 15px;
     box-shadow: 0 5px 15px rgba(0,0,0,0.1);
 }
-
+  
+#formularioUsuario {
+    margin-top: auto;
+    margin-bottom: auto;
+}
+  
 #items {
+    display: flex;
     list-style: none;
-    justify-content: flex-start;
-    
+    flex-direction: column;
+    justify-content: space-between;
+    margin-top: auto;
+    margin-bottom: auto;
+    gap: 30px;
 }
-
-#items li {
-    margin-bottom: 10px;
+  
+#botones {
+    display: flex;
+    flex-direction: row;
+    gap: 7px; 
 }
-
-/*#boton {
-    margin-left: auto;
-    margin-right: auto;
-    margin-top: 20px;
-    align-items: center;
-    list-style: none;
-}*/
-
-#boton {
+  
+.boton {
     margin-left: auto;
     margin-right: auto;
     margin-top: auto;
     align-items: center;
     list-style: none;
-    height: 40px;
+    height: 35px;
     width: calc(100% - 35px);
     border-radius: 10px;
     cursor: pointer;
@@ -63,85 +67,76 @@ body {
     color: rgb(245, 245, 245);
     font-weight: bold;
 }
-
-#boton:hover {
-    background-color: #2fdb69;
+  
+#botonGuardarCambios:hover {
+    background-color: #1e8c3a;
+    transform: translateY(-2px);
 }
-
-/*.sidebar {
-    float: left;
-    width: 15%;
-    height: auto;
-    padding: 30px;
-    background: linear-gradient(to bottom right, #22ac50, #000);
-    margin-top: -30px;
-    margin-left: -30px;
+  
+#botonVolver{
+    background-color: #e74c3c;
+    transition: all 0.3s ease;
 }
-
-#sidebar ul {
-    list-style: none;
+  
+#botonVolver:hover {
+    background-color: #c0392b;
+    transform: translateY(-2px);
 }
-
-#sidebar ul li {
-    color: antiquewhite;
-}*/
-
+  
 .cabin-fuente {
     font-family: "Cabin", sans-serif;
     font-optical-sizing: auto;
     font-weight: 400;
     font-style: normal;
     font-variation-settings:"wdth" 100;
-  }
-  
-  html, body {
+}
+    
+html, body {
     height: 100%;
     font-family: "Cabin", sans-serif;
     margin: 0;
     padding: 0;
 }
-
-  .sidebar-form {
+  
+.sidebar-form {
     display: flex;
     font-family:"Cabin", sans-serif;
     overflow: hidden;
     width: 100%;
     flex-direction: row;
     height: 100%;
-  }
+}
   
-  .sidebar {
+.sidebar {
     width: 200px;
     background: linear-gradient(145deg, #22ac50, #000000);
     color: #ffffff;
     transition: all 0.3s ease;
     position: relative;
     box-shadow: 2px 0 10px rgba(0,0,0,0.1);
-  }
+}
   
-  .sidebar.collapsed {
+.sidebar.collapsed {
     width: 70px;
-  }
-  
-  
-  
-  .logo-section {
+}
+    
+.logo-section {
     padding: 20px;
     text-align: center;
-  }
+}
   
-  .logo {
+.logo {
     width: 61px;
     height: 84px;
     border-radius: 10px;
     object-fit: cover;
-  }
+}
   
-  .navigation {
+.navigation {
     margin-top: 30px;
-  }
+}
   
-  .nav-item {
+.nav-item {
     display: flex;
     align-items: center;
     padding: 15px 20px;
@@ -150,73 +145,94 @@ body {
     transition: all 0.3s ease;
     position: relative;
     cursor: pointer;
-  }
+}
   
-  .nav-item:hover {
+.nav-item:hover {
     background: rgba(255,255,255,0.1);
     transform: translateX(5px);
-  }
+}
   
-  .nav-item.active {
+.nav-item.active {
     background: rgba(255,255,255,0.2);
     border-left: 4px solid #ffffff;
-  }
+}
   
-  .nav-item i {
+.nav-item i {
     font-size: 20px;
     margin-right: 15px;
-  }
+}
   
-  .nav-text {
+.nav-text {
     font-size: 16px;
     white-space: nowrap;
     text-align: left;
-  }
+}
   
-  
-  
-  .nav-item:hover .tooltip {
+.nav-item:hover .tooltip {
     opacity: 1;
-  }
-
-  @media (max-width: 768px) {
+}
+  
+@media (max-width: 768px) {
     .sidebar {
-      position: fixed;
-      z-index: 1000;
+        position: fixed;
+        z-index: 1000;
     }
     
     .formbold-main-wrapper {
-      margin-left: 70px;
+        margin-left: 70px;
     }
     
     .sidebar:not(.collapsed) {
-      transform: translateX(0);
+        transform: translateX(0);
     }
     
     .sidebar.collapsed {
-      transform: translateX(-100%);
+        transform: translateX(-100%);
     }
-  }
-
+}
+  
 main {
     display: flex;
     flex: 1;
-    /*padding: 30px;*/
 }
-
+  
 @font-face {
     font-family:cabin;
     src: url("/front-proyecto/public/Cabin-VariableFont_wdth,wght.ttf");
 }
-
+  
 .sidebar-form{
     font-family: cabin;
 }
-
+  
 .cabin-fuente {
     font-family: "Cabin", sans-serif;
     font-optical-sizing: auto;
     font-weight: 400;
     font-style: normal;
     font-variation-settings: "wdth" 100;
+}
+  
+input {
+    padding: 0.8rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    width: 25%;
+}
+  
+#nombre, #rol{
+    font-weight: bold;
+    position: relative;
+    font-size: large;
+    left: 2%;
+}
+  
+label {
+    font-size: large;
+}
+
+span{
+    font-size: large;
 }

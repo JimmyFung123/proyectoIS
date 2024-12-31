@@ -14,7 +14,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.proyectoIS_Back.proyectoIS_Back.modelo.Entrenamiento;
-
 import com.proyectoIS_Back.proyectoIS_Back.repositorio.EntrenamientoRepositorio;
 
 @RestController
@@ -80,17 +79,17 @@ public class EntrenamientoControl {
     }
 
     //Metodo de eliminar entrenamiento
-	@CrossOrigin("http://127.0.0.1:5501")
-	@DeleteMapping("/api/eliminarEntrenamiento/{id}")
-	public ResponseEntity<Void> eliminarEntrenamiento(@PathVariable Long id) {
-    	Optional<Entrenamiento> opt = entrenamientoRepositorio.findById(id);
-    	if (opt.isPresent()) {
-        	entrenamientoRepositorio.delete(opt.get());
-        	return ResponseEntity.ok().build();
-    	} else {
-        	return ResponseEntity.notFound().build();
-    	}
-	}
+    @CrossOrigin("http://127.0.0.1:5501")
+    @DeleteMapping("/api/eliminarEntrenamiento/{id}")
+    public ResponseEntity<Void> eliminarEntrenamiento(@PathVariable Long id) {
+        Optional<Entrenamiento> opt = entrenamientoRepositorio.findById(id);
+        if (opt.isPresent()) {
+            entrenamientoRepositorio.delete(opt.get());
+            return ResponseEntity.ok().build();
+        } else {
+            return ResponseEntity.notFound().build();
+        }
+    }
 
     /*@CrossOrigin("http://127.0.0.1:5501")
     @GetMapping("/api/existe/{nombre}")

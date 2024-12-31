@@ -29,14 +29,31 @@ document.addEventListener("DOMContentLoaded", async () => {
     span.textContent = admnin.stlaboral;
     span = document.getElementById("experiencia");
     span.textContent = admnin.experiencia;
+    span = document.getElementById("especializacion");
+    span.textContent = admnin.especializacion;
     
     span = document.getElementById("username");
     span.textContent = admnin.username ? admnin.username : "No registrado";
     span = document.getElementById("password");
-    span.textContent = admnin.password ? admnin.password : "No registrado";
+    span.textContent = admnin.password ? "*".repeat(admnin.password.length) : "No registrado";
 
-    span = document.getElementById("especializacion");
-    span.textContent = admnin.especializacion;
+    //Funcionalidad de mostrar/ocultar la contraseña
+    const togglePassword = document.getElementById("togglePassword");
+    togglePassword.addEventListener("click", () => {
+        const passwordSpan = document.getElementById("password");
+        if(passwordSpan.textContent === "No registrado"){
+            return;
+        }
+        if(togglePassword.classList.contains("fa-eye-slash")){
+            togglePassword.classList.remove("fa-eye-slash");
+            togglePassword.classList.add("fa-eye");
+            passwordSpan.textContent = admnin.password;
+        } else {
+            togglePassword.classList.remove("fa-eye");
+            togglePassword.classList.add("fa-eye-slash");
+            passwordSpan.textContent = "*".repeat(admnin.password.length);
+        }
+    });
 })
 
 function volver(){
