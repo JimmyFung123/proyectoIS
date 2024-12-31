@@ -143,9 +143,12 @@ if (!valid) {
     return; // Salir de la función sin registrar
 }
 
+console.log("Estoy antes del try");
 // Si todas las validaciones son correctas, proceder a registrar el jugador
 try {
-    const peticion = await fetch("http://localhost:8085/api/guardarEntrenamiento",
+    console.log("Estoy en el fetch");
+    const peticion = await fetch("http://localhost:8085/api/guardarNuevoEntrenamiento",
+        
         {
             method: 'POST',
             headers : { 
@@ -155,13 +158,18 @@ try {
             body: JSON.stringify(campos) 
         });
 
-        if (respuesta.ok) {
+        console.log("Estoy saliendo del fetch");
+
+        if (peticion.ok) {
+            console.log("Estoy en el if");
             alert("Entrenamiento actualizado con éxito");
             window.location.href = "../Tabla Entrenamiento/Tabla_Entrenamiento.html"; // Redirigir a la tabla de entrenamientos
         } else {
+            console.log("Estoy en el else");
             alert("Error al actualizar el entrenamiento");
         }
 } catch (error) {
+    console.log("Estoy en el catch");
     console.error("Error en la petición:", error);
     alert("Ocurrió un error al intentar registrar el entrenamiento.");
 }

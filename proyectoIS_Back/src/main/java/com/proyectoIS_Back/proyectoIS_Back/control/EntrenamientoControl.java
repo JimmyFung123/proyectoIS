@@ -48,7 +48,7 @@ public class EntrenamientoControl {
 
     //REGISTRAR
     @CrossOrigin("http://127.0.0.1:5501")
-    @PostMapping("/api/guardarEntrenamiento")
+    @PostMapping("/api/guardarNuevoEntrenamiento")
     public Entrenamiento guardarEntrenamiento(@RequestBody Entrenamiento entrenamiento) {
         return (entrenamientoRepositorio.save(entrenamiento));
     }
