@@ -230,3 +230,21 @@ input {
 label {
   font-size: large;
 }
+
+#togglePassword{
+  color: #22ac50;
+  cursor: pointer;
+}
+
+#togglePassword:hover{
+  color: #1a7f2a;
+}
+
+#toggleConfirmPassword{
+  color: #22ac50;
+  cursor: pointer;
+}
+
+#toggleConfirmPassword:hover{
+  color: #1a7f2a;
+}

@@ -105,6 +105,7 @@ usernameInput.addEventListener("keypress", (evento)=>{
 //Termina la validación del campo username
 
 //Registrar la entrada de caracteres en los campos de password
+
 let passwordInput = document.getElementById("password");
 let passwordError = document.getElementById("passwordError");
 
@@ -134,6 +135,7 @@ passwordInput.addEventListener("keypress", (evento)=>{
 //Termina la validación del campo password
 
 //Registrar la entrada de caracteres en los campos de confirmar password
+
 let confirmPasswordInput = document.getElementById("confirmarPassword");
 let confirmPasswordError = document.getElementById("confirmarPasswordError");
 

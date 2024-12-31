@@ -43,21 +43,23 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     //Funcionalidad de mostrar/ocultar la contraseña
     const togglePassword = document.getElementById("togglePassword");
-    togglePassword.addEventListener("click", () => {
-        const passwordSpan = document.getElementById("password");
-        if(passwordSpan.textContent === "No registrado"){
-            return;
-        }
-        if(togglePassword.classList.contains("fa-eye-slash")){
-            togglePassword.classList.remove("fa-eye-slash");
-            togglePassword.classList.add("fa-eye");
-            passwordSpan.textContent = entrenador.password;
-        }else{
-            togglePassword.classList.remove("fa-eye");
-            togglePassword.classList.add("fa-eye-slash");
-            passwordSpan.textContent = "*".repeat(entrenador.password.length);
-        }
-    });
+    const passwordSpan = document.getElementById("password");
+    
+    if(passwordSpan.textContent === "No registrado"){
+        togglePassword.style.display = "none";
+    }else{
+        togglePassword.addEventListener("click", () => {
+            if(togglePassword.classList.contains("fa-eye-slash")){
+                togglePassword.classList.remove("fa-eye-slash");
+                togglePassword.classList.add("fa-eye");
+                passwordSpan.textContent = entrenador.password;
+            }else{
+                togglePassword.classList.remove("fa-eye");
+                togglePassword.classList.add("fa-eye-slash");
+                passwordSpan.textContent = "*".repeat(entrenador.password.length);
+            }
+        });
+    }
 })
 
 function volver(){

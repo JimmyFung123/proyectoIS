@@ -223,3 +223,8 @@ h2{
 #edad{
     width: 25%;
 }
+
+#sexo{
+    border: none;
+    font-weight: bold;
+}

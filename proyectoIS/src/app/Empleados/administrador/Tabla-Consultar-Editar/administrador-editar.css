@@ -216,7 +216,7 @@ h2{
     position: relative;    
 }
 
-#rol{
+#rol, #sexo{
     border: none;
     font-weight: bold;
 }

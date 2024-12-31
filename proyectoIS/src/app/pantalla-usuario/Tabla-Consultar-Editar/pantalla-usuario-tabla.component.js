@@ -36,7 +36,7 @@ let listarUsuarios = async () => {
             <td>
             <i onClick="consultarUsuario(${usu.id})" class="material-icons button consultar">visibility</i>
             <i onClick="editarUsuario(${usu.id})" class="material-icons button editar">edit</i>
-            <i onClick="" class="material-icons button eliminar">delete</i>
+            <i onClick="eliminarUsuaio(${usu.id})" class="material-icons button eliminar">delete</i>
             </td>
             </tr>`
             contenidoTabla += contenidoFila;
@@ -59,4 +59,90 @@ let consultarUsuario = (id) => {
 let editarUsuario = (id) => {
     // Abrir una nueva ventana con el archivo pantalla-usuario-editar.component.html y pasar el ID del usuario en la URL
     window.location.href = `/proyectoIS/src/app/pantalla-usuario/Tabla-Consultar-Editar/pantalla-usuario-editar.componente.html?id=${id}`;
+}
+
+let eliminarUsuaio = async (id) => {
+    //Confirmar la acción de eliminar
+    if(confirm("Pregunta de seguridad: ¿Estás seguro de eliminar el usuario?")){
+        try {
+            let campos = {};
+            let respuesta = await fetch(`http://localhost:8085/api/usuario/${id}`);
+            const usuario = await respuesta.json();
+    
+            if(usuario.rol === 'Administrador'){
+                respuesta = await fetch(`http://localhost:8085/api/administrador/${id}`);
+                const adm = await respuesta.json();
+    
+                campos.nombre = adm.nombre;
+                campos.cedula = adm.cedula;
+                campos.sexo = adm.sexo;
+                campos.edad = adm.edad;
+                campos.nacionalidad = adm.nacionalidad;
+                campos.correo = adm.correo;
+                campos.telefono = adm.telefono;
+                campos.rol = adm.rol;
+                campos.sueldo = adm.sueldo;
+                campos.stlaboral = adm.stlaboral;
+                campos.experiencia = adm.experiencia;
+                campos.especializacion = adm.especializacion;
+                campos.username = "";
+                campos.password = "";
+
+                respuesta = await fetch(`http://localhost:8085/api/administrador/update/${id}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(campos),
+                });
+
+                if(respuesta.ok){
+                    alert('Usuario del administrador eliminado correctamente');
+                    listarUsuarios();
+                }else{
+                    throw new Error('Error en la eliminación');
+                }
+
+            }else if(usuario.rol === 'Entrenador'){
+                respuesta = await fetch(`http://localhost:8085/api/entrenador/${id}`);
+                const ent = await respuesta.json();
+
+                campos.nombre = ent.nombre;
+                campos.cedula = ent.cedula;
+                campos.sexo = ent.sexo;
+                campos.edad = ent.edad;
+                campos.nacionalidad = ent.nacionalidad;
+                campos.correo = ent.correo;
+                campos.telefono = ent.telefono;
+                campos.rol = ent.rol;
+                campos.sueldo = ent.sueldo;
+                campos.stlaboral = ent.stlaboral;
+                campos.experiencia = ent.experiencia;
+                campos.stcontrato = ent.stcontrato;
+                campos.partdirigido = ent.partdirigido;
+                campos.entrenandoEquipo = ent.entrenandoEquipo;
+                campos.username = "";
+                campos.password = "";
+
+                respuesta = await fetch(`http://localhost:8085/api/entrenador/update/${id}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(campos),
+                });
+
+                if(respuesta.ok){
+                    alert('Usuario del entrenador eliminado correctamente');
+                    listarUsuarios();
+                }else{
+                    throw new Error('Error en la eliminación');
+                }
+            }
+        } catch (error) {
+            console.error("Error al eliminar usuario: ", error);
+            alert("Ocurrió un error. Inténtelo de nuevo.");
+        }
+        
+    }
 }

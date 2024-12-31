@@ -202,3 +202,12 @@ main {
     font-style: normal;
     font-variation-settings: "wdth" 100;
 }
+
+#togglePassword{
+    color: #22ac50;
+    cursor: pointer;
+  }
+  
+  #togglePassword:hover{
+    color: #1a7f2a;
+  }
