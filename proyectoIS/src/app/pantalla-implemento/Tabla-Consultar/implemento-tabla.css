@@ -1,88 +1,87 @@
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    color: #050505;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: #050505;
 }
   
 table {
-    text-align: left;
-    line-height: 40px;
-    border-collapse: separate;
-    border-spacing: 0;
-    border: 2px solid gray;
-    width: 500px;
-    margin: 50px auto;
-    border-radius: .25rem;
+  text-align: left;
+  line-height: 40px;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 2px solid gray;
+  width: 500px;
+  margin: 50px auto;
+  border-radius: .25rem;
 }
 
 thead tr:first-child {
-    background: #6a64f1;
-    color: #fff;
-    border: none;
+  background: #6a64f1;
+  color: #fff;
+  border: none;
 }
   
-th:first-child,
-  td:first-child {
-    padding: 0 15px 0 20px;
+th:first-child, td:first-child {
+  padding: 0 15px 0 20px;
 }
   
 th {
-    text-align: center;
-    font-weight: bold;
+  text-align: center;
+  font-weight: bold;
 }
 
 .fil{
-    background: white;
+  background: white;
 }
 
 thead tr:last-child th {
-    border-bottom: 3px solid #ddd;
+  border-bottom: 3px solid #ddd;
 }
   
 tbody tr:hover {
-    background-color: #f2f2f2;
-    cursor: default;
+  background-color: #f2f2f2;
+  cursor: default;
 }
   
 tbody tr:last-child td {
-    border: none;
+  border: none;
 }
   
 tbody td {
-    border-bottom: 1px solid #ddd;
+  border-bottom: 1px solid #ddd;
 }
   
 td:last-child {
-    text-align: right;
-    padding-right: 10px;
+  text-align: right;
+  padding-right: 10px;
 }
   
 .button {
-    color: #ffffff;
-    cursor: pointer;
-    vertical-align: middle;
-    margin-top: -4px;
+  color: #ffffff;
+  cursor: pointer;
+  vertical-align: middle;
+  margin-top: -4px;
 }
   
 .edit:hover {
-    color: #0a79df;
+  color: #0a79df;
 }
   
 .delete:hover {
-    color: #dc2a2a;
+  color: #dc2a2a;
 }
 
 td:first-child {
-    padding: 0 15px 0 20px;
-  }
+  padding: 0 15px 0 20px;
+}
 
-  #formularioConsutarJugador{
-    visibility: hidden;
+#formularioConsutarJugador{
+  visibility: hidden;
 }
 
 .cabin-fuente {
@@ -193,116 +192,115 @@ html, body {
 
 .form-columns {
   display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
 
 }
 
 .form-column2 {
   align-self: self-end;
-    justify-self: self-end;
+  justify-self: self-end;
 }
 
 
 h2 {
-    color: #2c3e50;
-    text-align: center;
-    margin-bottom: 2rem;
-    font-size: 2rem;
-  }
+  color: #2c3e50;
+  text-align: center;
+  margin-bottom: 2rem;
+  font-size: 2rem;
+}
 
 .form-group{
-    margin-bottom: 1.5rem;
-    position: relative;
-
+  margin-bottom: 1.5rem;
+  position: relative;
 }
 
 label {
   display: block;
-    color: #34495e;
-    font-weight: 500;
-    font-size: 0.95rem;
-  }
+  color: #34495e;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
 
-  input, select {
-    padding: 0.8rem;
-    border: 2px solid #e0e0e0;
-    border-radius: 8px;
-    font-size: 1rem;
-    transition: all 0.3s ease;
-  }
+input, select {
+  padding: 0.8rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
 
 
-  .error-message {
-    color: #e74c3c;
-    font-size: 14px;
-    margin-top: 5px;
-    animation: shake 0.5s ease-in-out;
-  }
+.error-message {
+  color: #e74c3c;
+  font-size: 14px;
+  margin-top: 5px;
+  animation: shake 0.5s ease-in-out;
+}
 
-  input:focus, textarea:focus {
-    border-color: #22ac50;
-    box-shadow: 0 0 0 2px rgba(1, 94, 27, 0.438);
-    outline: none;
-  }
+input:focus, textarea:focus {
+  border-color: #22ac50;
+  box-shadow: 0 0 0 2px rgba(1, 94, 27, 0.438);
+  outline: none;
+}
 
-  button {
-    width: 100%;
-    padding: 14px;
-    background-color: #22ac50;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    font-size: 16px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s ease;
+button {
+  width: 100%;
+  padding: 14px;
+  background-color: #22ac50;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+  
+button:hover {
+  background-color: #22ac50;
+  transform: translateY(-2px);
+}
+  
+button:disabled {
+  background-color: #bdc3c7;
+  cursor: not-allowed;
+} 
+
+@media (max-width: 768px) {
+  .formbold-main-wrapper  {
+    padding: 1rem;
+    margin: 1rem;
   }
   
-  button:hover {
-    background-color: #22ac50;
-    transform: translateY(-2px);
+  .form-columns {
+    flex-direction: column;
+    gap: 1rem;
   }
   
-  button:disabled {
-    background-color: #bdc3c7;
-    cursor: not-allowed;
-  } 
-
-  @media (max-width: 768px) {
-    .formbold-main-wrapper  {
-      padding: 1rem;
-      margin: 1rem;
-    }
-  
-    .form-columns {
-      flex-direction: column;
-      gap: 1rem;
-    }
-  
-    .form-column {
-      min-width: 100%;
-    }
+  .form-column {
+    min-width: 100%;
   }
+}
 
-  @media (max-width: 768px) {
-    .sidebar {
-      position: fixed;
-      z-index: 1000;
-    }
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    z-index: 1000;
+  }
     
-    .formbold-main-wrapper {
-      margin-left: 70px;
-    }
-    
-    .sidebar:not(.collapsed) {
-      transform: translateX(0);
-    }
-    
-    .sidebar.collapsed {
-      transform: translateX(-100%);
-    }
+  .formbold-main-wrapper {
+    margin-left: 70px;
   }
+    
+  .sidebar:not(.collapsed) {
+    transform: translateX(0);
+  }
+    
+  .sidebar.collapsed {
+    transform: translateX(-100%);
+  }
+}
 
 /* Estilos para la tabla */
 table {
@@ -318,27 +316,25 @@ th, td {
 
 th {
   background-color: #22ac50; /* Color de fondo para el encabezado */
-  color: white; /* Color del texto en el encabez
-      /* Color del texto en el encabezado */
-      color: white; /* Color del texto en el encabezado */
-      font-weight: bold; /* Negrita para el texto del encabezado */
-  }
+  color: white; /* Color del texto en el encabezado */
+  font-weight: bold; /* Negrita para el texto del encabezado */
+}
   
-  tbody tr:nth-child(even) {
-      background-color: #f2f2f2; /* Color de fondo alternativo para filas pares */
-  }
+tbody tr:nth-child(even) {
+  background-color: #f2f2f2; /* Color de fondo alternativo para filas pares */
+}
   
-  tbody tr:hover {
-      background-color: #e0e0e0; /* Color de fondo al pasar el mouse sobre una fila */
-  }
+tbody tr:hover {
+  background-color: #e0e0e0; /* Color de fondo al pasar el mouse sobre una fila */
+}
   
-  /* Estilos para el icono de acción */
-  .material-icons {
-      cursor: pointer; /* Cambiar el cursor al pasar sobre el icono */
-      color: #22ac50; /* Color del icono */
-      transition: color 0.3s; /* Transición suave para el color */
-  }
-  
-  .material-icons:hover {
-      color: #1a7f2a; /* Color del icono al pasar el mouse */
-  }
+/* Estilos para el icono de acción */
+.material-icons {
+  cursor: pointer; /* Cambiar el cursor al pasar sobre el icono */
+  color: #22ac50; /* Color del icono */
+  transition: color 0.3s; /* Transición suave para el color */
+}
+
+.material-icons:hover {
+  color: #1a7f2a; /* Color del icono al pasar el mouse */
+}

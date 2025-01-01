@@ -34,6 +34,28 @@ async function cargarDatosImplementos(){
     }
 }
 
+document.addEventListener("DOMContentLoaded", () => {
+    const userRol = localStorage.getItem('userRol');
+    cargarDatosImplementos();
+    
+    if(userRol === "Entrenador"){
+       //Ocultar los enlaces de  "Empleados" y "Usuarios"
+        document.querySelectorAll('.nav-item').forEach(item => {
+            if(item.textContent.includes('Empleados') || item.textContent.includes('Usuarios')){
+                item.style.display = 'none';
+            }
+        });
+       
+        //Evita que sea modificados los campos nombre, tipo, material y marca
+        const campos = ["nombre", "tipo", "material", "marca"];
+        campos.forEach(campo => {
+            const input = document.getElementById(campo);
+            input.disabled = true;
+            input.classList.add("disabled");
+        });
+    }
+});
+
 let boton = document.getElementById("boton");
 
 boton.addEventListener("click", evento=>{
@@ -155,7 +177,9 @@ async function guardarModificacion(){
     }
 }
 
-document.addEventListener("DOMContentLoaded",cargarDatosImplementos);
+/*document.addEventListener("DOMContentLoaded",cargarDatosImplementos);*/
+
+
 
 function volver() {
     window.history.back(); // Regresar a la página anterior
