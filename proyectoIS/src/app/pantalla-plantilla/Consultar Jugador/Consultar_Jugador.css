@@ -1,10 +1,8 @@
-body {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    background-color: #f5f6fa;
-    height: auto;
+html, body {
+    height: 100%;
     font-family: "Cabin", sans-serif;
+    margin: 0;
+    padding: 0;
 }
 
 #titulo {
@@ -23,6 +21,7 @@ body {
     flex-direction: column;
     border-radius: 30px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    margin: auto;
 }
 
 #items {
@@ -52,6 +51,13 @@ body {
 
 #boton:hover {
     background-color: #2fdb69;
+}
+
+.sidebar-form {
+    display: flex; /* Establece un contenedor flexbox */
+    height: 100vh; /* Asegura que el contenedor ocupe toda la altura de la ventana */
+    width: 100vw; /* Asegura que el contenedor ocupe todo el ancho de la ventana */
+    overflow: hidden; /* Evita el desbordamiento del contenido */
 }
 
 .sidebar {
