@@ -8,6 +8,9 @@ document.addEventListener('DOMContentLoaded',()=>{
                 item.style.display = 'none';
             }
         });
+
+        //Ocultar el botón de "Agregar Jugador"
+       document.getElementById('btnAgregarJugador').style.display = 'none';
     }
 });
 
@@ -18,6 +21,7 @@ let obtenerJugadores = async () => {
     // Obtener el tbody de la tabla
     const tbody = document.getElementById("tablaJugadores").querySelector("tbody");
     tbody.innerHTML = ""; // Limpiar la tabla antes de llenarla
+    const userRol = localStorage.getItem('userRol');
 
     // Llenar la tabla con los jugadores
     jugadores.forEach(jugador => {
@@ -30,8 +34,10 @@ let obtenerJugadores = async () => {
             <td>${jugador.edad}</td>
             <td>
                 <i onClick="consultarJugador(${jugador.id})" class="material-icons button consultar">visibility</i>
+                ${userRol !== "Entrenador" ?`
                 <i onClick="eliminarJugador(${jugador.id})" class="material-icons button eliminar">delete</i>
                 <i onClick="editarJugador(${jugador.id})" class="material-icons button editar">edit</i>
+                ` : ''}
             </td>
         `;
         tbody.appendChild(fila);

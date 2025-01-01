@@ -8,6 +8,9 @@ document.addEventListener('DOMContentLoaded',()=>{
                 item.style.display = 'none';
             }
         });
+
+        //Ocultar el botón de "Agregar Implemento"
+        document.getElementById('btnAgregarImplemento').style.display = 'none';
     }
 });
 
@@ -27,6 +30,7 @@ let listarImplementos = async () => {
     )
     const implemento = await peticion.json();
     
+    const userRol = localStorage.getItem('userRol');
     let contenidoTabla = '';
 
     for(let imp of implemento){
@@ -35,9 +39,11 @@ let listarImplementos = async () => {
         <td>${imp.nombre}</td>
         <td>${imp.cantidad}</td>
         <td>
-        <i onClick="consultarImplementos(${imp.id})"class="material-icons button read">visibility</i>
-        <i onClick="editarImplemento(${imp.id})"class="material-icons button edit">edit</i>
-        <i onClick="borrarImplemento(${imp.id})"class="material-icons button delete">delete</i>
+            <i onClick="consultarImplementos(${imp.id})"class="material-icons button read">visibility</i>
+            <i onClick="editarImplemento(${imp.id})"class="material-icons button edit">edit</i>
+            ${userRol !== "Entrenador" ?`
+            <i onClick="borrarImplemento(${imp.id})"class="material-icons button delete">delete</i>
+            ` : ''}
         </td>
         </tr>`
         contenidoTabla += contenidoFila;
