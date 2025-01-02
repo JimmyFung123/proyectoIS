@@ -129,7 +129,8 @@ if(isNaN(campos.cantidad) || campos.cantidad<0 || campos.cantidad > 40){
 }
 
 if(!valid){
-    alert(mensajeError);
+    //alert(mensajeError);
+    mostrarMensajeError(mensajeError);
     return;
 }
 
@@ -145,8 +146,9 @@ try{
     });
 
     if(peticion.ok){
-        alert("Implemento registrado existosamente");
-        window.location.href = "../Tabla-Consultar/implemento-tabla.html";
+        //alert("Implemento registrado existosamente");
+        //window.location.href = "../Tabla-Consultar/implemento-tabla.html";
+        mostrarMensajeExito();
     }else{
         alert("Error al modificar el implemento");
         console.error("Error:", await peticion.text());
@@ -157,6 +159,81 @@ try{
     return;
 }
 
+}
+
+function mostrarMensajeExito() {
+    //crear el overlay
+    const overlay = document.createElement("div");
+    overlay.className = 'overlay';
+
+    //Crear el cuadro de mnsaje
+    const messageBox = document.createElement("div");
+    messageBox.className = 'message-box';
+
+    //Crear el título del mensaje
+    const messageTitle = document.createElement('h2');
+    messageTitle.textContent = 'Implemento registrado con éxito';
+
+    //Crear el botón de OK
+    const okButton = document.createElement('button');
+    okButton.id = 'okButton';
+    okButton.innerText = 'OK';
+    okButton.addEventListener('click', function() {
+        overlay.remove(); //Eliminar el overlay al hacer clic en OK 
+        window.location.href = "../Tabla-Consultar/implemento-tabla.html"; // Redirigir a la tabla
+    });
+
+    //Agregar el título y el botón al cuadro de mensaje
+    messageBox.appendChild(messageTitle);
+    messageBox.appendChild(okButton);
+
+    //Agregar el cuadro de mensaje al overlay
+    overlay.appendChild(messageBox);
+
+    //Agregar el overlay al body del documento
+    document.body.appendChild(overlay);
+}
+
+function mostrarMensajeError(mensaje) {
+    //crear el overlay
+    const overlay = document.createElement("div");
+    overlay.className = 'overlay';
+
+    //Crear el cuadro de mnsaje
+    const messageBox = document.createElement("div");
+    messageBox.className = 'message-boxError';
+
+    //Crear el título del mensaje
+    const messageTitle = document.createElement('h2');
+    messageTitle.textContent = 'Error al registrar el implemento';
+
+    //Crear la lista de errores
+    const messageList = document.createElement('ul');
+    const errores = mensaje.split('\n').filter(error => error.trim() !== '');
+    errores.forEach(error => {
+        const listItem = document.createElement('li');
+        listItem.innerHTML = error;
+        messageList.appendChild(listItem);
+    });
+
+    //Crear el botón de OK
+    const okButton = document.createElement('button');
+    okButton.id = 'okButton';
+    okButton.innerText = 'OK';
+    okButton.addEventListener('click', function() {
+        overlay.remove(); //Eliminar el overlay al hacer clic en OK
+    });
+
+    //Agregar el título y el botón al cuadro de mensaje
+    messageBox.appendChild(messageTitle);
+    messageBox.appendChild(messageList);
+    messageBox.appendChild(okButton);
+
+    //Agregar el cuadro de mensaje al overlay
+    overlay.appendChild(messageBox);
+
+    //Agregar el overlay al body del documento
+    document.body.appendChild(overlay);
 }
 
 function volver() {
