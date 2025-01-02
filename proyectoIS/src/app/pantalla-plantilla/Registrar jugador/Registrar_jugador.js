@@ -1,4 +1,3 @@
-
 let boton = document.getElementById("btnRegistrarJugador");
 
 boton.addEventListener("click", async evento => {
@@ -264,71 +263,72 @@ let registrarJugador = async () => {
     campos.titulosJugador = parseInt(document.getElementById("titulos").value);
 
     
-// Validaciones
-let mensajeError = "";
-let valid = true;
+    // Validaciones
+    let mensajeError = "";
+    let valid = true;
 
-// Validar nombre
-if (!campos.nombre) {
-    mensajeError += "El nombre no puede estar vacío.\n";
-    valid = false;
-}
+    // Validar nombre
+    if (!campos.nombre) {
+        mensajeError += "El <span class='campo-errado'>Nombre</span> no puede estar vacío.\n";
+        valid = false;
+    }
 
-// Validar cédula
-if (isNaN(campos.cedula) || campos.cedula <= 10000000 || campos.cedula >= 40000000) {
-    mensajeError += "La cédula debe ser un número entre 10,000,000 y 40,000,000 y no puede estar vacío.\n";
-    valid = false;
-}
+    // Validar cédula
+    if (isNaN(campos.cedula) || campos.cedula <= 10000000 || campos.cedula >= 40000000) {
+        mensajeError += "La <span class='campo-errado'>Cédula</span> debe ser un número entre 10,000,000 y 40,000,000 y no puede estar vacío.\n";
+        valid = false;
+    }
 
-// Validar edad
-if (isNaN(campos.edad) || campos.edad <= 5 || campos.edad >= 25) {
-    mensajeError += "La edad debe estar entre 5 y 25 años y no puede estar vacía.\n";
-    valid = false;
-}
+    // Validar edad
+    if (isNaN(campos.edad) || campos.edad <= 5 || campos.edad >= 25) {
+        mensajeError += "La <span class='campo-errado'>Edad</span> debe estar entre 5 y 25 años y no puede estar vacía.\n";
+        valid = false;
+    }
 
-// Validar nacionalidad
-if (!campos.nacionalidad) {
-    mensajeError += "La nacionalidad no puede estar vacía.\n";
-    valid = false;
-}
+    // Validar nacionalidad
+    if (!campos.nacionalidad) {
+        mensajeError += "La <span class='campo-errado'>Nacionalidad</span> no puede estar vacía.\n";
+        valid = false;
+    }
 
-// Validar dorsal
-if (isNaN(campos.dorsal) || campos.dorsal <= 0 || campos.dorsal >= 99) {
-    mensajeError += "El dorsal debe estar entre 1 y 99 y no puede estar vacío.\n";
-    valid = false;
-}
+    // Validar dorsal
+    if (isNaN(campos.dorsal) || campos.dorsal <= 0 || campos.dorsal >= 99) {
+        mensajeError += "El <span class='campo-errado'>Dorsal</span> debe estar entre 1 y 99 y no puede estar vacío.\n";
+        valid = false;
+    }
 
-// Validar peso
-if (isNaN(campos.peso) || campos.peso < 18 || campos.peso > 99) {
-    mensajeError += "El peso debe estar entre 18 y 99 kg y no puede estar vacío.\n";
-    valid = false;
-}
+    // Validar peso
+    if (isNaN(campos.peso) || campos.peso < 18 || campos.peso > 99) {
+        mensajeError += "El <span class='campo-errado'>Peso</span> debe estar entre 18 y 99 kg y no puede estar vacío.\n";
+        valid = false;
+    }
 
-// Validar altura
-if (isNaN(campos.altura) || campos.altura < 1.00 || campos.altura > 1.75) {
-    mensajeError += "La altura debe estar entre 1.00 y 1.75 m y no puede estar vacía.\n";
-    valid = false;
-}
+    // Validar altura
+    if (isNaN(campos.altura) || campos.altura < 1.00 || campos.altura > 1.75) {
+        mensajeError += "La <span class='campo-errado'>Altura</span> debe estar entre 1.00 y 1.75 m y no puede estar vacía.\n";
+        valid = false;
+    }
 
-// Validar tarjetas
-if (isNaN(campos.tarjetaRoja) || campos.tarjetaRoja < 0 || campos.tarjetaRoja > 99) {
-    mensajeError += "Las tarjetas rojas deben estar entre 0 y 99 y no pueden estar vacías.\n";
-    valid = false;
-}
+    // Validar tarjetas
+    if (isNaN(campos.tarjetaRoja) || campos.tarjetaRoja < 0 || campos.tarjetaRoja > 99) {
+        mensajeError += "Las <span class='campo-errado'>Tarjetas Rojas</span> deben estar entre 0 y 99 y no pueden estar vacías.\n";
+        valid = false;
+    }
 
-if (isNaN(campos.tarjetaAmarilla) || campos.tarjetaAmarilla < 0 || campos.tarjetaAmarilla > 99) {
-    mensajeError += "Las tarjetas amarillas deben estar entre 0 y 99 y no pueden estar vacías.\n";
-    valid = false;
-}
+    if (isNaN(campos.tarjetaAmarilla) || campos.tarjetaAmarilla < 0 || campos.tarjetaAmarilla > 99) {
+        mensajeError += "Las <span class='campo-errado'>Tarjetas Amarillas</span> deben estar entre 0 y 99 y no pueden estar vacías.\n";
+        valid = false;
+    }
 
-if (isNaN(campos.titulosJugador) || campos.titulosJugador < 0 || campos.titulosJugador > 99) {
-    mensajeError += "Los títulos deben estar entre 0 y 99 y no pueden estar vacíos.\n";
-    valid = false;
-}
+    if (isNaN(campos.titulosJugador) || campos.titulosJugador < 0 || campos.titulosJugador > 99) {
+        mensajeError += "Los <span class='campo-errado'>Titulos</span> deben estar entre 0 y 99 y no pueden estar vacíos.\n";
+        valid = false;
+    }
 
-// Si alguna validación falla, mostrar el mensaje de    // Si alguna validación falla, mostrar el mensaje de error y evitar el registro
+    // Si alguna validación falla, mostrar el mensaje de    // Si alguna validación falla, mostrar el mensaje de error y evitar el registro
     if (!valid) {
-        alert(mensajeError); 
+        //alert(mensajeError); 
+        mostrarMensajeError(mensajeError);
         return; // Salir de la función sin registrar
     }
 
@@ -343,7 +343,8 @@ if (isNaN(campos.titulosJugador) || campos.titulosJugador < 0 || campos.titulosJ
         });
 
         if (peticion.ok) {
-            window.location.href = 'Mensaje_GuardadoConExito.html'; // Redirigir a la página del mensaje de éxito
+            //window.location.href = 'Mensaje_GuardadoConExito.html'; // Redirigir a la página del mensaje de éxito
+            mostrarMensajeExito();
         } else {
             alert("Error al registrar el jugador. Intente nuevamente.");
         }
@@ -353,3 +354,79 @@ if (isNaN(campos.titulosJugador) || campos.titulosJugador < 0 || campos.titulosJ
     }
 }
 
+//Crea y muestra el mensaje de éxito
+function mostrarMensajeExito() {
+    //crear el overlay
+    const overlay = document.createElement("div");
+    overlay.className = 'overlay';
+
+    //Crear el cuadro de mnsaje
+    const messageBox = document.createElement("div");
+    messageBox.className = 'message-box';
+
+    //Crear el título del mensaje
+    const messageTitle = document.createElement('h2');
+    messageTitle.textContent = 'Jugador registrado con éxito';
+
+    //Crear el botón de OK
+    const okButton = document.createElement('button');
+    okButton.id = 'okButton';
+    okButton.innerText = 'OK';
+    okButton.addEventListener('click', function() {
+        overlay.remove(); //Eliminar el overlay al hacer clic en OK 
+        window.location.href = '../Tabla Jugador/Tabla_Jugador.html'; // Redirigir a la tabla
+    });
+
+    //Agregar el título y el botón al cuadro de mensaje
+    messageBox.appendChild(messageTitle);
+    messageBox.appendChild(okButton);
+
+    //Agregar el cuadro de mensaje al overlay
+    overlay.appendChild(messageBox);
+
+    //Agregar el overlay al body del documento
+    document.body.appendChild(overlay);
+}
+
+//Crea y muestra el mensaje de error
+function mostrarMensajeError(mensaje) {
+    //crear el overlay
+    const overlay = document.createElement("div");
+    overlay.className = 'overlay';
+
+    //Crear el cuadro de mnsaje
+    const messageBox = document.createElement("div");
+    messageBox.className = 'message-boxError';
+
+    //Crear el título del mensaje
+    const messageTitle = document.createElement('h2');
+    messageTitle.textContent = 'Error al registrar jugador';
+
+    //Crear la lista de errores
+    const messageList = document.createElement('ul');
+    const errores = mensaje.split('\n').filter(error => error.trim() !== '');
+    errores.forEach(error => {
+        const listItem = document.createElement('li');
+        listItem.innerHTML = error;
+        messageList.appendChild(listItem);
+    });
+
+    //Crear el botón de OK
+    const okButton = document.createElement('button');
+    okButton.id = 'okButton';
+    okButton.innerText = 'OK';
+    okButton.addEventListener('click', function() {
+        overlay.remove(); //Eliminar el overlay al hacer clic en OK
+    });
+
+    //Agregar el título y el botón al cuadro de mensaje
+    messageBox.appendChild(messageTitle);
+    messageBox.appendChild(messageList);
+    messageBox.appendChild(okButton);
+
+    //Agregar el cuadro de mensaje al overlay
+    overlay.appendChild(messageBox);
+
+    //Agregar el overlay al body del documento
+    document.body.appendChild(overlay);
+}
