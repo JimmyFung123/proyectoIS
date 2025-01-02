@@ -338,32 +338,6 @@ button:disabled {
   }
 }
 
-/* Estilos para la tabla */
-table {
-  width: 100%; /* La tabla ocupa todo el ancho del contenedor */
-  border-collapse: collapse; /* Para que no haya espacio entre celdas */
-}
-
-th, td {
-  border: 1px solid #e0e0e0; /* Borde de las celdas */
-  padding: 12px; /* Espaciado interno */
-  text-align: left; /* Alineación del texto */
-}
-
-th {
-  background-color: #22ac50; /* Color de fondo para el encabezado */
-  color: white; /* Color del texto en el encabezado */
-  font-weight: bold; /* Negrita para el texto del encabezado */
-}
-  
-tbody tr:nth-child(even) {
-  background-color: #f2f2f2; /* Color de fondo alternativo para filas pares */
-}
-  
-tbody tr:hover {
-  background-color: #e0e0e0; /* Color de fondo al pasar el mouse sobre una fila */
-}
-  
 /* Estilos para el icono de acción */
 .material-icons {
   cursor: pointer; /* Cambiar el cursor al pasar sobre el icono */
