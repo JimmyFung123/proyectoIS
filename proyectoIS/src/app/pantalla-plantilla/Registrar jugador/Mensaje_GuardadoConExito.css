@@ -1,0 +1,42 @@
+/* Estilo para el overlay que cubre toda la pantalla */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5); /* Fondo semi-transparente */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000; /* Asegura que esté por encima de otros elementos */
+    backdrop-filter: blur(5px); /* Aplica un desenfoque al fondo */
+}
+
+/* Estilo para el cuadro de mensaje */
+.message-box {
+    background: #ffffff; /* Fondo blanco */
+    padding: 20px;
+    border-radius: 10px; /* Bordes redondeados */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /* Sombra para dar profundidad */
+    text-align: center;
+}
+
+/* Estilo para el botón */
+button {
+    padding: 10px 20px;
+    background-color: #22ac50; /* Color de fondo verde */
+    color: white; /* Color del texto */
+    border: none; /* Sin borde */
+    border-radius: 8px; /* Bordes redondeados */
+    font-size: 16px; /* Tamaño de la fuente */
+    font-weight: 600; /* Peso de la fuente */
+    cursor: pointer; /* Cambia el cursor al pasar sobre el botón */
+    transition: all 0.3s ease; /* Transición suave para efectos */
+}
+
+/* Efecto al pasar el mouse sobre el botón */
+button:hover {
+    background-color: #1e8c3a; /* Color más oscuro al pasar el mouse */
+    transform: translateY(-2px); /* Desplazamiento hacia arriba al pasar el mouse */
+}

@@ -343,8 +343,7 @@ if (isNaN(campos.titulosJugador) || campos.titulosJugador < 0 || campos.titulosJ
         });
 
         if (peticion.ok) {
-            alert("Jugador registrado con éxito.");
-            window.location.href = '../Tabla Jugador/Tabla_Jugador.html'; // Redirigir a la tabla
+            window.location.href = 'Mensaje_GuardadoConExito.html'; // Redirigir a la página del mensaje de éxito
         } else {
             alert("Error al registrar el jugador. Intente nuevamente.");
         }

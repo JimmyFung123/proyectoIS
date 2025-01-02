@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="Mensaje_GuardadoConExito.css">
+    <title>Jugador Registrado</title>
+</head>
+<body>
+    <div class="overlay">
+        <div class="message-box">
+            <h2>Jugador registrado con éxito</h2>
+            <button id="okButton">OK</button>
+        </div>
+    </div>
+    <script>
+        document.getElementById('okButton').addEventListener('click', function() {
+            window.location.href = '../Tabla Jugador/Tabla_Jugador.html'; // Redirigir a la tabla
+        });
+    </script>
+</body>
+</html>
