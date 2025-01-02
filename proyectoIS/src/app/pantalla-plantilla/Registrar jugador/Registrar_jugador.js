@@ -4,11 +4,14 @@ boton.addEventListener("click", async evento => {
     evento.preventDefault(); // Evitar el envío del formulario
     const cedula = parseInt(document.getElementById("cedula").value);
     
-    // Verificar si la cédula ya está registrada
-    const existe = await verificarCedula(cedula);
-    if (existe) {
-        alert("La cédula ya está registrada. Por favor, ingrese una cédula diferente.");
-        return; // Detener el registro si la cédula ya existe
+    if(cedula >= 0){
+        // Verificar si la cédula ya está registrada
+        const existe = await verificarCedula(cedula);
+        if (existe) {
+            const string = "La cédula ya está registrada. Por favor, ingrese una cédula diferente.";
+            mostrarMensajeError(string);
+            return; // Detener el registro si la cédula ya existe
+        }
     }
 
     registrarJugador();  
