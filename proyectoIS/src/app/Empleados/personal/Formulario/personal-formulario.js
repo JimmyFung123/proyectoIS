@@ -49,9 +49,11 @@ let verificarTelefono = async (telefono,num)=>{
         let respuesta;
         if(num===1){
             respuesta = await fetch(`http://localhost:8085/api/personal/exist3/${telefono}`);
-        }else if(num===2){
+        }
+        else if(num===2){
             respuesta = await fetch(`http://localhost:8085/api/administrador/exist3/${telefono}`);
-        }else{
+        }
+        else{
             respuesta = await fetch(`http://localhost:8085/api/entrenador/exist3/${telefono}`);
         }
 
@@ -68,62 +70,62 @@ let verificarTelefono = async (telefono,num)=>{
 
 boton.addEventListener("click", async evento=>{
     evento.preventDefault();
+    let string = "";
 
     if(!isNaN(parseInt(document.getElementById("cedula").value))){
-        const cedula = parseInt(document.getElementById("cedula").value);
-        
+        const cedula = parseInt(document.getElementById("cedula").value);        
+
         if(await verificarCedula(cedula,1)){
-            alert("Existe un empleado común registrado con esa misma cedula");
+            string = "Existe un empleado común registrado con esa <span class='campo-errado'>misma Cédula</span>.";
+            mostrarMensajeError(string);
             return;
         }else if(await verificarCedula(cedula,2)){
-            alert("Existe un administrador registrado con esa misma cedula");
+            string = "Existe un administrador registrado con esa <span class='campo-errado'>misma Cédula</span>.";
+            mostrarMensajeError(string);
             return;
         }else if(await verificarCedula(cedula,3)){
-            alert("Existe un entrenador registrado con esa misma cedula");
+            string = "Existe un entrenador registrado con esa <span class='campo-errado'>misma Cédula</span>.";
+            mostrarMensajeError(string);
             return;
         }
 
-    }else {
-        alert("No hay ningún dato en el campo cédula");
-        return;
     }
 
     if(document.getElementById("email").value !== ""){
         const correo = document.getElementById("email").value;
         
         if(await verificarCorreo(correo,1)){
-            alert("Existe un empleado común registrado con ese mismo email");
+            string = "Existe un empleado común registrado con ese <span class='campo-errado'>mismo Correo</span>.";
+            mostrarMensajeError(string);
             return;
         }else if(await verificarCorreo(correo,2)){
-            alert("Existe un administrador registrado con ese mismo email");
+            string = "Existe un administrador registrado con ese <span class='campo-errado'>mismo Correo</span>.";
+            mostrarMensajeError(string);
             return;
         } else if(await verificarCorreo(correo,3)){
-            alert("Existe un entrenador registrado con ese mismo email");
+            string = "Existe un entrenador registrado con ese <span class='campo-errado'>mismo Correo</span>.";
+            mostrarMensajeError(string);
             return;
         }
-
-    } else {
-        alert("No hay ningún dato en el campo correo");
-        return;
-    }
+    } 
 
     if(document.getElementById("telefono").value !== ""){
         const telefono = document.getElementById("num").value + "-" + document.getElementById("telefono").value;
         
         if(await verificarTelefono(telefono,1)){
-            alert("Existe un empleado común registrado con ese mismo teléfono");
+            string = "Existe un empleado común registrado con ese <span class='campo-errado'>mismo Número Telefónico</span>.";
+            mostrarMensajeError(string);
             return;
         }else if(await verificarTelefono(telefono,2)){
-            alert("Existe un administrador registrado con ese mismo teléfono");
+           string = "Existe un administrador registrado con ese <span class='campo-errado'>mismo Número Telefónico</span>.";
+            mostrarMensajeError(string);
             return;
         }else if(await verificarTelefono(telefono,3)){
-            alert("Existe un entrenador registrado con ese mismo teléfono");
+            string = "Existe un entrenador registrado con ese <span class='campo-errado'>mismo Número Telefónico</span>.";
+            mostrarMensajeError(string);
             return;
         }
 
-    }else{
-        alert("No hay ningún dato en el campo teléfono");
-        return;
     }
 
     registrarPersonal();
@@ -389,48 +391,48 @@ let registrarPersonal = async()=>{
         let valid = true;
 
         if(!campos.nombre || campos.nombre.length < 2 || campos.nombre.length > 30){
-            mensajeError += "El nombre no puede estar vacío y solo se permiten de 2 a 30 caracteres.\n";
+            mensajeError += "El <span class='campo-errado'>Nombre</span> no puede estar vacío y solo se permiten de 2 a 30 caracteres.\n";
             valid = false;
         }
 
         if(isNaN(campos.cedula) || campos.cedula <= 10000000 || campos.cedula >= 40000000){
-            mensajeError += "La cédula debe ser un número entre 10,000,000 y 40,000,000 y no puede estar vacío.\n";;
+            mensajeError += "La <span class='campo-errado'>Cédula</span> debe ser un número entre 10,000,000 y 40,000,000 y no puede estar vacío.\n";;
             valid = false;
         }
         
         if(isNaN(campos.edad) || campos.edad < 20 || campos.edad > 80){
-            mensajeError += "La edad debe de ser un número entre 20 y 80, y no puede estar vacía.\n";
+            mensajeError += "La <span class='campo-errado'>Edad</span> debe de ser un número entre 20 y 80, y no puede estar vacía.\n";
             valid = false;
         }
 
         if(!campos.nacionalidad || campos.nacionalidad.length < 3 || campos.nacionalidad.length > 25){
-            mensajeError += "La nacionalidad no puede estar vacía y solo se permiten de 3 a 25 caracteres.\n";
+            mensajeError += "La <span class='campo-errado'>Nacionalidad</span> no puede estar vacía y solo se permiten de 3 a 25 caracteres.\n";
             valid = false;
         }
 
         if(!campos.correo){
-            mensajeError += "El correo no puede estar vacío.\n";
+            mensajeError += "El <span class='campo-errado'>Correo</span> no puede estar vacío.\n";
             valid = false;
         }
 
         if(!campos.telefono || campos.telefono.length < 12 || campos.telefono.length > 12){
-            mensajeError += "El teléfono no puede estar vacío y debe tener 7 dígitos.\n";
+            mensajeError += "El <span class='campo-errado'>Telefono</span> no puede estar vacío y debe tener 7 dígitos.\n";
             valid = false;
         }
 
         if(isNaN(campos.sueldo) || campos.sueldo < 3.60 || campos.sueldo > 3000.00){
-            mensajeError += "El sueldo debe ser un número entre $3.60 y $3000.00, y no puede estar vacío.\n";
+            mensajeError += "El <span class='campo-errado'>Sueldo</span> debe ser un número entre $3.60 y $3000.00, y no puede estar vacío.\n";
             valid = false;
         }
 
         if(isNaN(campos.experiencia) || campos.experiencia < 0 || campos.experiencia > 60){
-            mensajeError += "La experiencia debe ser un número entre 0 y 60, y no puede estar vacía.\n";
+            mensajeError += "La <span class='campo-errado'>Experiencia</span> debe ser un número entre 0 y 60, y no puede estar vacía.\n";
             valid = false;
         
         }
 
         if(!valid){
-            alert(mensajeError);
+            mostrarMensajeError(mensajeError);
             return; //Salir de la función sin registrar
         }else{
             // Aquí se registrará el personal
@@ -444,8 +446,7 @@ let registrarPersonal = async()=>{
             });
 
             if (peticion.ok) {
-                alert("Empleado común registrado exitosamente");
-                window.location.href = "/proyectoIS/src/app/Empleados/personal/Tabla-Consultar-Editar/personal-tabla.html";
+                mostrarMensajeExito();
             }else{
                 throw new Error('Error en la respuesta de la API');
             }
@@ -453,10 +454,84 @@ let registrarPersonal = async()=>{
 
     } catch (error) {
         console.error("Error al registrar al empleado común:", error);
+        mostrarMensajeError("Ocurrió un error. Intentelo más tarde.");
     }
   
 };
 
-function volver(){
-    window.history.back(); //Regresa a la página anterior
+//Crea y muestra el mensaje de éxito
+function mostrarMensajeExito() {
+    //crear el overlay
+    const overlay = document.createElement("div");
+    overlay.className = 'overlay';
+
+    //Crear el cuadro de mnsaje
+    const messageBox = document.createElement("div");
+    messageBox.className = 'message-box';
+
+    //Crear el título del mensaje
+    const messageTitle = document.createElement('h2');
+    messageTitle.textContent = 'Empleado común registrado con éxito';
+
+    //Crear el botón de OK
+    const okButton = document.createElement('button');
+    okButton.id = 'okButton';
+    okButton.innerText = 'OK';
+    okButton.addEventListener('click', function() {
+        overlay.remove(); //Eliminar el overlay al hacer clic en OK 
+        window.location.href = '../Tabla-Consultar-Editar/personal-tabla.html'; // Redirigir a la tabla
+    });
+
+    //Agregar el título y el botón al cuadro de mensaje
+    messageBox.appendChild(messageTitle);
+    messageBox.appendChild(okButton);
+
+    //Agregar el cuadro de mensaje al overlay
+    overlay.appendChild(messageBox);
+
+    //Agregar el overlay al body del documento
+    document.body.appendChild(overlay);
+}
+
+//Crea y muestra el mensaje de error
+function mostrarMensajeError(mensaje) {
+    //crear el overlay
+    const overlay = document.createElement("div");
+    overlay.className = 'overlay';
+
+    //Crear el cuadro de mnsaje
+    const messageBox = document.createElement("div");
+    messageBox.className = 'message-boxError';
+
+    //Crear el título del mensaje
+    const messageTitle = document.createElement('h2');
+    messageTitle.textContent = 'Error al registrar el administrador';
+
+    //Crear la lista de errores
+    const messageList = document.createElement('ul');
+    const errores = mensaje.split('\n').filter(error => error.trim() !== '');
+    errores.forEach(error => {
+        const listItem = document.createElement('li');
+        listItem.innerHTML = error;
+        messageList.appendChild(listItem);
+    });
+
+    //Crear el botón de OK
+    const okButton = document.createElement('button');
+    okButton.id = 'okButton';
+    okButton.innerText = 'OK';
+    okButton.addEventListener('click', function() {
+        overlay.remove(); //Eliminar el overlay al hacer clic en OK
+    });
+
+    //Agregar el título y el botón al cuadro de mensaje
+    messageBox.appendChild(messageTitle);
+    messageBox.appendChild(messageList);
+    messageBox.appendChild(okButton);
+
+    //Agregar el cuadro de mensaje al overlay
+    overlay.appendChild(messageBox);
+
+    //Agregar el overlay al body del documento
+    document.body.appendChild(overlay);
 }

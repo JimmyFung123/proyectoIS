@@ -55,9 +55,9 @@ let editarEntrenador= (id) =>{
 
 let eliminarEntrenador = async(id) =>{
     //Confirmar la acción de eliminar
-    if(confirm("Pregunta de seguridad: ¿Estas seguro de eliminar el Entrenador?")){
+    if(await mostrarMensajeConfirmacion()){
         try {
-            const peticion = await fetch(`http://localhost:8085/api/Entrenador/delete/${id}`, {
+            const peticion = await fetch(`http://localhost:8085/api/entrenador/delete/${id}`, {
                 method: 'DELETE',
                 headers: {
                     'Accept': 'application/json',
@@ -68,16 +68,141 @@ let eliminarEntrenador = async(id) =>{
             if(!peticion.ok){
                 throw new Error('Error en la eliminación')
             }else{
-                alert("Entrenador eliminado exitosamente");
+                mostrarMensajeExito();
                 listarEntrenador();
             }
         } catch (error) {
             console.error("Error en el servidor: ",error);
-            alert("Error al eliminar el Entrenador");
+            mostrarMensajeError("Error al eliminar el Entrenador");
         }
     }
 }
 
 function volver(){
     window.location.href = "/proyectoIS/src/app/Empleados/menu/menu.html";
+}
+
+//Crea y muestra el mensaje de confirmación
+function mostrarMensajeExito() {
+    //crear el overlay
+    const overlay = document.createElement("div");
+    overlay.className = 'overlay';
+
+    //Crear el cuadro de mnsaje
+    const messageBox = document.createElement("div");
+    messageBox.className = 'message-box';
+
+    //Crear el título del mensaje
+    const messageTitle = document.createElement('h2');
+    messageTitle.textContent = 'Entrenador eliminado exitosamente';
+
+    //Crear el botón de OK
+    const okButton = document.createElement('button');
+    okButton.id = 'okButton';
+    okButton.innerText = 'OK';
+    okButton.addEventListener('click', function() {
+        overlay.remove(); //Eliminar el overlay al hacer clic en OK 
+    });
+
+    //Agregar el título y el botón al cuadro de mensaje
+    messageBox.appendChild(messageTitle);
+    messageBox.appendChild(okButton);
+
+    //Agregar el cuadro de mensaje al overlay
+    overlay.appendChild(messageBox);
+
+    //Agregar el overlay al body del documento
+    document.body.appendChild(overlay);
+}
+
+//Crea y muestra el mensaje de error
+function mostrarMensajeError(mensaje) {
+    //crear el overlay
+    const overlay = document.createElement("div");
+    overlay.className = 'overlay';
+
+    //Crear el cuadro de mnsaje
+    const messageBox = document.createElement("div");
+    messageBox.className = 'message-boxError';
+
+    //Crear el título del mensaje
+    const messageTitle = document.createElement('h2');
+    messageTitle.textContent = 'Error al eliminar el entrenador';
+
+    //Crear la lista de errores
+    const messageList = document.createElement('ul');
+    const errores = mensaje.split('\n').filter(error => error.trim() !== '');
+    errores.forEach(error => {
+        const listItem = document.createElement('li');
+        listItem.innerHTML = error;
+        messageList.appendChild(listItem);
+    });
+
+    //Crear el botón de OK
+    const okButton = document.createElement('button');
+    okButton.id = 'okButton';
+    okButton.innerText = 'OK';
+    okButton.addEventListener('click', function() {
+        overlay.remove(); //Eliminar el overlay al hacer clic en OK
+    });
+
+    //Agregar el título y el botón al cuadro de mensaje
+    messageBox.appendChild(messageTitle);
+    messageBox.appendChild(messageList);
+    messageBox.appendChild(okButton);
+
+    //Agregar el cuadro de mensaje al overlay
+    overlay.appendChild(messageBox);
+
+    //Agregar el overlay al body del documento
+    document.body.appendChild(overlay);
+}
+
+//Crea y muesta mensaje de confirmación de eliminación
+function mostrarMensajeConfirmacion() {
+    return new Promise((resolve) => {
+        //crear el overlay
+        const overlay = document.createElement("div");
+        overlay.className = 'overlay';
+
+        //Crear el cuadro de mnsaje
+        const messageBox = document.createElement("div");
+        messageBox.className = 'message-boxConfirmacion';
+
+        //Crear el título del mensaje
+        const messageTitle = document.createElement('h2');
+        messageTitle.textContent = '¿Estás seguro de borrar este entrenador?';
+
+        //Crear los botones de Sí y No
+        const yesButton = document.createElement("button");
+        yesButton.setAttribute("id", "btn-1");
+        yesButton.innerText = "Sí";
+
+        const noButton = document.createElement("button");
+        noButton.setAttribute("id", "btn-2");
+        noButton.innerText = "No";
+
+        //Agregar el título y los botones al cuadro de mensaje
+        messageBox.appendChild(messageTitle);
+        messageBox.appendChild(yesButton);
+        messageBox.appendChild(noButton);
+
+        //Agregar el cuadro de mensaje al overlay
+        overlay.appendChild(messageBox);
+
+        //Agregar el overlay al body del documento
+        document.body.appendChild(overlay);
+
+        //Agregar el evento click al botón de Sí
+        yesButton.addEventListener('click', () => {
+            overlay.remove(); //Eliminar el overlay al hacer clic en Sí
+            resolve(true); //Resolver la promesa con true
+        });
+
+        //Agregar el evento click al botón de No
+        noButton.addEventListener('click', () => {
+            overlay.remove(); //Eliminar el overlay al hacer clic en No
+            resolve(false); //Resolver la promesa con false
+        });
+    });
 }

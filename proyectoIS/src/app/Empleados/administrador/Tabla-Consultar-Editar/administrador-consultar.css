@@ -85,11 +85,9 @@ html, body {
 
 .sidebar-form {
     display: flex;
-    font-family:"Cabin", sans-serif;
+    width: 100vw;
+    height: 200vh;
     overflow: hidden;
-    width: 200%;
-    flex-direction: row;
-    height: 200%;
 }
   
 .sidebar {
@@ -101,7 +99,6 @@ html, body {
     background: linear-gradient(145deg, #22ac50, #000000);
     color: #ffffff;
     transition: all 0.3s ease;
-    position: relative;
     box-shadow: 2px 0 10px rgba(0,0,0,0.1);
 }
   
@@ -186,28 +183,11 @@ main {
     padding: 30px;
 }
 
-@font-face {
-    font-family:cabin;
-    src: url("/front-proyecto/public/Cabin-VariableFont_wdth,wght.ttf");
-}
-
-.sidebar-form{
-    font-family: cabin;
-}
-
-.cabin-fuente {
-    font-family: "Cabin", sans-serif;
-    font-optical-sizing: auto;
-    font-weight: 400;
-    font-style: normal;
-    font-variation-settings: "wdth" 100;
-}
-
 #togglePassword{
     color: #22ac50;
     cursor: pointer;
-  }
+}
   
-  #togglePassword:hover{
+#togglePassword:hover{
     color: #1a7f2a;
-  }
+}

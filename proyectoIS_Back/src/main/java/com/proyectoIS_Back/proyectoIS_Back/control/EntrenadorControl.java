@@ -30,43 +30,51 @@ public class EntrenadorControl {
         this.entrenadorServicio = entrenadorServicio;
     }
 
+    //Obtener todos los entrenadores
     @GetMapping()
     public List<Entrenador> obtenerEntrenador() {
         return entrenadorServicio.getEntrenador();
     }
 
+    //Obtener entrenador por ID
     @GetMapping("/{id}")
     public Optional<Entrenador> getEntrenadorById(@PathVariable long id) {
         return entrenadorServicio.getEntrenadorByID(id);
     }
 
+    //Guardar un nuevo entrenador
     @PostMapping("/save")
     public Entrenador guardarEntrenador(@RequestBody Entrenador entrenador) {
         return entrenadorServicio.guardarEntrenador(entrenador);
     }
 
+    //Modificar un entrenador
     @PutMapping("/update/{id}")
     public ResponseEntity<Entrenador> modificarEntrenador(@RequestBody Entrenador entrenador, @PathVariable Long id) {
         return entrenadorServicio.modificarEntrenador(entrenador, id);
     }
 
+    //Eliminar un entrenador
     @DeleteMapping("/delete/{id}")
-    public void eliminarEntrenador(@RequestBody Long id) {
+    public void eliminarEntrenador(@PathVariable Long id) {
         entrenadorServicio.eliminarEntrenador(id);
     }
 
+    //Verificar si existe la cédula
     @GetMapping("/exist/{cedula}")
     public ResponseEntity<Boolean> verificarCedula(@PathVariable Long cedula) {
         boolean existe = entrenadorServicio.existeEntrenadorCedula(cedula);
         return ResponseEntity.ok(existe);
     }
 
+    //Verificar si existe el correo
     @GetMapping("/exist2/{correo}")
     public ResponseEntity<Boolean> verificarCorreo(@PathVariable String correo) {
         boolean existe = entrenadorServicio.existeEntrenadorCorreo(correo);
         return ResponseEntity.ok(existe);
     }
 
+    //Verificar si existe el teléfono
     @GetMapping("/exist3/{telefono}")
     public ResponseEntity<Boolean> verificarTelefono(@PathVariable String telefono) {
         boolean existe = entrenadorServicio.existeEntrenadorTelefono(telefono);
