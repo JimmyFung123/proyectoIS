@@ -169,6 +169,7 @@ table {
   width: 100%; /* La tabla ocupa todo el ancho del contenedor */
   border-collapse: collapse; /* Para que no haya espacio entre celdas */
   border-radius: 15px;
+  overflow: hidden;
 }
   
 th, td {
