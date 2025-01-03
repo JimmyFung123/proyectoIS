@@ -60,18 +60,39 @@ let boton = document.getElementById("boton");
 
 boton.addEventListener("click", async evento=>{
     evento.preventDefault();
-    const nombre = document.getElementById("nombre").value;
-    if(nombre === ""){
-        alert("El nombre del implemento no puede estar vacío.");
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get('id');
+
+    if(!id){
+        alert('No se proporcionó el ID del implemento');
         return;
-    }else{
-        const existe = await verificarNombreConIsNombre(nombre);
-        if(existe){
-            alert("El nombre del implemento ya existe. Por favor, ingrese un nombre diferente.");
+    }
+
+    try{
+        const peticion = await fetch(`http://localhost:8085/api/implementos/${id}`);
+
+        if(!peticion.ok){
+            throw new Error('Error al cargar el implemento');
+        }
+
+        const implemento = await peticion.json();
+        let nombre = document.getElementById("nombre").value;
+        if(nombre === ""){
+            alert("El nombre del implemento no puede estar vacío.");
             return;
         }else{
-            guardarModificacion();
+            const existe = await verificarNombreConIsNombre(nombre);
+            if(existe && nombre !==implemento.nombre){
+                alert("El nombre del implemento ya existe. Por favor, ingrese un nombre diferente.");
+                return;
+            }else if(nombre === implemento.nombre || !existe){
+                guardarModificacion();
+            }
         }
+    }
+    catch(error){
+        console.error("Error al cargar los datos del implemento:", error);
+        alert("Ocurrio un error al intentar cargar los datos del implemento.");
     }
 });
 
@@ -223,6 +244,7 @@ async function guardarModificacion(){
             if(peticion.ok){
                 alert("Implemento modificado correctamente");
                 window.location.href = "../Tabla-Consultar/implemento-tabla.html";
+                //mostrarMensajeExito();
             }else{
                 alert("Error al modificar el implemento");
                 console.error("Error:", await peticion.text());
@@ -240,7 +262,80 @@ async function guardarModificacion(){
 
 /*document.addEventListener("DOMContentLoaded",cargarDatosImplementos);*/
 
+function mostrarMensajeExito() {
+    //crear el overlay
+    const overlay = document.createElement("div");
+    overlay.className = 'overlay';
 
+    //Crear el cuadro de mnsaje
+    const messageBox = document.createElement("div");
+    messageBox.className = 'message-box';
+
+    //Crear el título del mensaje
+    const messageTitle = document.createElement('h2');
+    messageTitle.textContent = 'Implemento modificado con éxito';
+
+    //Crear el botón de OK
+    const okButton = document.createElement('button');
+    okButton.id = 'okButton';
+    okButton.innerText = 'OK';
+    okButton.addEventListener('click', function() {
+        overlay.remove(); //Eliminar el overlay al hacer clic en OK 
+        window.location.href = "../Tabla-Consultar/implemento-tabla.html"; // Redirigir a la tabla
+    });
+
+    //Agregar el título y el botón al cuadro de mensaje
+    messageBox.appendChild(messageTitle);
+    messageBox.appendChild(okButton);
+
+    //Agregar el cuadro de mensaje al overlay
+    overlay.appendChild(messageBox);
+
+    //Agregar el overlay al body del documento
+    document.body.appendChild(overlay);
+}
+
+function mostrarMensajeError(mensaje) {
+    //crear el overlay
+    const overlay = document.createElement("div");
+    overlay.className = 'overlay';
+
+    //Crear el cuadro de mnsaje
+    const messageBox = document.createElement("div");
+    messageBox.className = 'message-boxError';
+
+    //Crear el título del mensaje
+    const messageTitle = document.createElement('h2');
+    messageTitle.textContent = 'Error al modificar el implemento';
+
+    //Crear la lista de errores
+    const messageList = document.createElement('ul');
+    const errores = mensaje.split('\n').filter(error => error.trim() !== '');
+    errores.forEach(error => {
+        const listItem = document.createElement('li');
+        listItem.innerHTML = error;
+        messageList.appendChild(listItem);
+    });
+
+    //Crear el botón de OK
+    const okButton = document.createElement('button');
+    okButton.id = 'okButton';
+    okButton.innerText = 'OK';
+    okButton.addEventListener('click', function() {
+        overlay.remove(); //Eliminar el overlay al hacer clic en OK
+    });
+
+    //Agregar el título y el botón al cuadro de mensaje
+    messageBox.appendChild(messageTitle);
+    messageBox.appendChild(messageList);
+    messageBox.appendChild(okButton);
+
+    //Agregar el cuadro de mensaje al overlay
+    overlay.appendChild(messageBox);
+
+    //Agregar el overlay al body del documento
+    document.body.appendChild(overlay);
+}
 
 function volver() {
     window.history.back(); // Regresar a la página anterior
