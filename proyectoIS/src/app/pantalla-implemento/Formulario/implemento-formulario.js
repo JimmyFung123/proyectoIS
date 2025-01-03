@@ -3,12 +3,17 @@ let boton = document.getElementById("boton");
 boton.addEventListener("click", async evento=>{
     evento.preventDefault();
     const nombre = document.getElementById("nombre").value;
-    const existe = await verificarNombreConIsNombre(nombre);
-    if(existe){
-        alert("El nombre del implemento ya existe. Por favor, ingrese un nombre diferente.");
+    if(nombre === ""){
+        alert("El nombre del implemento no puede estar vacío.");
         return;
     }else{
-        registrarImplemento();
+        const existe = await verificarNombreConIsNombre(nombre);
+        if(existe){
+            alert("El nombre del implemento ya existe. Por favor, ingrese un nombre diferente.");
+            return;
+        }else{
+            registrarImplemento();
+        }
     }
 });
 

@@ -58,9 +58,27 @@ document.addEventListener("DOMContentLoaded", () => {
 
 let boton = document.getElementById("boton");
 
-boton.addEventListener("click", evento=>{
-    guardarModificacion();
+boton.addEventListener("click", async evento=>{
+    evento.preventDefault();
+    const nombre = document.getElementById("nombre").value;
+    if(nombre === ""){
+        alert("El nombre del implemento no puede estar vacío.");
+        return;
+    }else{
+        const existe = await verificarNombreConIsNombre(nombre);
+        if(existe){
+            alert("El nombre del implemento ya existe. Por favor, ingrese un nombre diferente.");
+            return;
+        }else{
+            guardarModificacion();
+        }
+    }
 });
+
+let verificarNombreConIsNombre = async (nombre)=>{
+    const respuesta = await fetch(`http://localhost:8085/api/implementos/existe/${nombre}`);
+    return await respuesta.json();
+};
 
 let verificarNombre = document.getElementById("nombre");
 
@@ -140,15 +158,58 @@ async function guardarModificacion(){
     const id = params.get('id');
     const confirmacion = confirm("¿Estas seguro de modificar este implemento");
     if(confirmacion){
-        const implemento = {
+
+        let campos = {};
+
+        campos.id = id;
+        campos.nombre = document.getElementById("nombre").value;
+        campos.tipo = document.getElementById("tipo").value;
+        campos.material = document.getElementById("material").value;
+        campos.marca = document.getElementById("marca").value;
+        campos.cantidad = document.getElementById("cantidad").value;
+
+        /*const implemento = {
             id: id,
             nombre: document.getElementById("nombre").value,
             tipo: document.getElementById("tipo").value,
             material: document.getElementById("material").value,
             marca: document.getElementById("marca").value,
             cantidad: parseInt(document.getElementById("cantidad").value)
-        };
+        };*/
 
+        let mensajeError = "";
+        let valid = true;
+        
+        if(!campos.nombre){
+            mensajeError += "Debe ingresar el nombre del implemento. ";
+            valid = false;
+        }
+        
+        if(!campos.tipo){
+            mensajeError += "Debe ingresar el tipo del implemento. ";
+            valid = false;
+        }
+        
+        if(!campos.material){
+            mensajeError += "Debe ingresar el material del implemento. ";
+            valid = false;
+        }
+        
+        if(!campos.marca){
+            mensajeError += "Debe ingresar la marca del implemento. ";
+            valid = false;
+        }
+        
+        if(isNaN(campos.cantidad) || campos.cantidad<0 || campos.cantidad > 40){
+            mensajeError += "Debe ingresar una cantidad válida entre 0 y 40. ";
+            valid = false;
+        }
+        
+        if(!valid){
+            alert(mensajeError);
+            return;
+        }
+        
         try{
             const peticion = await fetch(`http://localhost:8085/api/implementos/update`,{
                 method: 'PUT',
@@ -156,7 +217,7 @@ async function guardarModificacion(){
                     'Accept': 'application/json',
                     'Content-Type': 'application/json'
                 },
-                body: JSON.stringify(implemento)
+                body: JSON.stringify(campos)
             })
     
             if(peticion.ok){
