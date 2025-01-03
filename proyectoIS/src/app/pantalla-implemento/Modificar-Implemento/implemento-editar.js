@@ -242,9 +242,9 @@ async function guardarModificacion(){
             })
     
             if(peticion.ok){
-                alert("Implemento modificado correctamente");
-                window.location.href = "../Tabla-Consultar/implemento-tabla.html";
-                //mostrarMensajeExito();
+                /*alert("Implemento modificado correctamente");
+                window.location.href = "../Tabla-Consultar/implemento-tabla.html";*/
+                mostrarMensajeExito();
             }else{
                 alert("Error al modificar el implemento");
                 console.error("Error:", await peticion.text());

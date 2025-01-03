@@ -57,7 +57,8 @@ let editarImplemento = (id) => {
 }
 
 let borrarImplemento = async (id) => {
-    const confirmacion = confirm("¿Estas seguro de borrar este implemento?");
+    //const confirmacion = confirm("¿Estas seguro de borrar este implemento?");
+    let confirmacion = await mensajeConfimacionBorrado();
     if (confirmacion){
         try{
             const peticion = await fetch('http://localhost:8085/api/implementos/eliminar/'+id,
@@ -77,6 +78,46 @@ let borrarImplemento = async (id) => {
     listarImplementos();
 }
 
+function mensajeConfimacionBorrado() {
+    return new Promise((resolve) => {
+        // Crear el overlay
+        const overlay = document.createElement("div");
+        overlay.className = 'overlay';
+
+        // Crear el cuadro de mensaje
+        const messageBox = document.createElement("div");
+        messageBox.className = 'message-box';
+
+        // Crear el título del mensaje
+        const messageTitle = document.createElement('h2');
+        messageTitle.textContent = '¿Estás seguro de borrar este implemento?';
+
+        const yesButton = document.createElement("button");
+        yesButton.setAttribute("id", "btn-1");
+        yesButton.innerText = "Sí";
+
+        const noButton = document.createElement("button");
+        noButton.setAttribute("id", "btn-2");
+        noButton.innerText = "No";
+
+        messageBox.appendChild(messageTitle);
+        messageBox.appendChild(yesButton);
+        messageBox.appendChild(noButton);
+
+        overlay.appendChild(messageBox);
+        document.body.appendChild(overlay);
+
+        yesButton.addEventListener('click', () => {
+            overlay.remove();
+            resolve(true); // Resolvemos la promesa con true
+        });
+
+        noButton.addEventListener('click', () => {
+            overlay.remove();
+            resolve(false); // Resolvemos la promesa con false
+        });
+    });
+}
 let consultarImplementos = (id) => {
     // Abrir una nueva ventana con el archivo consultarJugador.html y pasar el ID del jugador en la URL
     window.location.href = `implemento-consultar.html?id=${id}`;
