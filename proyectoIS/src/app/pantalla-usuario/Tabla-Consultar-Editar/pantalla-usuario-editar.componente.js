@@ -203,18 +203,18 @@ async function guardarCambiosAdministrador(id){
 
         if(!campos.username || campos.username.length < 5 || campos.username.length > 15){
             valid = false;
-            mensajeError += "El campo usuario no puede estar vacío y debe tener entre 8 y 20 caracteres.\n";
+            mensaje += "El campo <span class='campo-errado'>Usuario</span> no puede estar vacío y debe tener entre 5 y 15 caracteres.\n";
         }else if(!username){
             if(await verificarUsername(campos.username)){
                 valid = false;
-                mensajeError += "El nombre de usuario ya existe\n";
+                mensajeError += "El ese nombre de <span class='campo-errado'>Usuario</span> ya existe\n";
             }
         }
 
         if(!password){
             if(!campos.password ||campos.password.length < 8 || campos.password.length > 20){
                 valid = false;
-                mensajeError += "El campo contraseña no puede estar vacío y debe tener entre 8 y 20 caracteres.\n";
+                mensaje += "El campo <span class='campo-errado'>Contraseña</span> no puede estar vacío y debe tener entre 8 y 20 caracteres.\n";
             }
         }
 
@@ -227,7 +227,7 @@ async function guardarCambiosAdministrador(id){
         }
 
         if(!valid){
-            alert(mensajeError);
+            mostrarMensajeError(mensajeError);
             return;
         }else{
             //Se actualiza los campos usuario y contraseña
@@ -240,16 +240,16 @@ async function guardarCambiosAdministrador(id){
             });
 
             if(respuesta.ok){
-                alert("Los cambios se guardaron correctamente");
-                window.location.href = "/proyectoIS/src/app/pantalla-usuario/Tabla-Consultar-Editar/pantalla-usuario-tabla.component.html";
+                mostrarMensajeExito();
+                //window.location.href = "/proyectoIS/src/app/pantalla-usuario/Tabla-Consultar-Editar/pantalla-usuario-tabla.component.html";
             }else{
-                alert('Ha ocurrido un error al modificar los datos del usuario.');
+                mostrarMensajeError('Ha ocurrido un error al modificar los datos del usuario.');
             }
         }
 
     } catch (error) {
         console.error("Error en la petición:", error);
-        alert("Ocurrió un error. Intentelo más tarde.");
+        mostrarMensajeError("Ocurrió un error. Intentelo más tarde.");
     }
 }
 
@@ -296,18 +296,18 @@ async function guardarCambiosEntrenador(id){
 
         if(!campos.username || campos.username.length < 5 || campos.username.length > 15){
             valid = false;
-            mensajeError += "El campo usuario no puede estar vacío y debe tener entre 8 y 20 caracteres.\n";
+            mensaje += "El campo <span class='campo-errado'>Usuario</span> no puede estar vacío y debe tener entre 5 y 15 caracteres.\n";
         }else if(!username){
             if(await verificarUsername(campos.username)){
                 valid = false;
-                mensajeError += "El nombre de usuario ya existe\n";
+                mensajeError += "El ese nombre de <span class='campo-errado'>Usuario</span> ya existe\n";
             }
         }
 
         if(!password){
             if(!campos.password ||campos.password.length < 8 || campos.password.length > 20){
                 valid = false;
-                mensajeError += "El campo contraseña no puede estar vacío y debe tener entre 8 y 20 caracteres.\n";
+                mensaje += "El campo <span class='campo-errado'>Contraseña</span> no puede estar vacío y debe tener entre 8 y 20 caracteres.\n";
             }
         }
 
@@ -320,7 +320,7 @@ async function guardarCambiosEntrenador(id){
         }
 
         if(!valid){
-            alert(mensajeError);
+            mostrarMensajeError(mensajeError);
             return;
         }else{
             //Se actualiza los campos usuario y contraseña
@@ -333,15 +333,92 @@ async function guardarCambiosEntrenador(id){
             });
 
             if(respuesta.ok){
-                alert("Los cambios se guardaron correctamente");
-                window.location.href = "/proyectoIS/src/app/pantalla-usuario/Tabla-Consultar-Editar/pantalla-usuario-tabla.component.html";
+                mostrarMensajeExito();
+                //window.location.href = "/proyectoIS/src/app/pantalla-usuario/Tabla-Consultar-Editar/pantalla-usuario-tabla.component.html";
             }else{
-                alert('Ha ocurrido un error al modificar los datos del usuario.');
+                mostrarMensajeError('Ha ocurrido un error al modificar los datos del usuario.');
             }
         }
 
     } catch (error) {
         console.error("Error en la petición:", error);
-        alert("Ocurrió un error. Intentelo más tarde.");
+        mostrarMensajeError("Ocurrió un error. Intentelo más tarde.");
     }
+}
+
+//Crea y muestra el mensaje de exito
+function mostrarMensajeExito() {
+    //crear el overlay
+    const overlay = document.createElement("div");
+    overlay.className = 'overlay';
+
+    //Crear el cuadro de mnsaje
+    const messageBox = document.createElement("div");
+    messageBox.className = 'message-box';
+
+    //Crear el título del mensaje
+    const messageTitle = document.createElement('h2');
+    messageTitle.textContent = 'Los cambios se guardaron correctamente.';
+
+    //Crear el botón de OK
+    const okButton = document.createElement('button');
+    okButton.id = 'okButton';
+    okButton.innerText = 'OK';
+    okButton.addEventListener('click', function() {
+        overlay.remove(); //Eliminar el overlay al hacer clic en OK 
+        window.location.href = '../Tabla-Consultar-Editar/pantalla-usuario-tabla.component.html'; // Redirigir a la tabla
+    });
+
+    //Agregar el título y el botón al cuadro de mensaje
+    messageBox.appendChild(messageTitle);
+    messageBox.appendChild(okButton);
+
+    //Agregar el cuadro de mensaje al overlay
+    overlay.appendChild(messageBox);
+
+    //Agregar el overlay al body del documento
+    document.body.appendChild(overlay);
+}
+
+//Crea y muestra el mensaje de error
+function mostrarMensajeError(mensaje) {
+    //crear el overlay
+    const overlay = document.createElement("div");
+    overlay.className = 'overlay';
+
+    //Crear el cuadro de mnsaje
+    const messageBox = document.createElement("div");
+    messageBox.className = 'message-boxError';
+
+    //Crear el título del mensaje
+    const messageTitle = document.createElement('h2');
+    messageTitle.textContent = 'Error al modificar los datos del usuario';
+
+    //Crear la lista de errores
+    const messageList = document.createElement('ul');
+    const errores = mensaje.split('\n').filter(error => error.trim() !== '');
+    errores.forEach(error => {
+        const listItem = document.createElement('li');
+        listItem.innerHTML = error;
+        messageList.appendChild(listItem);
+    });
+
+    //Crear el botón de OK
+    const okButton = document.createElement('button');
+    okButton.id = 'okButton';
+    okButton.innerText = 'OK';
+    okButton.addEventListener('click', function() {
+        overlay.remove(); //Eliminar el overlay al hacer clic en OK
+    });
+
+    //Agregar el título y el botón al cuadro de mensaje
+    messageBox.appendChild(messageTitle);
+    messageBox.appendChild(messageList);
+    messageBox.appendChild(okButton);
+
+    //Agregar el cuadro de mensaje al overlay
+    overlay.appendChild(messageBox);
+
+    //Agregar el overlay al body del documento
+    document.body.appendChild(overlay);
 }

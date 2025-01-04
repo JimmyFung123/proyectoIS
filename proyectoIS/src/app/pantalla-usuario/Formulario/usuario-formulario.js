@@ -59,14 +59,11 @@ boton.addEventListener("click", async evento => {
        const username = document.getElementById("username").value;
 
         if(await verificarUsername(username)){
-            alert("Ese nombre usuario ya existe");
+            mostrarMensajeError("Ese nombre usuario ya existe");
             return;
         }
-    }else{
-        alert("El campo del nombre de usuario no puede estar vacio");
-        return; 
     }
-
+    
     const urlParams = new URLSearchParams(window.location.search);
     const id = urlParams.get('id');
 
@@ -105,7 +102,6 @@ usernameInput.addEventListener("keypress", (evento)=>{
 //Termina la validación del campo username
 
 //Registrar la entrada de caracteres en los campos de password
-
 let passwordInput = document.getElementById("password");
 let passwordError = document.getElementById("passwordError");
 
@@ -135,7 +131,6 @@ passwordInput.addEventListener("keypress", (evento)=>{
 //Termina la validación del campo password
 
 //Registrar la entrada de caracteres en los campos de confirmar password
-
 let confirmPasswordInput = document.getElementById("confirmarPassword");
 let confirmPasswordError = document.getElementById("confirmarPasswordError");
 
@@ -218,12 +213,12 @@ let registrarUsuario = async (id) => {
         let mensaje = "";
 
         if(!campos.username || campos.username.length < 5 || campos.username.length > 15){
-            mensaje += "El campo usuario no puede estar vacío y debe tener entre 5 y 15 caracteres.\n";
+            mensaje += "El campo <span class='campo-errado'>Usuario</span> no puede estar vacío y debe tener entre 5 y 15 caracteres.\n";
             valid = false;
         }
 
         if(!campos.password || campos.password.length < 8 || campos.password.length > 20){
-            mensaje += "El campo password no puede estar vacío y debe tener entre 8 y 20 caracteres.\n";
+            mensaje += "El campo <span class='campo-errado'>Contraseña</span> no puede estar vacío y debe tener entre 8 y 20 caracteres.\n";
             valid = false;
         }
 
@@ -236,7 +231,7 @@ let registrarUsuario = async (id) => {
         }
 
         if(!valid){
-            alert(mensaje);
+            mostrarMensajeError(mensaje);
             return;
         }else{
             if(campos.rol === "Administrador"){
@@ -250,8 +245,9 @@ let registrarUsuario = async (id) => {
                 });
 
                 if(peticion.ok){
-                    alert("Usuario registrado con éxito");
-                    window.location.href = '/proyectoIS/src/app/pantalla-usuario/Tabla-Consultar-Editar/pantalla-usuario-tabla.component.html';
+                    /*alert("Usuario registrado con éxito");
+                    window.location.href = '/proyectoIS/src/app/pantalla-usuario/Tabla-Consultar-Editar/pantalla-usuario-tabla.component.html';*/
+                    mostrarMensajeExito();
                 }else{
                     throw new Error("Error en la respuesta de la API");
                 }
@@ -266,8 +262,9 @@ let registrarUsuario = async (id) => {
                 });
 
                 if(peticion.ok){
-                    alert("Usuario registrado con éxito");
-                    window.location.href = '/proyectoIS/src/app/pantalla-usuario/Tabla-Consultar-Editar/pantalla-usuario-tabla.component.html';
+                    /*alert("Usuario registrado con éxito");
+                    window.location.href = '/proyectoIS/src/app/pantalla-usuario/Tabla-Consultar-Editar/pantalla-usuario-tabla.component.html';*/
+                    mostrarMensajeExito();
                 }else{
                     throw new Error("Error en la respuesta de la API");
                 }
@@ -275,10 +272,83 @@ let registrarUsuario = async (id) => {
         }
     } catch (error) {
         console.error("Error al registrar el usuario: ", error);
-        alert("Ocurrió un error. Inténtelo de nuevo");
+        mostrarMensajeError("Ocurrió un error. Inténtelo de nuevo");
     }
 };
 
-function volver(){
-    window.location.href = '/proyectoIS/src/app/pantalla-usuario/Tabla-Consultar-Editar/pantalla-usuario-tabla.component.html';
+//Crea y muestra el mensaje de exito
+function mostrarMensajeExito() {
+    //crear el overlay
+    const overlay = document.createElement("div");
+    overlay.className = 'overlay';
+
+    //Crear el cuadro de mnsaje
+    const messageBox = document.createElement("div");
+    messageBox.className = 'message-box';
+
+    //Crear el título del mensaje
+    const messageTitle = document.createElement('h2');
+    messageTitle.textContent = 'Usuario registrado con éxito';
+
+    //Crear el botón de OK
+    const okButton = document.createElement('button');
+    okButton.id = 'okButton';
+    okButton.innerText = 'OK';
+    okButton.addEventListener('click', function() {
+        overlay.remove(); //Eliminar el overlay al hacer clic en OK 
+        window.location.href = '../Tabla-Consultar-Editar/pantalla-usuario-tabla.component.html'; // Redirigir a la tabla
+    });
+
+    //Agregar el título y el botón al cuadro de mensaje
+    messageBox.appendChild(messageTitle);
+    messageBox.appendChild(okButton);
+
+    //Agregar el cuadro de mensaje al overlay
+    overlay.appendChild(messageBox);
+
+    //Agregar el overlay al body del documento
+    document.body.appendChild(overlay);
+}
+
+//Crea y muestra el mensaje de error
+function mostrarMensajeError(mensaje) {
+    //crear el overlay
+    const overlay = document.createElement("div");
+    overlay.className = 'overlay';
+
+    //Crear el cuadro de mnsaje
+    const messageBox = document.createElement("div");
+    messageBox.className = 'message-boxError';
+
+    //Crear el título del mensaje
+    const messageTitle = document.createElement('h2');
+    messageTitle.textContent = 'Error al registrar el usuario';
+
+    //Crear la lista de errores
+    const messageList = document.createElement('ul');
+    const errores = mensaje.split('\n').filter(error => error.trim() !== '');
+    errores.forEach(error => {
+        const listItem = document.createElement('li');
+        listItem.innerHTML = error;
+        messageList.appendChild(listItem);
+    });
+
+    //Crear el botón de OK
+    const okButton = document.createElement('button');
+    okButton.id = 'okButton';
+    okButton.innerText = 'OK';
+    okButton.addEventListener('click', function() {
+        overlay.remove(); //Eliminar el overlay al hacer clic en OK
+    });
+
+    //Agregar el título y el botón al cuadro de mensaje
+    messageBox.appendChild(messageTitle);
+    messageBox.appendChild(messageList);
+    messageBox.appendChild(okButton);
+
+    //Agregar el cuadro de mensaje al overlay
+    overlay.appendChild(messageBox);
+
+    //Agregar el overlay al body del documento
+    document.body.appendChild(overlay);
 }
