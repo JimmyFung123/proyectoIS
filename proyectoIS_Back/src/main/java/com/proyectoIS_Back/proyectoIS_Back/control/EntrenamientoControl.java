@@ -91,6 +91,13 @@ public class EntrenamientoControl {
         }
     }
 
+    //Diseñar entrenamiento
+    @CrossOrigin("http://127.0.0.1:5501")
+    @PostMapping("/api/disenarEntrenamiento")
+    public Entrenamiento disnarEntrenamiento(@RequestBody Entrenamiento entrenamientos) {
+        return entrenamientoRepositorio.save(entrenamientos);
+    }
+
     /*@CrossOrigin("http://127.0.0.1:5501")
     @GetMapping("/api/existe/{nombre}")
     public ResponseEntity<Boolean> verificarNombreDeEntrenamiento(@PathVariable String nombre) {
