@@ -19,8 +19,8 @@ let obtenerEntrenamientos = async () => {
     const tbody = document.getElementById("tablaEntrenamientos").querySelector("tbody");
     tbody.innerHTML = ""; // Limpiar la tabla antes de llenarla
 
-    // Llenar la tabla con los jugadores
-    entrenamientos.forEach(entrenamiento => {
+    // Filtrar y llenar la tabla con los entrenamientos que no contienen una coma en su nombre
+    entrenamientos.filter(entrenamiento => !entrenamiento.nombre.includes(',')).forEach(entrenamiento => {
         const fila = document.createElement("tr");
         fila.innerHTML = `
             <td>${entrenamiento.id}</td>

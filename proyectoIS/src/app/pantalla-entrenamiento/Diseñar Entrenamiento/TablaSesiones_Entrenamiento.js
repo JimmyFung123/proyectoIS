@@ -19,11 +19,12 @@ let obtenerEntrenamientos = async () => {
     const tbody = document.getElementById("tablaEntrenamientos").querySelector("tbody");
     tbody.innerHTML = ""; // Limpiar la tabla antes de llenarla
 
-    // Llenar la tabla con los jugadores
-    entrenamientos.forEach(entrenamiento => {
+    // Filtrar y llenar la tabla con los entrenamientos que contienen una coma en su nombre
+    entrenamientos.filter(entrenamiento => entrenamiento.nombre.includes(',')).forEach(entrenamiento => {
         const fila = document.createElement("tr");
+        const fecha = entrenamiento.descripcion ? entrenamiento.descripcion : `<input type="text" class="fecha-input" placeholder="DD/MM/AAAA" data-id="${entrenamiento.id}" />`;
         fila.innerHTML = `
-            <td>${entrenamiento.id}</td>
+            <td>${fecha}</td>
             <td>${entrenamiento.nombre}</td>
             <td>${entrenamiento.tipo}</td>
             <td>${entrenamiento.dificultad}</td>
@@ -33,6 +34,22 @@ let obtenerEntrenamientos = async () => {
             </td>
         `;
         tbody.appendChild(fila);
+    });
+
+    // Agregar evento para guardar la fecha en la base de datos al presionar Enter
+    document.querySelectorAll('.fecha-input').forEach(input => {
+        input.addEventListener('keypress', async (event) => {
+            if (event.key === 'Enter') {
+                const entrenamientoId = input.getAttribute('data-id');
+                const fecha = input.value;
+                if (validarFecha(fecha)) {
+                    await guardarFecha(entrenamientoId, fecha);
+                    input.parentElement.innerHTML = fecha; // Actualizar la celda con la fecha introducida
+                } else {
+                    alert("Formato de fecha inválido. Por favor, use el formato DD/MM/AAAA y asegúrese de que el año esté entre 2025 y 2035.");
+                }
+            }
+        });
     });
 }
 
@@ -68,5 +85,32 @@ async function eliminarEntrenamiento(id) {
             console.error("Error al eliminar el entrenamiento:", error);
             alert("Ocurrió un error al intentar eliminar el entrenamiento.");
         }
+    }
+}
+
+// Función para validar el formato de la fecha
+function validarFecha(fecha) {
+    const regex = /^(0[1-9]|[12][0-9]|3[01])\/(0[1-9]|1[0-2])\/(202[5-9]|203[0-5])$/;
+    return regex.test(fecha);
+}
+
+// Función para guardar la fecha en la base de datos
+async function guardarFecha(id, fecha) {
+    try {
+        const respuesta = await fetch(`http://localhost:8085/api/actualizarFechaEntrenamiento/${id}`, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ descripcion: fecha })
+        });
+        if (respuesta.ok) {
+            alert("Fecha guardada con éxito.");
+        } else {
+            alert("Error al guardar la fecha.");
+        }
+    } catch (error) {
+        console.error("Error al guardar la fecha:", error);
+        alert("Ocurrió un error al intentar guardar la fecha.");
     }
 }

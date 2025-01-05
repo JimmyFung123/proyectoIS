@@ -2,6 +2,7 @@ package com.proyectoIS_Back.proyectoIS_Back.control;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.Map;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -94,14 +95,22 @@ public class EntrenamientoControl {
     //Diseñar entrenamiento
     @CrossOrigin("http://127.0.0.1:5501")
     @PostMapping("/api/disenarEntrenamiento")
-    public Entrenamiento disnarEntrenamiento(@RequestBody Entrenamiento entrenamientos) {
+    public Entrenamiento disenarEntrenamiento(@RequestBody Entrenamiento entrenamientos) {
         return entrenamientoRepositorio.save(entrenamientos);
     }
 
-    /*@CrossOrigin("http://127.0.0.1:5501")
-    @GetMapping("/api/existe/{nombre}")
-    public ResponseEntity<Boolean> verificarNombreDeEntrenamiento(@PathVariable String nombre) {
-        boolean existe = entrenamientoRepositorio.isNombreEntrenamientoExiste(nombre);
-        return ResponseEntity.ok(existe);
-    }*/
+    // Endpoint para actualizar la fecha (descripción) de un entrenamiento
+    @CrossOrigin("http://127.0.0.1:5501")
+    @PutMapping("/api/actualizarFechaEntrenamiento/{id}")
+    public ResponseEntity<Entrenamiento> actualizarFechaEntrenamiento(@PathVariable Long id, @RequestBody Map<String, String> body) {
+        Optional<Entrenamiento> opt = entrenamientoRepositorio.findById(id);
+        if (opt.isPresent()) {
+            Entrenamiento entrenamiento = opt.get();
+            entrenamiento.setDescripcion(body.get("descripcion"));
+            entrenamientoRepositorio.save(entrenamiento);
+            return ResponseEntity.ok(entrenamiento);
+        } else {
+            return ResponseEntity.notFound().build();
+        }
+    }
 }
