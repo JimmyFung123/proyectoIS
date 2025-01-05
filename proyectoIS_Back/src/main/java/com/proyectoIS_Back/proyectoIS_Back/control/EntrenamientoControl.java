@@ -69,14 +69,8 @@ public class EntrenamientoControl {
     //CONSULTAR POR ID
     @CrossOrigin("http://127.0.0.1:5501")
     @GetMapping("/api/obtenerEntrenamiento/{id}")
-    public ResponseEntity<Entrenamiento> obtenerEntrenamiento(@PathVariable Long id) {
-        Optional<Entrenamiento> opt = entrenamientoRepositorio.findById(id);
-
-        if (opt.isEmpty()) {
-            return ResponseEntity.badRequest().build();
-        } else {
-            return ResponseEntity.ok(opt.get());
-        }
+    public Optional<Entrenamiento> obtenerEntrenamiento(@PathVariable Long id) {
+        return entrenamientoRepositorio.findById(id);
     }
 
     //Metodo de eliminar entrenamiento
