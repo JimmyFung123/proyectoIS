@@ -33,9 +33,9 @@ document.addEventListener("DOMContentLoaded", async() =>{
         event.preventDefault();
         const usuario = await obtenerUsuario(id);
         if(usuario.rol === "Administrador"){
-            await guardarCambiosAdministrador(id);
+            await guardarCambios(id,'administrador');
         }else{
-            await guardarCambiosEntrenador(id);
+            await guardarCambios(id,'entrenador');
         }
     });
 })
@@ -162,35 +162,43 @@ confirmPasswordInput.addEventListener("keypress", (evento)=>{
 });
 //Termina la validación del campo confirmar password
 
-async function guardarCambiosAdministrador(id){
+async function guardarCambios(id,rol){
     try {
         let campos = {};
-        let username = true; let password = true;
+        let username = true; 
+        let password = true;
 
-        let respuesta = await fetch(`http://localhost:8085/api/administrador/${id}`);
-        const adm = await respuesta.json();
+        let respuesta = await fetch(`http://localhost:8085/api/${rol}/${id}`);
+        const usuario = await respuesta.json();
 
-        campos.nombre = adm.nombre;
-        campos.cedula = adm.cedula;
-        campos.sexo = adm.sexo;
-        campos.edad = adm.edad;
-        campos.nacionalidad = adm.nacionalidad;
-        campos.correo = adm.correo;
-        campos.telefono = adm.telefono;
-        campos.rol = adm.rol;
-        campos.sueldo = adm.sueldo;
-        campos.stlaboral = adm.stlaboral;
-        campos.expereincia = adm.experiencia;
-        campos.especializacion = adm.especializacion;
+        campos.nombre = usuario.nombre;
+        campos.cedula = usuario.cedula;
+        campos.sexo = usuario.sexo;
+        campos.edad = usuario.edad;
+        campos.nacionalidad = usuario.nacionalidad;
+        campos.correo = usuario.correo;
+        campos.telefono = usuario.telefono;
+        campos.rol = usuario.rol;
+        campos.sueldo = usuario.sueldo;
+        campos.stlaboral = usuario.stlaboral;
+        campos.expereincia = usuario.experiencia;
+        
+        if(rol === 'entrenador'){
+            campos.stcontrato = usuario.stcontrato;
+            campos.partdirigido = usuario.partdirigido;
+            campos.entrenandoEquipo = usuario.entrenandoEquipo;
+        }else{
+            campos.especializacion = usuario.especializacion;
+        }
 
-        if(document.getElementById("username").value === adm.username){
+        if(document.getElementById("username").value === usuario.username){
             campos.username = document.getElementById("username").value; //Si no cambia el nombre de usuario
         }else{
             campos.username = document.getElementById("username").value;
             username = false; //Si cambia el nombre de usuario
         }
 
-        if(document.getElementById("password").value === adm.password){
+        if(document.getElementById("password").value === usuario.password){
             campos.password = document.getElementById("password").value; //Si no cambia la contraseña
         }else{
             campos.password = document.getElementById("password").value;
@@ -203,18 +211,18 @@ async function guardarCambiosAdministrador(id){
 
         if(!campos.username || campos.username.length < 5 || campos.username.length > 15){
             valid = false;
-            mensaje += "El campo <span class='campo-errado'>Usuario</span> no puede estar vacío y debe tener entre 5 y 15 caracteres.\n";
+            mensajeError += "El campo <span class='campo-errado'>Usuario</span> no puede estar vacío y debe tener entre 5 y 15 caracteres.\n";
         }else if(!username){
             if(await verificarUsername(campos.username)){
                 valid = false;
-                mensajeError += "El ese nombre de <span class='campo-errado'>Usuario</span> ya existe\n";
+                mensajeError += "Ese nombre de <span class='campo-errado'>Usuario</span> ya existe\n";
             }
         }
 
         if(!password){
             if(!campos.password ||campos.password.length < 8 || campos.password.length > 20){
                 valid = false;
-                mensaje += "El campo <span class='campo-errado'>Contraseña</span> no puede estar vacío y debe tener entre 8 y 20 caracteres.\n";
+                mensajeError += "El campo <span class='campo-errado'>Contraseña</span> no puede estar vacío y debe tener entre 8 y 20 caracteres.\n";
             }
         }
 
@@ -231,7 +239,7 @@ async function guardarCambiosAdministrador(id){
             return;
         }else{
             //Se actualiza los campos usuario y contraseña
-            respuesta = await fetch(`http://localhost:8085/api/administrador/update/${id}`,{
+            respuesta = await fetch(`http://localhost:8085/api/${rol}/update/${id}`,{
                 method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json',
@@ -241,100 +249,6 @@ async function guardarCambiosAdministrador(id){
 
             if(respuesta.ok){
                 mostrarMensajeExito();
-                //window.location.href = "/proyectoIS/src/app/pantalla-usuario/Tabla-Consultar-Editar/pantalla-usuario-tabla.component.html";
-            }else{
-                mostrarMensajeError('Ha ocurrido un error al modificar los datos del usuario.');
-            }
-        }
-
-    } catch (error) {
-        console.error("Error en la petición:", error);
-        mostrarMensajeError("Ocurrió un error. Intentelo más tarde.");
-    }
-}
-
-async function guardarCambiosEntrenador(id){
-    try {
-        let campos = {};
-        let username = true; let password = true;
-
-        let respuesta = await fetch(`http://localhost:8085/api/entrenador/${id}`);
-        const adm = await respuesta.json();
-
-        campos.nombre = adm.nombre;
-        campos.cedula = adm.cedula;
-        campos.sexo = adm.sexo;
-        campos.edad = adm.edad;
-        campos.nacionalidad = adm.nacionalidad;
-        campos.correo = adm.correo;
-        campos.telefono = adm.telefono;
-        campos.rol = adm.rol;
-        campos.sueldo = adm.sueldo;
-        campos.stlaboral = adm.stlaboral;
-        campos.expereincia = adm.experiencia;
-        campos.stcontrato = adm.stcontrato;
-        campos.partdirigido = adm.partdirigido;
-        campos.entrenandoEquipo = adm.entrenandoEquipo;
-
-        if(document.getElementById("username").value === adm.username){
-            campos.username = document.getElementById("username").value; //Si no cambia el nombre de usuario
-        }else{
-            campos.username = document.getElementById("username").value;
-            username = false; //Si cambia el nombre de usuario
-        }
-
-        if(document.getElementById("password").value === adm.password){
-            campos.password = document.getElementById("password").value; //Si no cambia la contraseña
-        }else{
-            campos.password = document.getElementById("password").value;
-            password = false; //Si cambia la contraseña
-        }
-
-        //Validaciones
-        let valid = true
-        let mensajeError = "";
-
-        if(!campos.username || campos.username.length < 5 || campos.username.length > 15){
-            valid = false;
-            mensaje += "El campo <span class='campo-errado'>Usuario</span> no puede estar vacío y debe tener entre 5 y 15 caracteres.\n";
-        }else if(!username){
-            if(await verificarUsername(campos.username)){
-                valid = false;
-                mensajeError += "El ese nombre de <span class='campo-errado'>Usuario</span> ya existe\n";
-            }
-        }
-
-        if(!password){
-            if(!campos.password ||campos.password.length < 8 || campos.password.length > 20){
-                valid = false;
-                mensaje += "El campo <span class='campo-errado'>Contraseña</span> no puede estar vacío y debe tener entre 8 y 20 caracteres.\n";
-            }
-        }
-
-        if(document.getElementById("confirmarPassword").value === ""){
-            valid = false;
-            mensajeError += "Es obligartorio confirmar la contraseña.\n";
-        }else if(campos.password !== document.getElementById("confirmarPassword").value){
-            valid = false;
-            mensajeError += "Las contraseñas no coinciden.\n";
-        }
-
-        if(!valid){
-            mostrarMensajeError(mensajeError);
-            return;
-        }else{
-            //Se actualiza los campos usuario y contraseña
-            respuesta = await fetch(`http://localhost:8085/api/entrenador/update/${id}`,{
-                method: 'PUT',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify(campos)
-            });
-
-            if(respuesta.ok){
-                mostrarMensajeExito();
-                //window.location.href = "/proyectoIS/src/app/pantalla-usuario/Tabla-Consultar-Editar/pantalla-usuario-tabla.component.html";
             }else{
                 mostrarMensajeError('Ha ocurrido un error al modificar los datos del usuario.');
             }

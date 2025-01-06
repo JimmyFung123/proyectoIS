@@ -1,3 +1,16 @@
+document.addEventListener("DOMContentLoaded", ()=>{
+    //Funcionalidad para mostrar/ocultar la contraseña
+    const togglePassword = document.getElementById("togglePassword");
+    const passwordInput = document.getElementById("campoPassword");
+
+    togglePassword.addEventListener("click",()=>{
+        const type = passwordInput.getAttribute("type") === "password" ? "text" : "password";
+        passwordInput.setAttribute("type",type);
+        togglePassword.classList.toggle("fa-lock"); //Ícono de cerradura cerrada
+        togglePassword.classList.toggle("fa-lock-open"); //Ícono de cerradura abierta
+    })
+})
+
 let boton = document.getElementById('btnIniciarSecion');
 
 async function cargarListaUsuarios(username,password){

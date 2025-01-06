@@ -65,12 +65,14 @@ body {
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
     background-color: #22ac50;
     color: rgb(245, 245, 245);
-    font-weight: bold;
+    font-size: large;
+    font-weight: 200;
 }
   
 #botonGuardarCambios:hover {
     background-color: #1e8c3a;
     transform: translateY(-2px);
+    font-weight: bold;
 }
   
 #botonVolver{
@@ -81,6 +83,7 @@ body {
 #botonVolver:hover {
     background-color: #c0392b;
     transform: translateY(-2px);
+    font-weight: bold;
 }
   
 .cabin-fuente {
@@ -100,7 +103,6 @@ html, body {
   
 .sidebar-form {
     display: flex;
-    font-family:"Cabin", sans-serif;
     overflow: hidden;
     width: 100%;
     flex-direction: row;
@@ -178,10 +180,6 @@ html, body {
         z-index: 1000;
     }
     
-    .formbold-main-wrapper {
-        margin-left: 70px;
-    }
-    
     .sidebar:not(.collapsed) {
         transform: translateX(0);
     }
@@ -219,23 +217,44 @@ input {
     border-radius: 8px;
     font-size: 1rem;
     transition: all 0.3s ease;
-    width: 25%;
+}
+
+input:hover{
+    border-color: #22ac50;
+    box-shadow: 0 0 0 2px rgb(1,94,27,0.438);
+    outline: none;
 }
   
 #nombre, #rol{
     font-weight: bold;
     position: relative;
-    font-size: large;
     left: 2%;
+    font-size: 20px;
 }
   
 label {
     font-size: large;
+    color: #33495e;
+    font-weight: 500;
 }
 
-span{
-    font-size: large;
-}
+#togglePassword{
+    color: black;
+    cursor: pointer;
+  }
+  
+  #togglePassword:hover{
+    color: #1a7f2a;
+  }
+  
+  #toggleConfirmPassword{
+    color: black;
+    cursor: pointer;
+  }
+  
+  #toggleConfirmPassword:hover{
+    color: #1a7f2a;
+  }
 
 /* Estilo para el overlay de los mensajes que cubre toda la pantalla */
 .overlay {
@@ -255,8 +274,9 @@ span{
 .message-box {
     background: white;
     padding: 20px;
-    border-radius: 5px;
+    border-radius: 10px;
     text-align: center;
+    font-size: x-large;
 }
 
 .message-box h2 {
@@ -270,10 +290,14 @@ span{
     border: none;
     border-radius: 5px;
     cursor: pointer;
+    font-size: large;
+    margin-top: 20px;
 }
 
 .message-box button:hover {
     background: #45a049;
+    transform: translateY(-2px);
+    font-weight: bold;
 }
 
 /* Estilo para el cuadro de mensaje de error */
@@ -285,6 +309,9 @@ span{
     max-width: 80%; /* Ancho máximo */
     margin: 0 auto; /* Centrado horizontal */
     box-sizing: border-box; /* Incluye el padding en el ancho y el borde en el tamaño total*/
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .message-boxError h2 {
@@ -299,15 +326,21 @@ span{
     border: none;
     border-radius: 5px;
     cursor: pointer;
+    font-size: large;
+    margin-top: 20px;
 }
 
 .message-boxError button:hover {
     background: #45a049;
+    transform: translateY(-2px);
+    font-weight: bold;
 }
 
 .message-boxError ul{
     list-style-type: none; /*Quita los ptos de la lista*/
     padding: 0; /*Quita el padding de la lista*/
+    margin: 0;
+    font-size: 20px;
 }
 
 .message-boxError li{

@@ -59,7 +59,7 @@ boton.addEventListener("click", async evento => {
        const username = document.getElementById("username").value;
 
         if(await verificarUsername(username)){
-            mostrarMensajeError("Ese nombre usuario ya existe");
+            mostrarMensajeError("Ese nombre de usuario ya existe");
             return;
         }
     }
