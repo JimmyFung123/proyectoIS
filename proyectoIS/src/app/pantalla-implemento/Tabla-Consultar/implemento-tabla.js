@@ -72,7 +72,8 @@ let borrarImplemento = async (id) => {
             )
         }catch(error){
             console.error("Error al eliminar el implemento:", error);
-            alert("Ocurrio un error al intentar eliminar el implemento.");
+            //alert("Ocurrio un error al intentar eliminar el implemento.");
+            mostrarMensajeErrorBorrado()
         }
     }
     listarImplementos();
@@ -117,6 +118,39 @@ function mensajeConfimacionBorrado() {
             resolve(false); // Resolvemos la promesa con false
         });
     });
+}
+
+function mostrarMensajeErrorBorrado() {
+    //crear el overlay
+    const overlay = document.createElement("div");
+    overlay.className = 'overlay';
+
+    //Crear el cuadro de mnsaje
+    const messageBox = document.createElement("div");
+    messageBox.className = 'message-boxError';
+
+    //Crear el título del mensaje
+    const messageTitle = document.createElement('h2');
+    messageTitle.textContent = 'Error al borrar el implemento';
+
+    //Crear el botón de OK
+    const okButton = document.createElement('button');
+    okButton.id = 'okButton';
+    okButton.innerText = 'OK';
+    okButton.addEventListener('click', function() {
+        overlay.remove(); //Eliminar el overlay al hacer clic en OK
+    });
+
+    //Agregar el título y el botón al cuadro de mensaje
+    messageBox.appendChild(messageTitle);
+    messageBox.appendChild(messageList);
+    messageBox.appendChild(okButton);
+
+    //Agregar el cuadro de mensaje al overlay
+    overlay.appendChild(messageBox);
+
+    //Agregar el overlay al body del documento
+    document.body.appendChild(overlay);
 }
 let consultarImplementos = (id) => {
     // Abrir una nueva ventana con el archivo consultarJugador.html y pasar el ID del jugador en la URL

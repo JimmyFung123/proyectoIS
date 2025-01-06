@@ -177,7 +177,7 @@ verificarCantidad.addEventListener("focus",function(){
 async function guardarModificacion(){
     const params = new URLSearchParams(window.location.search);
     const id = params.get('id');
-    const confirmacion = confirm("¿Estas seguro de modificar este implemento");
+    let confirmacion = await mensajeConfimacionModificacion();
     if(confirmacion){
 
         let campos = {};
@@ -227,7 +227,8 @@ async function guardarModificacion(){
         }
         
         if(!valid){
-            alert(mensajeError);
+            //alert(mensajeError);
+            mostrarMensajeError(mensajeError);
             return;
         }
         
@@ -252,11 +253,11 @@ async function guardarModificacion(){
     
         }catch(error){
             console.error("Error al guardar los cambios:", error);
-            alert("Ocurrio un error al intentar guardar los cambios del     implemento.");
+            alert("Ocurrio un error al intentar guardar los cambios del implemento.");
             return;
         }
     }else{
-        window.location.href = "../Tabla-Consultar/implemento-tabla.    html";
+        window.location.href = "../Tabla-Consultar/implemento-tabla.html";
     }
 }
 
@@ -335,6 +336,47 @@ function mostrarMensajeError(mensaje) {
 
     //Agregar el overlay al body del documento
     document.body.appendChild(overlay);
+}
+
+function mensajeConfimacionModificacion() {
+    return new Promise((resolve) => {
+        // Crear el overlay
+        const overlay = document.createElement("div");
+        overlay.className = 'overlay';
+
+        // Crear el cuadro de mensaje
+        const messageBox = document.createElement("div");
+        messageBox.className = 'message-box';
+
+        // Crear el título del mensaje
+        const messageTitle = document.createElement('h2');
+        messageTitle.textContent = '¿Estás seguro de modificar este implemento?';
+
+        const yesButton = document.createElement("button");
+        yesButton.setAttribute("id", "btn-1");
+        yesButton.innerText = "Sí";
+
+        const noButton = document.createElement("button");
+        noButton.setAttribute("id", "btn-2");
+        noButton.innerText = "No";
+
+        messageBox.appendChild(messageTitle);
+        messageBox.appendChild(yesButton);
+        messageBox.appendChild(noButton);
+
+        overlay.appendChild(messageBox);
+        document.body.appendChild(overlay);
+
+        yesButton.addEventListener('click', () => {
+            overlay.remove();
+            resolve(true); // Resolvemos la promesa con true
+        });
+
+        noButton.addEventListener('click', () => {
+            overlay.remove();
+            resolve(false); // Resolvemos la promesa con false
+        });
+    });
 }
 
 function volver() {
