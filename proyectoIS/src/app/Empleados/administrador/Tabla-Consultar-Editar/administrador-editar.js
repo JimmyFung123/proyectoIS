@@ -90,7 +90,7 @@ cedulaInput.addEventListener("blur", ()=>{
     const cedulaValue = parseInt(cedulaInput.value);
 
     //Verificar si la cédula es un número y esta en el rgo correcto
-    if(isNaN(cedulaValue) || cedulaValue < 10000000 || cedulaValue > 40000000){
+    if(isNaN(cedulaValue) || cedulaValue < 9000000 || cedulaValue > 40000000){
         cedulaError.style.display = "inline";
     }else{
         cedulaError.style.display = "none";
@@ -396,8 +396,8 @@ async function guardarCambios(administrador,id){
             valid = false;
         }
 
-        if(isNaN(campos.cedula) || campos.cedula <= 10000000 || campos.cedula >= 40000000){
-            mensajeError += "La <span class='campo-errado'>Cédula</span> debe ser un número entre 10,000,000 y 40,000,000 y no puede estar vacío.\n";
+        if(isNaN(campos.cedula) || campos.cedula <= 9000000 || campos.cedula >= 40000000){
+            mensajeError += "La <span class='campo-errado'>Cédula</span> debe ser un número entre 9,000,000 y 40,000,000 y no puede estar vacío.\n";
             valid = false;
         }else if(!cedula){
             if(await verificarCedula(campos.cedula,1)){

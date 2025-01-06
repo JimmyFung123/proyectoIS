@@ -70,64 +70,6 @@ let verificarTelefono = async (telefono,num)=>{
 
 boton.addEventListener("click", async evento=>{
     evento.preventDefault();
-    let string = "";
-
-    if(parseInt(document.getElementById("cedula").value) >= 0){
-        const cedula = parseInt(document.getElementById("cedula").value);
-
-        if(await verificarCedula(cedula,1)){
-            string = "Existe un administrador registrado con esa <span class='campo-errado'>misma Cédula</span>.";
-            mostrarMensajeError(string);
-            return;
-        }else if(await verificarCedula(cedula,2)){
-            string = "Existe un entrenador registrado con esa <span class='campo-errado'>misma Cédula</span>.";
-            mostrarMensajeError(string);
-            return;
-        }else if(await verificarCedula(cedula,3)){
-            string = "Existe un empleado común registrado con esa <span class='campo-errado'>misma Cédula</span>.";
-            mostrarMensajeError(string);
-            return;
-        }
-
-    }
-    
-    if(document.getElementById("email").value !== ""){
-        const correo = document.getElementById("email").value;
-
-        if(await verificarCorreo(correo,1)){
-            string = "Existe un administrador registrado con ese <span class='campo-errado'>mismo Correo</span>.";
-            mostrarMensajeError(string);
-            return;
-        }else if(await verificarCorreo(correo,2)){
-            string = "Existe un entrenador registrado con ese <span class='campo-errado'>mismo Correo</span>.";
-            mostrarMensajeError(string);
-            return;
-        }else if(await verificarCorreo(correo,3)){
-            string = "Existe un empleado común registrado con ese <span class='campo-errado'>mismo Correo</span>.";
-            mostrarMensajeError(string);
-            return;
-        }
-
-    }
-
-    if(document.getElementById("telefono").value !== ""){
-        const telefono = document.getElementById("num").value + "-" + document.getElementById("telefono").value;
-
-        if(await verificarTelefono(telefono,1)){
-            string = "Existe un administrador registrado con ese <span class='campo-errado'>mismo Número Telefónico</span>.";
-            mostrarMensajeError(string);
-            return;
-        }else if(await verificarTelefono(telefono,2)){
-            string = "Existe un entrenador registrado con ese <span class='campo-errado'>mismo Número Telefónico</span>.";
-            mostrarMensajeError(string);
-            return;
-        }else if(await verificarTelefono(telefono,3)){
-            string = "Existe un empleado común registrado con ese <span class='campo-errado'>mismo Número Telefónico</span>.";
-            mostrarMensajeError(string);
-            return;
-        }
-    }
-    
     registrarAdministrador();
 })
 
@@ -179,7 +121,7 @@ cedulaInput.addEventListener("blur", ()=>{
     const cedulaValue = parseInt(cedulaInput.value);
 
     //Verificar si la cédula es un número y esta en el rgo correcto
-    if(isNaN(cedulaValue) || cedulaValue < 10000000 || cedulaValue > 40000000){
+    if(isNaN(cedulaValue) || cedulaValue < 9000000 || cedulaValue > 40000000){
         cedulaError.style.display = "inline";
     }else{
         cedulaError.style.display = "none";
@@ -398,8 +340,17 @@ let registrarAdministrador = async()=>{
             valid = false;
         }
 
-        if(isNaN(campos.cedula) || campos.cedula <= 10000000 || campos.cedula >= 40000000){
-            mensajeError += "La <span class='campo-errado'>Cédula</span> debe ser un número entre 10,000,000 y 40,000,000 y no puede estar vacío.\n";;
+        if(isNaN(campos.cedula) || campos.cedula <= 9000000 || campos.cedula >= 40000000){
+            mensajeError += "La <span class='campo-errado'>Cédula</span> debe ser un número entre 9,000,000 y 40,000,000 y no puede estar vacío.\n";;
+            valid = false;
+        }else if(await verificarCedula(campos.cedula,1)){
+            mensajeError += "Existe un administrador registrado con esa <span class='campo-errado'>misma Cédula</span>.\n";
+            valid = false;
+        }else if(await verificarCedula(campos.cedula,2)){
+            mensajeError += "Existe un entrenador registrado con esa <span class='campo-errado'>misma Cédula</span>.\n";
+            valid = false;
+        }else if(await verificarCedula(campos.cedula,3)){
+            mensajeError += "Existe un empleado común registrado con esa <span class='campo-errado'>misma Cédula</span>.\n";
             valid = false;
         }
         
@@ -416,10 +367,28 @@ let registrarAdministrador = async()=>{
         if(!campos.correo){
             mensajeError += "El <span class='campo-errado'>Correo</span> no puede estar vacío.\n";
             valid = false;
+        }else if(await verificarCorreo(campos.correo,1)){
+            mensajeError += "Existe un administrador registrado con ese <span class='campo-errado'>mismo Correo</span>.\n";
+            valid = false;
+        }else if(await verificarCorreo(campos.correo,2)){
+            mensajeError += "Existe un entrenador registrado con ese <span class='campo-errado'>mismo Correo</span>.\n";
+            valid = false;
+        }else if(await verificarCorreo(campos.correo,3)){
+            mensajeError += "Existe un empleado común registrado con ese <span class='campo-errado'>mismo Correo</span>.\n";
+            valid = false;
         }
 
         if(!campos.telefono || campos.telefono.length < 12 || campos.telefono.length > 12){
             mensajeError += "El <span class='campo-errado'>Telefono</span> no puede estar vacío y debe tener 7 dígitos.\n";
+            valid = false;
+        }else if(await verificarTelefono(campos.telefono,1)){
+            mensajeError += "Existe un administrador registrado con ese <span class='campo-errado'>mismo Número Telefónico</span>.\n";
+            valid = false;
+        }else if(await verificarTelefono(campos.telefono,2)){
+            mensajeError += "Existe un entrenador registrado con ese <span class='campo-errado'>mismo Número Telefónico</span>.\n";
+            valid = false;
+        }else if(await verificarTelefono(campos.telefono,3)){
+            mensajeError += "Existe un empleado común registrado con ese <span class='campo-errado'>mismo Número Telefónico</span>.\n";
             valid = false;
         }
 

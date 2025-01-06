@@ -173,6 +173,10 @@ function mostrarMensajeConfirmacion() {
         const messageTitle = document.createElement('h2');
         messageTitle.textContent = '¿Estás seguro de borrar este entrenador?';
 
+        //Crear el contenedor de los botones
+        const buttonContainer = document.createElement('div');
+        buttonContainer.className = 'button-container';
+
         //Crear los botones de Sí y No
         const yesButton = document.createElement("button");
         yesButton.setAttribute("id", "btn-1");
@@ -182,10 +186,13 @@ function mostrarMensajeConfirmacion() {
         noButton.setAttribute("id", "btn-2");
         noButton.innerText = "No";
 
+        //Agregar los botones al contenedor
+        buttonContainer.appendChild(yesButton);
+        buttonContainer.appendChild(noButton);
+
         //Agregar el título y los botones al cuadro de mensaje
         messageBox.appendChild(messageTitle);
-        messageBox.appendChild(yesButton);
-        messageBox.appendChild(noButton);
+        messageBox.appendChild(buttonContainer);
 
         //Agregar el cuadro de mensaje al overlay
         overlay.appendChild(messageBox);

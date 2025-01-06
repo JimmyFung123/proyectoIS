@@ -4,11 +4,11 @@ let verificarCedula = async (cedula,num)=>{
     try {
         let respuesta;
         if(num===1){
-            respuesta = await fetch(`http://localhost:8085/api/entrenador/exist/${cedula}`);  
+            respuesta = await fetch(`http://localhost:8085/api/administrador/exist/${cedula}`);  
         }else if(num===2){
-            respuesta = await fetch(`http://localhost:8085/api/personal/exist/${cedula}`);
+            respuesta = await fetch(`http://localhost:8085/api/entrenador/exist/${cedula}`);
         }else{
-            respuesta = await fetch(`http://localhost:8085/api/administrador/exist/${cedula}`);
+            respuesta = await fetch(`http://localhost:8085/api/personal/exist/${cedula}`);
         }
 
         if(!respuesta.ok){
@@ -26,11 +26,11 @@ let verificarEmail = async (email, num)=>{
     try {
         let respuesta;
         if(num===1){
-            respuesta = await fetch(`http://localhost:8085/api/entrenador/exist2/${email}`);
-        }else if(num===2){
-            respuesta = await fetch(`http://localhost:8085/api/personal/exist2/${email}`);
-        }else{
             respuesta = await fetch(`http://localhost:8085/api/administrador/exist2/${email}`);
+        }else if(num===2){
+            respuesta = await fetch(`http://localhost:8085/api/entrenador/exist2/${email}`);
+        }else{
+            respuesta = await fetch(`http://localhost:8085/api/personal/exist2/${email}`);
         }
 
         if(!respuesta.ok){
@@ -48,11 +48,11 @@ let verificarTelefono = async (telefono, num)=>{
     try {
         let respuesta;
         if(num===1){
-            respuesta = await fetch(`http://localhost:8085/api/entrenador/exist3/${telefono}`);
-        }else if(num===2){
-            respuesta = await fetch(`http://localhost:8085/api/personal/exist3/${telefono}`);
-        }else{
             respuesta = await fetch(`http://localhost:8085/api/administrador/exist3/${telefono}`);
+        }else if(num===2){
+            respuesta = await fetch(`http://localhost:8085/api/entrenador/exist3/${telefono}`);
+        }else{
+            respuesta = await fetch(`http://localhost:8085/api/personal/exist3/${telefono}`);
         }
 
         if(!respuesta.ok){
@@ -68,63 +68,6 @@ let verificarTelefono = async (telefono, num)=>{
 
 boton.addEventListener("click", async evento=>{
     evento.preventDefault();
-    let string = "";
-
-    if(!isNaN(document.getElementById("cedula").value) ){
-        const cedula = document.getElementById("cedula").value;
-
-        if(await verificarCedula(cedula,1)){
-            string = "Existe un entrenador registrado con esa misma cedula";
-            mostrarMensajeError(string);
-            return;
-        }else if(await verificarCedula(cedula,2)){
-            string = "Existe un empleado común registrado con esa misma cedula";
-            mostrarMensajeError(string);
-            return;
-        }else if(await verificarCedula(cedula,3)){
-            string = "Existe un administrador registrado con esa misma cedula"; 
-            mostrarMensajeError(string);
-            return;
-        }
-
-    }
-
-    if(document.getElementById("email").value != ""){
-        const email = document.getElementById("email").value;
-        
-        if(await verificarEmail(email,1)){
-            string = "Existe un entrenador registrado con ese mismo email";
-            mostrarMensajeError(string);
-            return;
-        }else if(await verificarEmail(email,2)){
-            string = "Existe un empleado común registrado con ese mismo email";
-            mostrarMensajeError(string);
-            return;
-        }else if(await verificarEmail(email,3)){
-            string = "Existe un administrador registrado con ese mismo email";
-            mostrarMensajeError(string);
-            return;
-        }
-    }
-
-    if(document.getElementById("telefono").value !== ""){
-        const telefono = document.getElementById("num").value + "-" + document.getElementById("telefono").value;
-
-        if(await verificarTelefono(telefono,1)){
-            string = "Existe un entrenador registrado con ese mismo teléfono";
-            mostrarMensajeError(string);
-            return;
-        }else if(await verificarTelefono(telefono,2)){
-            string = "Existe un empleado común registrado con ese mismo teléfono";
-            mostrarMensajeError(string);
-            return;
-        }else if(await verificarTelefono(telefono,3)){
-            string = "Existe un administrador registrado con ese mismo teléfono";
-            mostrarMensajeError(string);
-            return;
-        }
-    }
-    
     registrarEntrenador();
 })
 
@@ -176,7 +119,7 @@ cedulaInput.addEventListener("blur", ()=>{
     const cedulaValue = parseInt(cedulaInput.value);
 
     //Verificar si la cédula es un número y esta en el rgo correcto
-    if(isNaN(cedulaValue) || cedulaValue < 10000000 || cedulaValue > 40000000){
+    if(isNaN(cedulaValue) || cedulaValue < 9000000 || cedulaValue > 40000000){
         cedulaError.style.display = "inline";
     }else{
         cedulaError.style.display = "none";
@@ -388,28 +331,6 @@ partDirigidoInput.addEventListener("focus", function(){
 })
 //Termina la validación del campo partDirigido
 
-//Validación del campo equipoDirigido
-let equipoDirigidoInput = document.getElementById("equipoDirigido");
-let equipoDirigidoError = document.getElementById("equipoDirigidoError");
-
-//Validar en el evento blur
-equipoDirigidoInput.addEventListener("blur", function(){
-    const equipoDirigidoValue = equipoDirigidoInput.value.trim();
-
-    //Verificar si el campo está vacío o tiene menos de 2 caracteres
-    if(equipoDirigidoValue.length < 2){
-        equipoDirigidoError.style.display = "inline";
-    }else{
-        equipoDirigidoError.style.display = "none";
-    }
-})
-
-//Limpiar el mensaje de error en el evento focus
-equipoDirigidoInput.addEventListener("focus", function(){
-    equipoDirigidoError.style.display = "none";
-})
-//Termina la validación del campo equipoDirigido
-
 let registrarEntrenador = async()=>{
     
     try {
@@ -441,8 +362,17 @@ let registrarEntrenador = async()=>{
             valid = false;
         }
 
-        if(isNaN(campos.cedula) || campos.cedula < 10000000 || campos.cedula > 40000000){
-            mensajeError += "La <span class='campo-errado'>Cédula</span> debe ser un número entre 10,000,000 y 40,000,000 y no puede estar vacío.\n";;
+        if(isNaN(campos.cedula) || campos.cedula < 9000000 || campos.cedula > 40000000){
+            mensajeError += "La <span class='campo-errado'>Cédula</span> debe ser un número entre 9,000,000 y 40,000,000 y no puede estar vacío.\n";;
+            valid = false;
+        }else if(await verificarCedula(campos.cedula,1)){
+            mensajeError += "Existe un administrador registrado con esa <span class='campo-errado'>misma Cédula</span>.\n";
+            valid = false;
+        }else if(await verificarCedula(campos.cedula,2)){
+            mensajeError += "Existe un entrenador registrado con esa <span class='campo-errado'>misma Cédula</span>.\n";
+            valid = false;
+        }else if(await verificarCedula(campos.cedula,3)){
+            mensajeError += "Existe un empleado común registrado con esa <span class='campo-errado'>misma Cédula</span>.\n";
             valid = false;
         }
 
@@ -459,10 +389,28 @@ let registrarEntrenador = async()=>{
         if(!campos.correo){
             mensajeError += "El <span class='campo-errado'>Correo</span> no puede estar vacío.\n";
             valid = false;
+        }else if(await verificarEmail(campos.correo,1)){
+            mensajeError += "Existe un administrador registrado con ese <span class='campo-errado'>mismo Correo</span>.\n";
+            valid = false;
+        }else if(await verificarEmail(campos.correo,2)){
+            mensajeError += "Existe un entrenador registrado con ese <span class='campo-errado'>mismo Correo</span>.\n";
+            valid = false;
+        }else if(await verificarEmail(campos.correo,3)){
+            mensajeError += "Existe un empleado común registrado con ese <span class='campo-errado'>mismo Correo</span>.\n";
+            valid = false;
         }
 
         if(!campos.telefono || campos.telefono.length < 12 || campos.telefono.length > 12){
             mensajeError += "El <span class='campo-errado'>Telefono</span> no puede estar vacío y debe tener 7 dígitos.\n";
+            valid = false;
+        }else if(await verificarTelefono(campos.telefono,1)){
+            mensajeError += "Existe un administrador registrado con ese <span class='campo-errado'>mismo Número Telefónico</span>.\n";
+            valid = false;
+        }else if(await verificarTelefono(campos.telefono,2)){
+            mensajeError += "Existe un entrenador registrado con ese <span class='campo-errado'>mismo Número Telefónico</span>.\n";
+            valid = false;
+        }else if(await verificarTelefono(campos.telefono,3)){
+            mensajeError += "Existe un empleado común registrado con ese <span class='campo-errado'>mismo Número Telefónico</span>.\n";
             valid = false;
         }
 
@@ -477,12 +425,7 @@ let registrarEntrenador = async()=>{
         }
 
         if(isNaN(campos.partdirigido) || campos.partdirigido < 0 || campos.partdirigido > 200){
-            mensajeError += "El campo <span class='campo-errado'>Patidos Dirigidos</span> debe ser un número entero y estar entre 0 y 200 y no puede estar vacío.\n";
-            valid = false;
-        }
-
-        if(!campos.entrenandoEquipo || campos.entrenandoEquipo.length < 2){
-            mensajeError += "El campo <span class='campo-errado'>Equipo Dirigido</span> no puede estar vacío.\n";
+            mensajeError += "El campo <span class='campo-errado'>Patidos Dirigidos</span> debe ser un número entero, debe de estar entre 0 y 200 y no puede estar vacío.\n";
             valid = false;
         }
 

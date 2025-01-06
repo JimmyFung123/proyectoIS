@@ -246,6 +246,8 @@ tbody tr:hover {
 .message-box button {
     padding: 10px 20px;
     background: #4CAF50;
+    font-size: 22.5px;
+    width: 20%;
     color: white;
     border: none;
     border-radius: 5px;
@@ -257,6 +259,8 @@ tbody tr:hover {
 
 .message-box button:hover {
     background: #45a049;
+    transform: translateY(-2px);
+    font-weight: bold;
 }
 
 /* Estilo para el cuadro de mensaje de error */
@@ -311,6 +315,9 @@ tbody tr:hover {
     max-width: 80%; /* Ancho máximo */
     margin: 0 auto; /* Centrado horizontal */
     box-sizing: border-box; /* Incluye el padding en el ancho y el borde en el tamaño total*/
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .message-boxConfirmacion h2 {
@@ -318,17 +325,25 @@ tbody tr:hover {
     text-align: center;
 }
 
+.message-boxConfirmacion .button-container{
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
 .message-boxConfirmacion button {
-    padding: 10px 20px;
+    padding: 15px 30px;
     font-size: 25px;
+    width: 150px;
+    height: 50px;
     color: white;
     border: none;
     border-radius: 5px;
     cursor: pointer;
+    margin: 10px 0;
     position: relative;
-    left: 300px;
+    left: 5%;
     top: 5px;
-    margin-right: 30px;
 }
 
 .message-boxConfirmacion button#btn-1{
@@ -338,6 +353,7 @@ tbody tr:hover {
 .message-boxConfirmacion button#btn-1:hover {
     background: #45a049;
     transform: translateY(-2px);
+    font-weight: bold;
 }
 
 .message-boxConfirmacion button#btn-2{
@@ -347,4 +363,5 @@ tbody tr:hover {
 .message-boxConfirmacion button#btn-2:hover {
     background: #c0392b;
     transform: translateY(-2px);
+    font-weight: bold;
 }

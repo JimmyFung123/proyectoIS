@@ -240,7 +240,7 @@ function mostrarMensajeConfirmacion() {
         const messageTitle = document.createElement('h2');
         messageTitle.textContent = '¿Estás seguro de eliminar el usuario?';
 
-        //Crear el contenerdor de los botones
+        //Crear el contenedor de los botones
         const buttonContainer = document.createElement('div');
         buttonContainer.className = 'button-container';
 

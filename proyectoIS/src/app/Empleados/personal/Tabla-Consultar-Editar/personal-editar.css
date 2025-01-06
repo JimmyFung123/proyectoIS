@@ -258,6 +258,8 @@ h2{
 .message-box button {
     padding: 10px 20px;
     background: #4CAF50;
+    font-size: 22.5px;
+    width: 20%;
     color: white;
     border: none;
     border-radius: 5px;
@@ -266,6 +268,8 @@ h2{
 
 .message-box button:hover {
     background: #45a049;
+    transform: translateY(-2px);
+    font-weight: bold;
 }
 
 /* Estilo para el cuadro de mensaje de error */
@@ -277,6 +281,9 @@ h2{
     max-width: 80%; /* Ancho máximo */
     margin: 0 auto; /* Centrado horizontal */
     box-sizing: border-box; /* Incluye el padding en el ancho y el borde en el tamaño total*/
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .message-boxError h2 {
@@ -291,15 +298,21 @@ h2{
     border: none;
     border-radius: 5px;
     cursor: pointer;
+    font-size: large;
+    margin-top: 15px;
 }
 
 .message-boxError button:hover {
     background: #45a049;
+    transform: translateY(-2px);
+    font-weight: bold;
 }
 
 .message-boxError ul{
     list-style-type: none; /*Quita los ptos de la lista*/
     padding: 0; /*Quita el padding de la lista*/
+    margin: 0;
+    font-size: 20px;
 }
 
 .message-boxError li{
