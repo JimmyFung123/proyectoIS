@@ -81,18 +81,23 @@ let borrarImplemento = async (id) => {
 
 function mensajeConfimacionBorrado() {
     return new Promise((resolve) => {
-        // Crear el overlay
+        //crear el overlay
         const overlay = document.createElement("div");
         overlay.className = 'overlay';
 
-        // Crear el cuadro de mensaje
+        //Crear el cuadro de mnsaje
         const messageBox = document.createElement("div");
-        messageBox.className = 'message-box';
+        messageBox.className = 'message-boxConfirmacion';
 
-        // Crear el título del mensaje
+        //Crear el título del mensaje
         const messageTitle = document.createElement('h2');
-        messageTitle.textContent = '¿Estás seguro de borrar este implemento?';
+        messageTitle.textContent = '¿Estás seguro de eliminar este implemento?';
 
+        //Crear el contenedor de los botones
+        const buttonContainer = document.createElement('div');
+        buttonContainer.className = 'button-container';
+
+        //Crear los botones de Sí y No
         const yesButton = document.createElement("button");
         yesButton.setAttribute("id", "btn-1");
         yesButton.innerText = "Sí";
@@ -101,21 +106,30 @@ function mensajeConfimacionBorrado() {
         noButton.setAttribute("id", "btn-2");
         noButton.innerText = "No";
 
-        messageBox.appendChild(messageTitle);
-        messageBox.appendChild(yesButton);
-        messageBox.appendChild(noButton);
+        //Agregar los botones al contenedor
+        buttonContainer.appendChild(yesButton);
+        buttonContainer.appendChild(noButton);
 
+        //Agregar el título y los botones al cuadro de mensaje
+        messageBox.appendChild(messageTitle);
+        messageBox.appendChild(buttonContainer);
+
+        //Agregar el cuadro de mensaje al overlay
         overlay.appendChild(messageBox);
+
+        //Agregar el overlay al body del documento
         document.body.appendChild(overlay);
 
+        //Agregar el evento click al botón de Sí
         yesButton.addEventListener('click', () => {
-            overlay.remove();
-            resolve(true); // Resolvemos la promesa con true
+            overlay.remove(); //Eliminar el overlay al hacer clic en Sí
+            resolve(true); //Resolver la promesa con true
         });
 
+        //Agregar el evento click al botón de No
         noButton.addEventListener('click', () => {
-            overlay.remove();
-            resolve(false); // Resolvemos la promesa con false
+            overlay.remove(); //Eliminar el overlay al hacer clic en No
+            resolve(false); //Resolver la promesa con false
         });
     });
 }
