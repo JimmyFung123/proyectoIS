@@ -6,8 +6,8 @@ document.addEventListener("DOMContentLoaded", ()=>{
     togglePassword.addEventListener("click",()=>{
         const type = passwordInput.getAttribute("type") === "password" ? "text" : "password";
         passwordInput.setAttribute("type",type);
-        togglePassword.classList.toggle("fa-lock"); //Ícono de cerradura cerrada
-        togglePassword.classList.toggle("fa-lock-open"); //Ícono de cerradura abierta
+        togglePassword.classList.toggle("fa-eye"); //Ícono de ojo cerrada
+        togglePassword.classList.toggle("fa-eye-slash"); //Ícono de ojo abierta
     })
 })
 

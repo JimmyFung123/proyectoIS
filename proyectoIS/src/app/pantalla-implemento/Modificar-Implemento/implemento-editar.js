@@ -64,7 +64,7 @@ boton.addEventListener("click", async evento=>{
     const id = params.get('id');
 
     if(!id){
-        alert('No se proporcionó el ID del implemento');
+        mostrarMensajeError('No se proporcionó el ID del implemento');
         return;
     }
 
@@ -74,25 +74,11 @@ boton.addEventListener("click", async evento=>{
         if(!peticion.ok){
             throw new Error('Error al cargar el implemento');
         }
-
-        const implemento = await peticion.json();
-        let nombre = document.getElementById("nombre").value;
-        if(nombre === ""){
-            alert("El nombre del implemento no puede estar vacío.");
-            return;
-        }else{
-            const existe = await verificarNombreConIsNombre(nombre);
-            if(existe && nombre !==implemento.nombre){
-                alert("El nombre del implemento ya existe. Por favor, ingrese un nombre diferente.");
-                return;
-            }else if(nombre === implemento.nombre || !existe){
-                guardarModificacion();
-            }
-        }
+        guardarModificacion();
     }
     catch(error){
         console.error("Error al cargar los datos del implemento:", error);
-        alert("Ocurrio un error al intentar cargar los datos del implemento.");
+        mostrarMensajeError("Ocurrio un error al intentar cargar los datos del implemento.");
     }
 });
 
@@ -222,7 +208,7 @@ verificarCantidad.addEventListener("focus",function(){
 async function guardarModificacion(){
     const params = new URLSearchParams(window.location.search);
     const id = params.get('id');
-    let confirmacion = await mensajeConfimacionModificacion();
+    let confirmacion = await mostrarMensajeConfirmacion();
     if(confirmacion){
 
         let campos = {};
@@ -372,20 +358,25 @@ function mostrarMensajeError(mensaje) {
     document.body.appendChild(overlay);
 }
 
-function mensajeConfimacionModificacion() {
+function mostrarMensajeConfirmacion() {
     return new Promise((resolve) => {
-        // Crear el overlay
+        //crear el overlay
         const overlay = document.createElement("div");
         overlay.className = 'overlay';
 
-        // Crear el cuadro de mensaje
+        //Crear el cuadro de mnsaje
         const messageBox = document.createElement("div");
-        messageBox.className = 'message-box';
+        messageBox.className = 'message-boxConfirmacion';
 
-        // Crear el título del mensaje
+        //Crear el título del mensaje
         const messageTitle = document.createElement('h2');
         messageTitle.textContent = '¿Estás seguro de modificar este implemento?';
 
+        //Crear el contenedor de los botones
+        const buttonContainer = document.createElement('div');
+        buttonContainer.className = 'button-container';
+
+        //Crear los botones de Sí y No
         const yesButton = document.createElement("button");
         yesButton.setAttribute("id", "btn-1");
         yesButton.innerText = "Sí";
@@ -394,21 +385,30 @@ function mensajeConfimacionModificacion() {
         noButton.setAttribute("id", "btn-2");
         noButton.innerText = "No";
 
-        messageBox.appendChild(messageTitle);
-        messageBox.appendChild(yesButton);
-        messageBox.appendChild(noButton);
+        //Agregar los botones al contenedor
+        buttonContainer.appendChild(yesButton);
+        buttonContainer.appendChild(noButton);
 
+        //Agregar el título y los botones al cuadro de mensaje
+        messageBox.appendChild(messageTitle);
+        messageBox.appendChild(buttonContainer);
+
+        //Agregar el cuadro de mensaje al overlay
         overlay.appendChild(messageBox);
+
+        //Agregar el overlay al body del documento
         document.body.appendChild(overlay);
 
+        //Agregar el evento click al botón de Sí
         yesButton.addEventListener('click', () => {
-            overlay.remove();
-            resolve(true); // Resolvemos la promesa con true
+            overlay.remove(); //Eliminar el overlay al hacer clic en Sí
+            resolve(true); //Resolver la promesa con true
         });
 
+        //Agregar el evento click al botón de No
         noButton.addEventListener('click', () => {
-            overlay.remove();
-            resolve(false); // Resolvemos la promesa con false
+            overlay.remove(); //Eliminar el overlay al hacer clic en No
+            resolve(false); //Resolver la promesa con false
         });
     });
 }
