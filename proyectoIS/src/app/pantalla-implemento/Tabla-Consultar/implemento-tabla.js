@@ -70,6 +70,11 @@ let borrarImplemento = async (id) => {
                     }
                 }
             )
+            if(peticion.ok){
+                mostrarMensajeExito();
+            }else{
+                mostrarMensajeErrorBorrado();
+            }
         }catch(error){
             console.error("Error al eliminar el implemento:", error);
             //alert("Ocurrio un error al intentar eliminar el implemento.");
@@ -132,6 +137,39 @@ function mensajeConfimacionBorrado() {
             resolve(false); //Resolver la promesa con false
         });
     });
+}
+
+function mostrarMensajeExito() {
+    //crear el overlay
+    const overlay = document.createElement("div");
+    overlay.className = 'overlay';
+
+    //Crear el cuadro de mnsaje
+    const messageBox = document.createElement("div");
+    messageBox.className = 'message-box';
+
+    //Crear el título del mensaje
+    const messageTitle = document.createElement('h2');
+    messageTitle.textContent = 'Implemento eliminado con éxito';
+
+    //Crear el botón de OK
+    const okButton = document.createElement('button');
+    okButton.id = 'okButton';
+    okButton.innerText = 'OK';
+    okButton.addEventListener('click', function() {
+        overlay.remove(); //Eliminar el overlay al hacer clic en OK 
+        window.location.href = "../Tabla-Consultar/implemento-tabla.html"; // Redirigir a la tabla
+    });
+
+    //Agregar el título y el botón al cuadro de mensaje
+    messageBox.appendChild(messageTitle);
+    messageBox.appendChild(okButton);
+
+    //Agregar el cuadro de mensaje al overlay
+    overlay.appendChild(messageBox);
+
+    //Agregar el overlay al body del documento
+    document.body.appendChild(overlay);
 }
 
 function mostrarMensajeErrorBorrado() {
