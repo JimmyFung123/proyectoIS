@@ -25,12 +25,12 @@ async function cargarDatosImplementos(){
         }
         else{
             console.error("Error al cargar los datos de implemento");
-            alert("No se encontró el implemento.");
+            mostrarMensajeError("No se encontró el implemento.");
         }
 
     }catch(error){
         console.error("Error al cargar los datos del implemento:", error);
-        alert("Ocurrio un error al intentar cargar los datos del implemento.");
+        mostrarMensajeError("Ocurrio un error al intentar cargar los datos del implemento.");
     }
 }
 
@@ -189,45 +189,38 @@ async function guardarModificacion(){
         campos.marca = document.getElementById("marca").value;
         campos.cantidad = document.getElementById("cantidad").value;
 
-        /*const implemento = {
-            id: id,
-            nombre: document.getElementById("nombre").value,
-            tipo: document.getElementById("tipo").value,
-            material: document.getElementById("material").value,
-            marca: document.getElementById("marca").value,
-            cantidad: parseInt(document.getElementById("cantidad").value)
-        };*/
-
         let mensajeError = "";
         let valid = true;
         
-        if(!campos.nombre){
-            mensajeError += "Debe ingresar el nombre del implemento. ";
+        if(!campos.nombre || campos.nombre.length < 3 || campos.nombre.length > 20){
+            mensajeError += "El <span class='campo-errado'>Nombre del Implemento</span> no puede estar vacío y solo se permiten de 3 a 20 caracteres.\n";
+            valid = false;
+        }else if(await verificarNombreConIsNombre(campos.nombre)){
+            mensajeError += "El <span class='campo-errado'>Nombre del Implemento</ span> ya existe.\n";
             valid = false;
         }
         
         if(!campos.tipo){
-            mensajeError += "Debe ingresar el tipo del implemento. ";
+            mensajeError += "Debe ingresar el <span class='campo-errado'>Tipo del Implemento</span>.\n";
             valid = false;
         }
         
         if(!campos.material){
-            mensajeError += "Debe ingresar el material del implemento. ";
+            mensajeError += "Debe ingresar el <span class='campo-errado'>Material del Implemento</span>.\n";
             valid = false;
         }
         
         if(!campos.marca){
-            mensajeError += "Debe ingresar la marca del implemento. ";
+            mensajeError += "Debe ingresar la <span class='campo-errado'>Marca del Implemento</span>.\n";
             valid = false;
         }
         
-        if(isNaN(campos.cantidad) || campos.cantidad<0 || campos.cantidad > 40){
-            mensajeError += "Debe ingresar una cantidad válida entre 0 y 40. ";
+        if(isNaN(campos.cantidad) || campos.cantidad <= 0 || campos.cantidad > 40){
+            mensajeError += "Debe ingresar una <span class='campo-errado'>Cantidad</span> válida entre 0 y 40. ";
             valid = false;
         }
         
         if(!valid){
-            //alert(mensajeError);
             mostrarMensajeError(mensajeError);
             return;
         }
@@ -243,25 +236,21 @@ async function guardarModificacion(){
             })
     
             if(peticion.ok){
-                /*alert("Implemento modificado correctamente");
-                window.location.href = "../Tabla-Consultar/implemento-tabla.html";*/
                 mostrarMensajeExito();
             }else{
-                alert("Error al modificar el implemento");
+                mostrarMensajeError("Error al modificar el implemento");
                 console.error("Error:", await peticion.text());
             }
     
         }catch(error){
             console.error("Error al guardar los cambios:", error);
-            alert("Ocurrio un error al intentar guardar los cambios del implemento.");
+            mostrarMensajeError("Ocurrio un error al intentar guardar los cambios del implemento.");
             return;
         }
     }else{
         window.location.href = "../Tabla-Consultar/implemento-tabla.html";
     }
 }
-
-/*document.addEventListener("DOMContentLoaded",cargarDatosImplementos);*/
 
 function mostrarMensajeExito() {
     //crear el overlay

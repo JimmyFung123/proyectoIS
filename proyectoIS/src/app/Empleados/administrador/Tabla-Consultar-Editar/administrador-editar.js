@@ -348,150 +348,153 @@ let verificarTelefono = async (telefono,num)=>{
 }
 
 async function guardarCambios(administrador,id){
-    
-    try{
-        let campos = {};
-        let cedula = true; let correo = true; let telefono = true;
+    if(await mostrarMensajeConfirmacion()){
+        try{
+            let campos = {};
+            let cedula = true; let correo = true; let telefono = true;
 
-        campos.nombre = document.getElementById("nombre").value;
-        
-        if(parseInt(document.getElementById("cedula").value) === administrador.cedula){
-            campos.cedula = parseInt(document.getElementById("cedula").value); //Si la cédula no cambia
-        }else{
-            campos.cedula = parseInt(document.getElementById("cedula").value); //Si la cédula cambia
-            cedula = false;
-        }
-        
-        campos.sexo = document.getElementById("sexo").value;
-        campos.edad = parseInt(document.getElementById("edad").value);
-        campos.nacionalidad = document.getElementById("nacionalidad").value;
-        
-        if(document.getElementById("email").value === administrador.correo){
-            campos.correo = document.getElementById("email").value; //Si el correo no cambia
-        }else{
-            campos.correo = document.getElementById("email").value; //Si el correo cambia
-            correo = false;
-        }
-
-        if(document.getElementById("num").value + "-" + document.getElementById("telefono").value === administrador.telefono){
-            campos.telefono = document.getElementById("num").value + "-" + document.getElementById("telefono").value; //Si el teléfono no cambia
-        }else{
-            campos.telefono = document.getElementById("num").value + "-" + document.getElementById("telefono").value;   //Si el teléfono cambia
-            telefono = false;
-        }
-        
-        campos.rol = document.getElementById("rol").value;
-        campos.sueldo = parseFloat(document.getElementById("sueldo").value);
-        campos.stlaboral = document.getElementById("stLaboral").value;
-        campos.experiencia = parseInt(document.getElementById("experiencia").value);
-        campos.especializacion = document.getElementById("especializacion").value;
-        campos.username = administrador.username;
-        campos.password = administrador.password;
-
-        //Validaciones
-        let valid = true;
-        let mensajeError = "";
-
-        if(!campos.nombre || campos.nombre.length < 2 || campos.nombre.length > 30){
-            mensajeError += "El <span class='campo-errado'>Nombre</span> no puede estar vacío y solo se permiten de 2 a 30 caracteres.\n";
-            valid = false;
-        }
-
-        if(isNaN(campos.cedula) || campos.cedula <= 9000000 || campos.cedula >= 40000000){
-            mensajeError += "La <span class='campo-errado'>Cédula</span> debe ser un número entre 9,000,000 y 40,000,000 y no puede estar vacío.\n";
-            valid = false;
-        }else if(!cedula){
-            if(await verificarCedula(campos.cedula,1)){
-                mensajeError += "Existe un administrador registrado con esa <span class='campo-errado'>misma Cédula</span>.\n";
-                valid = false;
-            }else if(await verificarCedula(campos.cedula,2)){
-                mensajeError += "Existe un entrenador registrado con esa <span class='campo-errado'>misma Cédula</span>.\n";
-                valid = false;
-            }else if(await verificarCedula(campos.cedula,3)){
-                mensajeError += "Existe un empleado común registrado con esa <span class='campo-errado'>misma Cédula</span>.\n";
-                valid = false;
-            }
-        }
-
-        if(isNaN(campos.edad) || campos.edad < 20 || campos.edad > 80){
-            mensajeError += "La <span class='campo-errado'>Edad</span> debe de ser un número entre 20 y 80, y no puede estar vacía.\n";
-            valid = false;
-        }
-
-        if(!campos.nacionalidad || campos.nacionalidad.length < 3 || campos.nacionalidad.length > 25){
-            mensajeError += "La <span class='campo-errado'>Nacionalidad</span> no puede estar vacía y solo se permiten de 3 a 25 caracteres.\n";
-            valid = false;
-        }
-
-        if(!campos.correo){
-            mensajeError += "El <span class='campo-errado'>Correo</span> no puede estar vacío.\n";
-            valid = false;
-        }else if(!correo){
-            if(await verificarCorreo(campos.correo,1)){
-                mensajeError += "Existe un administrador registrado con esa <span class='campo-errado'>mismo Correo</span>.\n";
-                valid = false;
-            }else if(await verificarCorreo(campos.correo,2)){
-                mensajeError += "Existe un entrenador registrado con esa <span class='campo-errado'>mismo Correo</span>.\n";
-                valid = false;
-            }else if(await verificarCorreo(campos.correo,3)){
-                mensajeError += "Existe un empleado común registrado con esa <span class='campo-errado'>mismo Correo</span>.\n";
-                valid = false;
-            }
-        }
-
-        if(!campos.telefono || campos.telefono.length < 12 || campos.telefono.length > 12){
-            mensajeError += "El <span class='campo-errado'>Telefono</span> no puede estar vacío y debe tener 7 dígitos.\n";
-            valid = false;
-        }else if(!telefono){
-            if(await verificarTelefono(campos.telefono,1)){
-                mensajeError += "Existe un administrador registrado con esa <span class='campo-errado'>mismo Número Telefónico</span>.\n";
-                valid = false;
-            }else if(await verificarTelefono(campos.telefono,2)){
-                mensajeError += "Existe un entrenador registrado con esa <span class='campo-errado'>mismo Número Telefónico</span>.\n";
-                valid = false;
-            }else if(await verificarTelefono(campos.telefono,3)){
-                mensajeError += "Existe un empleado común registrado con esa <span class='campo-errado'>mismo Número Telefónico</span>.\n";
-                valid = false;
-            }
-        }
-
-        if(isNaN(campos.sueldo) || campos.sueldo < 3.60 || campos.sueldo > 3000.00){
-            mensajeError += "El <span class='campo-errado'>Sueldo</span> debe ser un número entre $3.60 y $3000.00, y no puede estar vacío.\n";
-            valid = false;
-        }
-
-        if(isNaN(campos.experiencia) || campos.experiencia < 0 || campos.experiencia > 60){
-            mensajeError += "La <span class='campo-errado'>Experiencia</span> debe ser un número entre 0 y 60, y no puede estar vacía.\n";
-            valid = false;
-        }else if(campos.edad <= campos.experiencia){
-            mensajeError += "La <span class='campo-errado'>Experiencia</span> no puede ser mayor a la <span class='campo-errado'>Edad</span >.\n";
-            valid = false;
-        }else if((campos.edad - campos.experiencia)<20){
-            mensajeError += "La <span class='campo-errado'>Edad</span> no puede ser menor a 20 años, y la <span class='campo-errado'>Experiencia</span> no puede ser superior o igual a la <span class='campo-errado'>Edad</span> .\n";
-            valid = false;
-        }
-
-        if(!valid){
-            mostrarMensajeError(mensajeError);
-            return;
-        }else{
-            const respuesta = await fetch(`http://localhost:8085/api/administrador/update/${id}`, {
-                method: 'PUT',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify(campos),
-            });
-
-            if(respuesta.ok){
-                mostrarMensajeExito();
+            campos.nombre = document.getElementById("nombre").value;
+            
+            if(parseInt(document.getElementById("cedula").value) === administrador.cedula){
+                campos.cedula = parseInt(document.getElementById("cedula").value); //Si la cédula no cambia
             }else{
-                mostrarMensajeError('Ha ocurrido un error al modificar los datos del Administrador.');
+                campos.cedula = parseInt(document.getElementById("cedula").value); //Si la cédula cambia
+                cedula = false;
             }
+            
+            campos.sexo = document.getElementById("sexo").value;
+            campos.edad = parseInt(document.getElementById("edad").value);
+            campos.nacionalidad = document.getElementById("nacionalidad").value;
+            
+            if(document.getElementById("email").value === administrador.correo){
+                campos.correo = document.getElementById("email").value; //Si el correo no cambia
+            }else{
+                campos.correo = document.getElementById("email").value; //Si el correo cambia
+                correo = false;
+            }
+
+            if(document.getElementById("num").value + "-" + document.getElementById("telefono").value === administrador.telefono){
+                campos.telefono = document.getElementById("num").value + "-" + document.getElementById("telefono").value; //Si el teléfono no cambia
+            }else{
+                campos.telefono = document.getElementById("num").value + "-" + document.getElementById("telefono").value;   //Si el teléfono cambia
+                telefono = false;
+            }
+            
+            campos.rol = document.getElementById("rol").value;
+            campos.sueldo = parseFloat(document.getElementById("sueldo").value);
+            campos.stlaboral = document.getElementById("stLaboral").value;
+            campos.experiencia = parseInt(document.getElementById("experiencia").value);
+            campos.especializacion = document.getElementById("especializacion").value;
+            campos.username = administrador.username;
+            campos.password = administrador.password;
+
+            //Validaciones
+            let valid = true;
+            let mensajeError = "";
+
+            if(!campos.nombre || campos.nombre.length < 2 || campos.nombre.length > 30){
+                mensajeError += "El <span class='campo-errado'>Nombre</span> no puede estar vacío y solo se permiten de 2 a 30 caracteres.\n";
+                valid = false;
+            }
+
+            if(isNaN(campos.cedula) || campos.cedula <= 9000000 || campos.cedula >= 40000000){
+                mensajeError += "La <span class='campo-errado'>Cédula</span> debe ser un número entre 9,000,000 y 40,000,000 y no puede estar vacío.\n";
+                valid = false;
+            }else if(!cedula){
+                if(await verificarCedula(campos.cedula,1)){
+                    mensajeError += "Existe un administrador registrado con esa <span class='campo-errado'>misma Cédula</span>.\n";
+                    valid = false;
+                }else if(await verificarCedula(campos.cedula,2)){
+                    mensajeError += "Existe un entrenador registrado con esa <span class='campo-errado'>misma Cédula</span>.\n";
+                    valid = false;
+                }else if(await verificarCedula(campos.cedula,3)){
+                    mensajeError += "Existe un empleado común registrado con esa <span class='campo-errado'>misma Cédula</span>.\n";
+                    valid = false;
+                }
+            }
+
+            if(isNaN(campos.edad) || campos.edad < 20 || campos.edad > 80){
+                mensajeError += "La <span class='campo-errado'>Edad</span> debe de ser un número entre 20 y 80, y no puede estar vacía.\n";
+                valid = false;
+            }
+
+            if(!campos.nacionalidad || campos.nacionalidad.length < 3 || campos.nacionalidad.length > 25){
+                mensajeError += "La <span class='campo-errado'>Nacionalidad</span> no puede estar vacía y solo se permiten de 3 a 25 caracteres.\n";
+                valid = false;
+            }
+
+            if(!campos.correo){
+                mensajeError += "El <span class='campo-errado'>Correo</span> no puede estar vacío.\n";
+                valid = false;
+            }else if(!correo){
+                if(await verificarCorreo(campos.correo,1)){
+                    mensajeError += "Existe un administrador registrado con esa <span class='campo-errado'>mismo Correo</span>.\n";
+                    valid = false;
+                }else if(await verificarCorreo(campos.correo,2)){
+                    mensajeError += "Existe un entrenador registrado con esa <span class='campo-errado'>mismo Correo</span>.\n";
+                    valid = false;
+                }else if(await verificarCorreo(campos.correo,3)){
+                    mensajeError += "Existe un empleado común registrado con esa <span class='campo-errado'>mismo Correo</span>.\n";
+                    valid = false;
+                }
+            }
+
+            if(!campos.telefono || campos.telefono.length < 12 || campos.telefono.length > 12){
+                mensajeError += "El <span class='campo-errado'>Telefono</span> no puede estar vacío y debe tener 7 dígitos.\n";
+                valid = false;
+            }else if(!telefono){
+                if(await verificarTelefono(campos.telefono,1)){
+                    mensajeError += "Existe un administrador registrado con esa <span class='campo-errado'>mismo Número Telefónico</span>.\n";
+                    valid = false;
+                }else if(await verificarTelefono(campos.telefono,2)){
+                    mensajeError += "Existe un entrenador registrado con esa <span class='campo-errado'>mismo Número Telefónico</span>.\n";
+                    valid = false;
+                }else if(await verificarTelefono(campos.telefono,3)){
+                    mensajeError += "Existe un empleado común registrado con esa <span class='campo-errado'>mismo Número Telefónico</span>.\n";
+                    valid = false;
+                }
+            }
+
+            if(isNaN(campos.sueldo) || campos.sueldo < 3.60 || campos.sueldo > 3000.00){
+                mensajeError += "El <span class='campo-errado'>Sueldo</span> debe ser un número entre $3.60 y $3000.00, y no puede estar vacío.\n";
+                valid = false;
+            }
+
+            if(isNaN(campos.experiencia) || campos.experiencia < 0 || campos.experiencia > 60){
+                mensajeError += "La <span class='campo-errado'>Experiencia</span> debe ser un número entre 0 y 60, y no puede estar vacía.\n";
+                valid = false;
+            }else if(campos.edad <= campos.experiencia){
+                mensajeError += "La <span class='campo-errado'>Experiencia</span> no puede ser mayor a la <span class='campo-errado'>Edad</span >.\n";
+                valid = false;
+            }else if((campos.edad - campos.experiencia)<20){
+                mensajeError += "La <span class='campo-errado'>Edad</span> no puede ser menor a 20 años, y la <span class='campo-errado'>Experiencia</span> no puede ser superior o igual a la <span class='campo-errado'>Edad</span> .\n";
+                valid = false;
+            }
+
+            if(!valid){
+                mostrarMensajeError(mensajeError);
+                return;
+            }else{
+                const respuesta = await fetch(`http://localhost:8085/api/administrador/update/${id}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(campos),
+                });
+
+                if(respuesta.ok){
+                    mostrarMensajeExito();
+                }else{
+                    mostrarMensajeError('Ha ocurrido un error al modificar los datos del Administrador.');
+                }
+            }
+        }catch(error){
+            console.error("Error en la petición:", error);
+            mostrarMensajeError('Ocurrió un error. Intentelo más tarde.');
         }
-    }catch(error){
-        console.error("Error en la petición:", error);
-        mostrarMensajeError('Ocurrió un error. Intentelo más tarde.');
+    }else{
+        window.location.href = '../Tabla-Consultar-Editar/administrador-tabla.html'; // Redirigir a la tabla
     }
 
 }
@@ -571,4 +574,60 @@ function mostrarMensajeError(mensaje) {
 
     //Agregar el overlay al body del documento
     document.body.appendChild(overlay);
+}
+
+//Crea y muesta mensaje de confirmación de editar
+function mostrarMensajeConfirmacion() {
+    return new Promise((resolve) => {
+        //crear el overlay
+        const overlay = document.createElement("div");
+        overlay.className = 'overlay';
+
+        //Crear el cuadro de mnsaje
+        const messageBox = document.createElement("div");
+        messageBox.className = 'message-boxConfirmacion';
+
+        //Crear el título del mensaje
+        const messageTitle = document.createElement('h2');
+        messageTitle.textContent = '¿Estás seguro de modificar este administrador?';
+
+        //Crear el contenedor de los botones
+        const buttonContainer = document.createElement('div');
+        buttonContainer.className = 'button-container';
+
+        //Crear los botones de Sí y No
+        const yesButton = document.createElement("button");
+        yesButton.setAttribute("id", "btn-1");
+        yesButton.innerText = "Sí";
+
+        const noButton = document.createElement("button");
+        noButton.setAttribute("id", "btn-2");
+        noButton.innerText = "No";
+
+        //Agregar los botones al contenedor
+        buttonContainer.appendChild(yesButton);
+        buttonContainer.appendChild(noButton);
+
+        //Agregar el título y los botones al cuadro de mensaje
+        messageBox.appendChild(messageTitle);
+        messageBox.appendChild(buttonContainer);
+
+        //Agregar el cuadro de mensaje al overlay
+        overlay.appendChild(messageBox);
+
+        //Agregar el overlay al body del documento
+        document.body.appendChild(overlay);
+
+        //Agregar el evento click al botón de Sí
+        yesButton.addEventListener('click', () => {
+            overlay.remove(); //Eliminar el overlay al hacer clic en Sí
+            resolve(true); //Resolver la promesa con true
+        });
+
+        //Agregar el evento click al botón de No
+        noButton.addEventListener('click', () => {
+            overlay.remove(); //Eliminar el overlay al hacer clic en No
+            resolve(false); //Resolver la promesa con false
+        });
+    });
 }
