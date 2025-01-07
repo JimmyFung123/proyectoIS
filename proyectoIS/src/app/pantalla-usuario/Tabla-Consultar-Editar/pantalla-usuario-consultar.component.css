@@ -21,7 +21,7 @@ body {
   margin-right: auto;
   flex-direction: column;
   width: 30%;
-  height: 45%;
+  height: 70%;
   margin: 40px auto;
   background-color: rgb(255, 255, 255);
   border-radius: 30px;
@@ -88,6 +88,7 @@ html, body {
   width: 100%;
   flex-direction: row;
   height: 100%;
+  background: #f5f6fa;
 }
   
 .sidebar {
