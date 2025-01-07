@@ -65,19 +65,19 @@ nombreInput.addEventListener("focus", ()=>{
 //Entrada de caracteres permitidos en el campo nombre
 nombreInput.addEventListener("keypress", (evento)=>{
     const charCode = evento.charCode;
+    const char = String.fromCharCode(charCode);
 
-    //Permite solo letras, espacios, guiones y apóstrofes
-    if((charCode < 65 || charCode > 90) &&  //Letras mayúsculas
-        (charCode < 97 || charCode > 122) && //Letras minúsculas
-        (charCode != 32 && charCode != 45 && charCode != 39) ){ //Espacio, guion y apóstrofe
-            evento.preventDefault();
+    //Permite solo letras, espacios, guiones, apóstrofes, acentos y ñ
+    const regex = /^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s'-]$/;
+    
+    if(!regex.test(char)){
+        evento.preventDefault();
     }
 
     //Verificar la longitud del campo nombre
     if(nombreInput.value.length >= 30){
         evento.preventDefault();
     }
-
 })
 //Termina la validación del campo nombre
 
@@ -149,12 +149,13 @@ nacionalidadInput.addEventListener("focus", function() {
 // Restringir la entrada de caracteres permitidos
 nacionalidadInput.addEventListener("keypress", function(event) {
     const charCode = event.charCode;
+    const char = String.fromCharCode(charCode);
 
-    // Permitir solo letras (a-z, A-Z) y espacios (charCode 32)
-    if ((charCode < 65 || charCode > 90) && // A-Z
-        (charCode < 97 || charCode > 122) && // a-z
-        charCode !== 32) { // espacio
-        event.preventDefault(); 
+    //Perimite solo letras (a-z, A-Z) y espacios y ñ
+    const regex = /^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s-]$/;
+
+    if(!regex.test(char)){
+        event.preventDefault();
     }
 
     // Verificar la longitud máxima
@@ -461,6 +462,12 @@ async function guardarCambios(administrador,id){
 
         if(isNaN(campos.experiencia) || campos.experiencia < 0 || campos.experiencia > 60){
             mensajeError += "La <span class='campo-errado'>Experiencia</span> debe ser un número entre 0 y 60, y no puede estar vacía.\n";
+            valid = false;
+        }else if(campos.edad <= campos.experiencia){
+            mensajeError += "La <span class='campo-errado'>Experiencia</span> no puede ser mayor a la <span class='campo-errado'>Edad</span >.\n";
+            valid = false;
+        }else if((campos.edad - campos.experiencia)<20){
+            mensajeError += "La <span class='campo-errado'>Edad</span> no puede ser menor a 20 años, y la <span class='campo-errado'>Experiencia</span> no puede ser superior o igual a la <span class='campo-errado'>Edad</span> .\n";
             valid = false;
         }
 

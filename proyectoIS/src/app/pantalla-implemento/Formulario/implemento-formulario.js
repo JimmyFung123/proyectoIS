@@ -2,19 +2,7 @@ let boton = document.getElementById("boton");
 
 boton.addEventListener("click", async evento=>{
     evento.preventDefault();
-    const nombre = document.getElementById("nombre").value;
-    if(nombre === ""){
-        alert("El nombre del implemento no puede estar vacío.");
-        return;
-    }else{
-        const existe = await verificarNombreConIsNombre(nombre);
-        if(existe){
-            alert("El nombre del implemento ya existe. Por favor, ingrese un nombre diferente.");
-            return;
-        }else{
-            registrarImplemento();
-        }
-    }
+    registrarImplemento();
 });
 
 let verificarNombreConIsNombre = async (nombre)=>{
@@ -97,50 +85,52 @@ verificarCantidad.addEventListener("focus",function(){
 
 let registrarImplemento = async()=>{
 
-let campos = {};
+    let campos = {};
 
-campos.nombre = document.getElementById("nombre").value;
-campos.tipo = document.getElementById("tipo").value;
-campos.material = document.getElementById("material").value;
-campos.marca = document.getElementById("marca").value;
-campos.cantidad = document.getElementById("cantidad").value;
+    campos.nombre = document.getElementById("nombre").value;
+    campos.tipo = document.getElementById("tipo").value;
+    campos.material = document.getElementById("material").value;
+    campos.marca = document.getElementById("marca").value;
+    campos.cantidad = document.getElementById("cantidad").value;
 
-let mensajeError = "";
-let valid = true;
+    let mensajeError = "";
+    let valid = true;
 
-if(!campos.nombre){
-    mensajeError += "Debe ingresar el nombre del implemento. ";
-    valid = false;
-}
+    if(!campos.nombre){
+        mensajeError += "El <span class='campo-errado'>Nombre del Implemento</span> no puede estar vacío y solo se permiten de 3 a 40 caracteres.\n";
+        valid = false;
+    }else if(await verificarNombreConIsNombre(campos.nombre)){
+        mensajeError += "El <span class='campo-errado'>Nombre del Implemento</ span> ya existe.\n";
+        valid = false;
+    }
 
-if(!campos.tipo){
-    mensajeError += "Debe ingresar el tipo del implemento. ";
-    valid = false;
-}
+    if(!campos.tipo){
+        mensajeError += "Debe ingresar el <span class='campo-errado'>Tipo del Implemento</span>.\n";
+        valid = false;
+    }
 
-if(!campos.material){
-    mensajeError += "Debe ingresar el material del implemento. ";
-    valid = false;
-}
+    if(!campos.material){
+        mensajeError += "Debe ingresar el <span class='campo-errado'>Material del Implemento</span>.\n";
+        valid = false;
+    }
 
-if(!campos.marca){
-    mensajeError += "Debe ingresar la marca del implemento. ";
-    valid = false;
-}
+    if(!campos.marca){
+        mensajeError += "Debe ingresar la marca del implemento.\n";
+        valid = false;
+    }
 
-if(isNaN(campos.cantidad) || campos.cantidad<0 || campos.cantidad > 40){
-    mensajeError += "Debe ingresar una cantidad válida entre 0 y 40. ";
-    valid = false;
-}
+    if(isNaN(campos.cantidad) || campos.cantidad<0 || campos.cantidad > 40){
+        mensajeError += "Debe ingresar una cantidad válida entre 0 y 40.\n";
+        valid = false;
+    }
 
-if(!valid){
-    //alert(mensajeError);
-    mostrarMensajeError(mensajeError);
-    return;
-}
+    if(!valid){
+        mostrarMensajeError(mensajeError);
+        return;
+    }
 
-try{
-    const peticion = await fetch('http://localhost:8085/api/implementos/crearimplemento',	
+    try{
+        const peticion = await fetch('http://localhost:8085/api/implementos/crearimplemento',	
     {
         method: 'POST',
         headers: {
@@ -151,18 +141,16 @@ try{
     });
 
     if(peticion.ok){
-        //alert("Implemento registrado existosamente");
-        //window.location.href = "../Tabla-Consultar/implemento-tabla.html";
         mostrarMensajeExito();
     }else{
-        alert("Error al modificar el implemento");
+        mostrarMensajeError("Error al modificar el implemento");
         console.error("Error:", await peticion.text());
     }
-}catch (error){
-    console.error('Error:', error);
-    alert("Error al registrar el implemento.");
+    }catch (error){
+        console.error('Error:', error);
+        mostrarMensajeError("Error al registrar el implemento.");
     return;
-}
+    }
 
 }
 
