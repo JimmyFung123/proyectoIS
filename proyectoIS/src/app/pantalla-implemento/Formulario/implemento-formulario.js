@@ -14,8 +14,8 @@ let verificarNombre = document.getElementById("nombre");
 let nombreError = document.getElementById("nombreError");
 
 //Validar en el evento blur
-nombreInput.addEventListener("blur", ()=>{
-    let nombreValue = nombreInput.value.trim();
+verificarNombre.addEventListener("blur", ()=>{
+    let nombreValue = verificarNombre.value.trim();
 
     if(nombreValue <3){
         nombreError.style.display = "inline";
@@ -37,6 +37,17 @@ verificarNombre.addEventListener("keypress",function(event){
 })
 
 let verificarTipo = document.getElementById("tipo");
+let tipoError = document.getElementById("tipoError");
+
+verificarTipo.addEventListener("blur",function(event){
+    let tipoValue = verificarTipo.value.trim();
+
+    if(tipoValue < 4){
+        tipoError.style.display = "inline";
+    }else{
+        tipoError.style.display = "none";
+    }
+})
 
 verificarTipo.addEventListener("keypress",function(event){
     const charCode = event.charCode;
@@ -51,6 +62,7 @@ verificarTipo.addEventListener("keypress",function(event){
 })
 
 let verificarMaterial = document.getElementById("material");
+let errorMaterial = document.getElementById("materialError");
 
 verificarMaterial.addEventListener("keypress",function(event){
     const charCode = event.charCode;   
@@ -63,8 +75,28 @@ verificarMaterial.addEventListener("keypress",function(event){
     }
 })
 
-let verificarMarca = document.getElementById("marca");
+verificarMaterial.addEventListener("blur",function(event){
+    let materialValue = verificarMaterial.value.trim();
 
+    if(materialValue < 5){
+        errorMaterial.style.display = "inline";
+    }else{
+        errorMaterial.style.display = "none";
+    }
+})
+
+let verificarMarca = document.getElementById("marca");
+let marcaError = document.getElementById("marcaError");
+
+verificarMarca.addEventListener("blur",function(event){
+    let marcaValue = verificarMarca.value.trim();
+
+    if(marcaValue < 3){
+        marcaError.style.display = "inline";
+    }else{
+        marcaError.style.display = "none";
+    }
+});
 verificarMarca.addEventListener("keypress",function(event){
     const charCode = event.charCode;
 
@@ -74,6 +106,7 @@ verificarMarca.addEventListener("keypress",function(event){
 
     if(verificarMarca.value.length >= 20){
         event.preventDefault();
+        marcaError.style.display="inline";
     }
 })
 
@@ -132,7 +165,7 @@ let registrarImplemento = async()=>{
     }
 
     if(isNaN(campos.cantidad) || campos.cantidad <= 0 || campos.cantidad > 40){
-        mensajeError += "Debe ingresar una cantidad válida entre 0 y 40.\n";
+        mensajeError += "Debe ingresar una <span class='campo-errado'>Cantidad</span> válida entre 0 y 40.\n";
         valid = false;
     }
 
