@@ -300,8 +300,10 @@
   }
   
   .message-boxError ul{
-      list-style-type: none; /*Quita los ptos de la lista*/
-      padding: 0; /*Quita el padding de la lista*/
+    list-style-type: none; /*Quita los ptos de la lista*/
+    padding: 0; /*Quita el padding de la lista*/
+    margin: 0;
+    font-size: 20px;
   }
   
   .message-boxError li{
