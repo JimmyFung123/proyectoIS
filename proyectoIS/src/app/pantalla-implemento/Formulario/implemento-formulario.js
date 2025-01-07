@@ -11,6 +11,18 @@ let verificarNombreConIsNombre = async (nombre)=>{
 };
 
 let verificarNombre = document.getElementById("nombre");
+let nombreError = document.getElementById("nombreError");
+
+//Validar en el evento blur
+nombreInput.addEventListener("blur", ()=>{
+    let nombreValue = nombreInput.value.trim();
+
+    if(nombreValue <3){
+        nombreError.style.display = "inline";
+    }else{
+        nombreError.style.display = "none";
+    }
+})
 
 verificarNombre.addEventListener("keypress",function(event){
     const charCode = event.charCode;
@@ -96,8 +108,8 @@ let registrarImplemento = async()=>{
     let mensajeError = "";
     let valid = true;
 
-    if(!campos.nombre){
-        mensajeError += "El <span class='campo-errado'>Nombre del Implemento</span> no puede estar vacío y solo se permiten de 3 a 40 caracteres.\n";
+    if(!campos.nombre || campos.nombre.length < 3 || campos.nombre.length > 20){
+        mensajeError += "El <span class='campo-errado'>Nombre del Implemento</span> no puede estar vacío y solo se permiten de 3 a 20 caracteres.\n";
         valid = false;
     }else if(await verificarNombreConIsNombre(campos.nombre)){
         mensajeError += "El <span class='campo-errado'>Nombre del Implemento</ span> ya existe.\n";
@@ -115,11 +127,11 @@ let registrarImplemento = async()=>{
     }
 
     if(!campos.marca){
-        mensajeError += "Debe ingresar la marca del implemento.\n";
+        mensajeError += "Debe ingresar la <span class='campo-errado'>Marca del Implemento</span>.\n";
         valid = false;
     }
 
-    if(isNaN(campos.cantidad) || campos.cantidad<0 || campos.cantidad > 40){
+    if(isNaN(campos.cantidad) || campos.cantidad <= 0 || campos.cantidad > 40){
         mensajeError += "Debe ingresar una cantidad válida entre 0 y 40.\n";
         valid = false;
     }
