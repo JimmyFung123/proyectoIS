@@ -320,7 +320,7 @@ h2{
     font-weight: bold; /*Texto en negrita*/
 }
 
-/* Estilo para el cuadro de mensaje de confimación de eliminar */
+/* Estilo para el cuadro de mensaje de confimación de modificar */
 .message-boxConfirmacion{
     background: white;
     padding: 20px;
