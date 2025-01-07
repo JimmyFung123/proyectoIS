@@ -74,11 +74,25 @@ boton.addEventListener("click", async evento=>{
         if(!peticion.ok){
             throw new Error('Error al cargar el implemento');
         }
-        guardarModificacion();
+
+        const implemento = await peticion.json();
+        let nombre = document.getElementById("nombre").value;
+        if(nombre === ""){
+            mostrarMensajeError("El <span class='campo-errado'>Nombre del Implemento</span> no puede estar vacío.");
+            return;
+        }else{
+            const existe = await verificarNombreConIsNombre(nombre);
+            if(existe && nombre !==implemento.nombre){
+                mostrarMensajeError("El <span class='campo-errado'>Nombre del Implemento</span> ya existe.\n");
+                return;
+            }else if(nombre === implemento.nombre || !existe){
+                guardarModificacion();
+            }
+        }
     }
     catch(error){
         console.error("Error al cargar los datos del implemento:", error);
-        mostrarMensajeError("Ocurrio un error al intentar cargar los datos del implemento.");
+        alert("Ocurrio un error al intentar cargar los datos del implemento.");
     }
 });
 
@@ -212,41 +226,51 @@ async function guardarModificacion(){
     if(confirmacion){
 
         let campos = {};
+        let mensajeError = "";
+        let valid = true;
 
         campos.id = id;
         campos.nombre = document.getElementById("nombre").value;
         campos.tipo = document.getElementById("tipo").value;
         campos.material = document.getElementById("material").value;
         campos.marca = document.getElementById("marca").value;
-        campos.cantidad = document.getElementById("cantidad").value;
+        if(!document.getElementById("cantidad").value){
+            mensajeError += "Debe ingresar la <span class='campo-errado'>Cantidad del Implemento</span>.\n";
+            valid = false;
+        }else{
+            campos.cantidad = parseInt(document.getElementById("cantidad").value);
+        }
 
-        let mensajeError = "";
-        let valid = true;
-        
         if(!campos.nombre || campos.nombre.length < 3 || campos.nombre.length > 20){
             mensajeError += "El <span class='campo-errado'>Nombre del Implemento</span> no puede estar vacío y solo se permiten de 3 a 20 caracteres.\n";
-            valid = false;
-        }else if(await verificarNombreConIsNombre(campos.nombre)){
-            mensajeError += "El <span class='campo-errado'>Nombre del Implemento</span> ya existe.\n";
             valid = false;
         }
         
         if(!campos.tipo){
             mensajeError += "Debe ingresar el <span class='campo-errado'>Tipo del Implemento</span>.\n";
             valid = false;
+        }else if(campos.tipo.length <4 || campos.tipo.length > 20 ){
+            mensajeError += "El <span class='campo-errado'>Tipo del Implemento</span> solo se permiten de 4 a 20 caracteres.\n";
+            valid = false;
         }
         
         if(!campos.material){
             mensajeError += "Debe ingresar el <span class='campo-errado'>Material del Implemento</span>.\n";
+            valid = false;
+        }else if(campos.material.length < 6 || campos.material.length > 30){
+            mensajeError += "El <span class='campo-errado'>Material del Implemento</span> solo se permiten de 6 a 30 caracteres.\n";
             valid = false;
         }
         
         if(!campos.marca){
             mensajeError += "Debe ingresar la <span class='campo-errado'>Marca del Implemento</span>.\n";
             valid = false;
+        }else if(campos.marca.length < 4 || campos.marca.length >20){
+            mensajeError += "El <span class='campo-errado'>Marca del Implemento</span> solo se permiten de 4 a 20 caracteres.\n";
+            valid = false;
         }
         
-        if(isNaN(campos.cantidad) || campos.cantidad <= 0 || campos.cantidad > 40){
+        if(isNaN(campos.cantidad) || campos.cantidad < 0 || campos.cantidad > 40){
             mensajeError += "Debe ingresar una <span class='campo-errado'>Cantidad</span> válida entre 0 y 40. ";
             valid = false;
         }
