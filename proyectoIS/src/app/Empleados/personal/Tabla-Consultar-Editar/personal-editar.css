@@ -323,3 +323,63 @@ h2{
     color: darkred; /*Color rojo oscuro*/
     font-weight: bold; /*Texto en negrita*/
 }
+
+/* Estilo para el cuadro de mensaje de confimación de mdoficar */
+.message-boxConfirmacion{
+    background: white;
+    padding: 20px;
+    border-radius: 5px;
+    text-align: left;
+    max-width: 80%; /* Ancho máximo */
+    margin: 0 auto; /* Centrado horizontal */
+    box-sizing: border-box; /* Incluye el padding en el ancho y el borde en el tamaño total*/
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.message-boxConfirmacion h2 {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.message-boxConfirmacion .button-container{
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.message-boxConfirmacion button {
+    padding: 15px 30px;
+    font-size: 25px;
+    color: white;
+    width: 150px;
+    height: 50px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 10px 0;
+    position: relative;
+    top: 5px;
+    left: 5%;
+}
+
+.message-boxConfirmacion button#btn-1{
+    background: #4CAF50;
+}
+
+.message-boxConfirmacion button#btn-1:hover {
+    background: #45a049;
+    transform: translateY(-2px);
+    font-weight: bold;
+}
+
+.message-boxConfirmacion button#btn-2{
+    background: #e74c3c;
+}
+
+.message-boxConfirmacion button#btn-2:hover {
+    background: #c0392b;
+    transform: translateY(-2px);
+    font-weight: bold;
+}
