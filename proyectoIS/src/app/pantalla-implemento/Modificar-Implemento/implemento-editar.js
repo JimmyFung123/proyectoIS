@@ -3,7 +3,7 @@ async function cargarDatosImplementos(){
     const id = params.get('id');
 
     if(!id){
-        alert('No se proporcionó el ID del implemento');
+        mostrarMensajeError('No se proporcionó el ID del implemento');
         return;
     }
 
@@ -227,7 +227,7 @@ async function guardarModificacion(){
             mensajeError += "El <span class='campo-errado'>Nombre del Implemento</span> no puede estar vacío y solo se permiten de 3 a 20 caracteres.\n";
             valid = false;
         }else if(await verificarNombreConIsNombre(campos.nombre)){
-            mensajeError += "El <span class='campo-errado'>Nombre del Implemento</ span> ya existe.\n";
+            mensajeError += "El <span class='campo-errado'>Nombre del Implemento</span> ya existe.\n";
             valid = false;
         }
         
